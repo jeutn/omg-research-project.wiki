@@ -43,7 +43,7 @@ All Buildings **except** Charburner have attributes
 
 All Production Buildings have attributes
 - **Production Chain**
-- **Linked Production Chain **
+- **Linked Production Chain**
 - Goods Produced
 - Produced Goods Value 
 
