@@ -5,6 +5,7 @@
 - player places another 7 on Charburner (represents Goods)
 
 **Playing a Round (4 phases)**
+
 Phase 1
 - player is receives 2 cards
 
