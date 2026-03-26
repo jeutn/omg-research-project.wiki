@@ -70,5 +70,8 @@ Deck Information
 
 ![IMG_0344](https://github.com/user-attachments/assets/6cdc345e-d6b8-4db0-a118-959993ab3640)
 ![IMG_0344](https://github.com/user-attachments/assets/6cdc345e-d6b8-4db0-a118-959993ab3640)
+![IMG_0344](https://github.com/user-attachments/assets/6cdc345e-d6b8-4db0-a118-959993ab3640)
+![IMG_0344](https://github.com/user-attachments/assets/6cdc345e-d6b8-4db0-a118-959993ab3640)
+
 *wheat=grain, brick=clay
 
