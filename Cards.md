@@ -68,7 +68,7 @@ Deck Information
 - 17 Wool cards (6 Tailor's Shop, 8 Weaving mill, 3 Butcher) 
 - 17 Coal cards (17 Market Office) 
 
-
-
-
+![IMG_0344](https://github.com/user-attachments/assets/6cdc345e-d6b8-4db0-a118-959993ab3640)
+![IMG_0344](https://github.com/user-attachments/assets/6cdc345e-d6b8-4db0-a118-959993ab3640)
+*wheat=grain, brick=clay
 
