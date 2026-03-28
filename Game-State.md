@@ -90,12 +90,15 @@ Dawn (Market Display opens) -> Planning -> Dusk (Market Display Closes) -> Clean
 ### Phase Responsibilities
 Dawn
 - Reveal cards on tableau to open the market 
+
 Planning
 - Players set worker mode, building assignments, additional optional building to build  
+
 Dusk
 - Reveal cards on tableau to close the market 
 Production
 - Production of goods
 - Construction of buildings (OPT.)
+
 Cleanup
 - Reset temporary state
