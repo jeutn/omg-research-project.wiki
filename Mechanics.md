@@ -1,76 +1,133 @@
-**Setup**
-- player receives Charburner + Main Worker
-- assistants placed on the side of tableau
-- player draws 5 cards into their hand
-- player places another 7 on Charburner (represents Goods)
+## Overview
+This page defines the core systems that drive gameplay, including round flow, production logic, resource usage, and player decision-making.
+The game operates as a phase-based system, where players:
+Draw cards -> Plan actions -> Play actions -> Resolve actions 
 
-**Playing a Round (4 phases)**
+## Setup 
+- Player is dealth 1 Charburner + 1 Main Worker
+- Assistants are placed on the side of tableau
+- Player is dealt 5 cards into their hand
+- Player is dealt 7 cards to be put on Charburner (represents Goods)
 
-Phase 1
-- player is receives 2 cards
+## Round Structure
+Each round consists of 4 phases executed in order.
 
-Phase 2
-- draw cards and place on tableau until 2 half suns appear (Sunrise Market Open)
-- player decides which building to work in 
-- choose Main Worker type 
-- (OPT.) player places a building from their hand face down to later build OR player pays for an assistant and places on an existing building 
+### Phase 1 — Draw Phase
+Rules:
+- Each player is dealt 2 cards from the deck into their hand
 
-Phase 3
-- draw cards and place on tableau until 2 half suns appear (Sunset Market Close)
-- what's visible becomes the Market Display 
+Notes:
+- This is the primary way players gain new resources and options
+Cards drawn may be used as:
+- Buildings
+- Resources
+- Economic resource
 
-Phase 4
-- using resources available in the Market Display and in the player's hand, if there is sufficient resources then Production Chain function is triggered
-- deal appropriate amount of cards representing Goods Produced 
-- if Production Chain function is triggered, deal appropriate amount of cards representing Goods Produced 
-- if Assistant was chosen in Phase 2, deal appropriate amount of cards representing Goods Produced 
-- if Building was chosen to be built in Phase 2, then lose appropriate amount of Coins required to build, Building is placed face up 
+### Phase 2 — Planning Phase (Sunrise)
+Step 1: Market Display Opens
+- Cards are drawn from the deck and placed onto the tableau
+- Stop when 2 Half Sun symbols are revealed
 
-**Game End**
-- when any player has 8 Buildings, play one more round 
-- count total Victory Points (5 Coins = 1 VP)
-- highest VPs wins the game 
+Step 2: Player Decisions
+- Each player simultaneously performs:
+1. Select Worker Mode
+Choose one of either Efficient Worker or Sloppy Worker
+2. Assign Worker
+Select a building to activate for production
+3. Optional Action 
+Place a building card face down (queued for construction)
+OR
+Hire an Assistant (pay a cost and assign assistant to an existing building)
 
-Production Chain 
-- triggered when enough resources available
-- results in goods represented by the building type, or Goods Produced 
-- Goods Produced has a economic value of Produced Goods Value (represented by Coins)
+Notes:
+- All decisions are locked in before Phase 3
+- No changes after this phase
 
-Linked Production Chain
-- triggered if Production Chain has been triggered, and there are sufficient extra resources
-- results in extra Goods Produced
+### Phase 3 — Market Display Closes (Sunset)
+- Continue drawing cards onto the tableau
+- Stop when 2 additional Half Sun symbols appear
 
-**Production Order**
-- Production Chain (triggered if base conditions are satisfied), Output:Goods Produced, Produced Goods Value (Coins)
-- Linked Production Chain (if applicable), (triggered if Production Chain successful, additional resources available)
-- Assistants (if assigned), adds additional Goods Produced
+Result:
+- All revealed cards form the Market Display, or inventory of available resources for players
 
-Market Display
-- controlled by Half Sun mechanic
-- 2 Half Suns -> trigger phase transitions
-- temporary shared resource pool
-- only available for use during Phase 4
+### Phase 4 — Resolution Phase
+- This is where all game logic is executed.
 
-**Other Mechanics**
-Card Flow Mechanic
-- cards move between: deck -> hand -> tableau -> Market Display -> Charburner
-- deck acts as a randomised resource generator
-- tableau acts as a staging area for Market Display
+**Resource Aggregation**
+Available resources are pooled from:
+- Player hand
+- Market Display
 
-Information Visibility
-- hand = private information
-- Market Display = public information
-- deck = unknown information
+**Production Resolution Order**
+Production is resolved in a strict order:
+- Step 1: Initial Production
+Condition: Required resources are available
+Effect: Consume required resources
+Produce: Goods Produced, Produced Goods Value (Coins)
+- Step 2: Linked Production Chain
+Condition: Base Production Chain succeeded, additional resources are available
+Effect: Produce additional Goods
+- Step 3: Assistant Bonus
+Condition: Assistant assigned to building
+Effect: Produce additional Goods
 
-Randomness Mechanic
-- drawing a card introduces randomness in: resource availability, market composition 
+**Apply Production Output**
+Add produced goods to:
+- Player inventory
 
-Resource Aggregation
-- resources can be aggregated from player hand, Market Display
+**Building Construction**
+Condition: Player queued a building in Phase 2
+Effect: Pay Cost to Build (in Coins), move building to player’s Building Site (face up)
 
-Choice Mechanic
-some events require players to choose 1 of 2 actions
-- hiring an Assistant vs building a Building
-- choosing Efficient Worker vs Sloppy Worker 
+### Worker Mode Effect
 
+| Mode | Effect |
+|------|--------|
+| Efficient Worker | Higher reliability (more consistent production) |
+| Sloppy Worker | Lower reliability (higher risk) |
+
+
+## Economy System
+Coins: Represent economic value
+Used for: Building costs, measuring production output
+
+Victory Point Conversion
+- 5 Coins = 1 Victory Point
+- Calculated at end of game
+
+## Randomness System
+
+Randomness is introduced from:
+- Card draws from deck
+Affects:
+- Resource availability
+- Market composition
+
+
+| Area | Visibility |
+|----|----|
+| Hand | Private |
+| Market Display | Public |
+| Deck | Hidden |
+
+## Core Actions 
+These are the fundamental operations in the game.
+
+Action List (not exhaustive for now)
+SHUFFLE — randomise deck
+DEAL — distribute starting cards
+DRAW — take card from deck
+DISCARD — move card to back into deck
+BUILD — construct building
+PRODUCE GOODS — execute production
+HIRE ASSISTANT — recruit assistant
+SELECT WORKER MODE — choose Efficient/Sloppy
+CLEAR — reset temporary state
+REPLACE HAND (if used) — refresh player hand
+
+## Game End
+- Trigger: Any player reaches 8 Buildings
+- Final Round: Complete the current round
+- Play one additional round
+- Tally VPs, player with the highest wins
 
