@@ -77,11 +77,11 @@ Function:
 - Introduces probabilistic outcomes (uncertain supply)
 
 Relationships Between Components
-Cards -> define all gameplay elements
-Buildings -> produce goods using Market + Inventory
-Workers / Assistants -> enable production
-Market Display -> defines available resources
-Player Actions -> determine what gets resolved
+- Cards -> define all gameplay elements
+- Buildings -> produce goods using Market + Inventory
+- Workers / Assistants -> enable production
+- Market Display -> defines available resources
+- Player Actions -> determine what gets resolved
 
 
 
