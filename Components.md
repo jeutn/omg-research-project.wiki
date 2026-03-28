@@ -52,9 +52,9 @@ Properties
 ### Actions
 | **Action**    | **Description** |
 |-------------- |-----------------|
-| AssignWorker  |                 |
-| Build         | Worker          |
-|               | Assistant       |
+| SelectWorker  | Choose either Sloppy Worker or Efficient Worker |
+| AssignWorker  | Assign worker to Building |
+| Build         | Select Building from hand to build after production of goods |
 
 ### Market Display
 
