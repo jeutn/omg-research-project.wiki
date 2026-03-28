@@ -43,20 +43,20 @@ Properties
 
 ## Player
 
-# Properties
+### Properties
 - Hand 
 - Buildings Site
 - Inventory (amount of goods)
 - Economy (amount of coins)
 
-# Actions
+### Actions
 | **Action**    | **Description** |
 |-------------- |-----------------|
 | AssignWorker  |                 |
 | Build         | Worker          |
 |               | Assistant       |
 
-## Market Display
+### Market Display
 
 
 
