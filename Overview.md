@@ -3,10 +3,10 @@
 Players are medieval artisans producing goods using buildings.
 
 Core loop:
-1. Reveal market display cards (resource supply)
-2. Play building cards
-3. Assign workers
-4. Produce goods for profit
+Reveal Market Display cards (resource supply) ->  Plan and Build -> Resolve goods and economy -> Cleanup
+
+Key design idea:
+Cards are multi-purpose (resource / building / currency)
 
 Goal:
 Be the player with the most Victory Points at the end of the game.
