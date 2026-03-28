@@ -7,6 +7,13 @@ The game and gameplay are made up entirely of [[Cards]]. The cards can be divide
 | Building cards | Worker |
 |  | Assistant |
 
+
+| **Production Cards** | **Non-Production Cards** |
+|----------------------|--------------------------|
+| Charburner           | Market Office            |
+| Buildings            | Worker                   |
+|                      | Assistant                |
+
 The Building cards can also represent Resource cards.
 
 ### Building Cards
