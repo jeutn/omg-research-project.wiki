@@ -5,6 +5,6 @@ Welcome to the omg-research-project wiki!
 
 This wiki breaks down the game into components, mechanics, and system relationships to support digital implementation.
 
-- See [[Overview]] for gameplay summary
+- See [[Gameplay]] for gameplay summary
 - See [[Game State Model]] for data modelling
 - See [[Mechanics]] for core systems
