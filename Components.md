@@ -31,6 +31,10 @@ Properties
 - Resource Type (Stone)
 - Adds extra cards to hand OR adds extra resource to Market Display
 
+Notes:
+Still treated as a Building for construction and scoring
+Effects trigger based on game rules (define in mechanics section)
+
 ### Worker
 Properties
 - Sloppy Worker OR Efficient Worker (player must choose during Phase 2)
@@ -44,20 +48,40 @@ Properties
 ## Player
 
 ### Properties
-- Hand 
-- Buildings Site
-- Inventory (amount of goods)
-- Economy (amount of coins)
+- Hand (cards available for building, or resources)
+- Buildings Site (active buildings)
+- Inventory (goods by type and quantity)
+- Economy (total coins and Victory Points)
 
 ### Actions
-| **Action**    | **Description** |
-|-------------- |-----------------|
-| SelectWorker  | Choose either Sloppy Worker or Efficient Worker |
-| AssignWorker  | Assign worker to Building |
-| Build         | Select Building from hand to build after production of goods |
+| **Action**     | **Description** |
+|--------------  |-----------------|
+| SelectWorker   | Select Sloppy Worker or Efficient Worker |
+| AssignWorker   | Assign worker to Building |
+| Build          | Select Building from hand to build after production of goods |
+| SelectBuilding | Select Building to produce goods from |
+| | |
+
+**Action Notes (for digitisation)**
+- Actions are declared during planning and resolved later
+- Players act simultaneously, not turn-based in this phase
 
 ### Market Display
+Shared area representing available resources each round.
 
+Properties:
+- Contains revealed cards from the deck
+- Updated during Dawn Phase and Dusk Phase
+Function:
+- Provides available goods for production
+- Introduces probabilistic outcomes (uncertain supply)
+
+Relationships Between Components
+Cards -> define all gameplay elements
+Buildings -> produce goods using Market + Inventory
+Workers / Assistants -> enable production
+Market Display -> defines available resources
+Player Actions -> determine what gets resolved
 
 
 
