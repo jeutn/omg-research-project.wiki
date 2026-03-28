@@ -2,7 +2,7 @@
 
 ## Cards
 
-The game and gameplay are made up entirely of [[Cards]]. The cards can be divided into two groups, whether they produce goods or not. 
+The game and gameplay are made up entirely of cards. The cards can be divided into two groups, whether they produce goods or not. 
 
 | **Production Cards** | **Non-Production Cards** |
 |----------------------|--------------------------|
