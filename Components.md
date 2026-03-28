@@ -66,7 +66,7 @@ Properties
 - Actions are declared during planning and resolved later
 - Players act simultaneously, not turn-based in this phase
 
-### Market Display
+## Market Display
 Shared area representing available resources each round.
 
 Properties:
