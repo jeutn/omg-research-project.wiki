@@ -4,7 +4,7 @@ The game operates as a phase-based system, where players:
 Draw cards -> Plan actions -> Play actions -> Resolve actions 
 
 ## Setup 
-- Player is dealth 1 Charburner + 1 Main Worker
+- Player is dealt 1 Charburner + 1 Main Worker
 - Assistants are placed on the side of tableau
 - Player is dealt 5 cards into their hand
 - Player is dealt 7 cards to be put on Charburner (represents Goods)
@@ -113,15 +113,16 @@ Affects:
 ## Core Actions 
 These are the fundamental operations in the game.
 
-Action List (not exhaustive for now)
+Action List (not exhaustive)
 * SHUFFLE — randomise deck
-* DEAL — distribute starting cards
+* DEAL — distribute cards
 * DRAW — take card from deck
 * DISCARD — move card to back into deck
 * BUILD — construct building
 * PRODUCE GOODS — execute production
 * HIRE ASSISTANT — recruit assistant
-* SELECT WORKER MODE — choose Efficient/Sloppy
+* SELECT BUILDING - select production building
+* SELECT WORKER MODE — choose Efficient/Sloppy Worker
 * CLEAR — reset temporary state
 * REPLACE HAND (if used) — refresh player hand
 
