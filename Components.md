@@ -11,6 +11,7 @@ The game and gameplay are made up entirely of cards. The cards can be divided in
 |                      | Assistant                |
 
 The Building cards can also represent Resource cards.
+The backs of all Building cards also represent Goods, produced from the buildings. They have a specific economic value depending on which building they were produced from. 
 
 ### Building Cards
 Properties:
