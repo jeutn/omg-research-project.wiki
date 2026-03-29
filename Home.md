@@ -17,7 +17,7 @@ Core loop:
 Reveal Market Display cards (resource supply) ->  Plan and Build -> Resolve goods and economy -> Cleanup
 
 Key design idea:
-Cards are multi-purpose (resource / building / currency)
+Cards are multi-purpose (resource / building / economy)
 
 Goal:
 Be the player with the most Victory Points at the end of the game.
