@@ -114,16 +114,16 @@ Affects:
 These are the fundamental operations in the game.
 
 Action List (not exhaustive for now)
-SHUFFLE — randomise deck
-DEAL — distribute starting cards
-DRAW — take card from deck
-DISCARD — move card to back into deck
-BUILD — construct building
-PRODUCE GOODS — execute production
-HIRE ASSISTANT — recruit assistant
-SELECT WORKER MODE — choose Efficient/Sloppy
-CLEAR — reset temporary state
-REPLACE HAND (if used) — refresh player hand
+* SHUFFLE — randomise deck
+* DEAL — distribute starting cards
+* DRAW — take card from deck
+* DISCARD — move card to back into deck
+* BUILD — construct building
+* PRODUCE GOODS — execute production
+* HIRE ASSISTANT — recruit assistant
+* SELECT WORKER MODE — choose Efficient/Sloppy
+* CLEAR — reset temporary state
+* REPLACE HAND (if used) — refresh player hand
 
 ## Game End
 - Trigger: Any player reaches 8 Buildings
