@@ -15,7 +15,7 @@ Each round follows this rhythm:
 
 ### Player Decisions
 1. Choosing a Worker Mode
-Players decide between:
+<br> Players decide between:
 - Efficient Worker (safer, more reliable production)
 - Sloppy Worker (riskier, but potentially more flexible)
 
