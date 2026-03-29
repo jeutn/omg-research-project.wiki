@@ -1,10 +1,4 @@
 # Global State
-Deck (ordered list)
-Discard pile
-Market row (visible cards)
-Current round
-Phase (Dawn / Noon / Dusk)
-First player (if relevant)
 
 ### Deck
 - Ordered list of remaining cards
