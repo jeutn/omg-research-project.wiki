@@ -1,0 +1,5 @@
+After playing the game a couple of times, some things worth noting for later digitisation:
+* Without potential networking, how to not show player's each others hands
+* At times, when Market Office was in play, players forgot that it was available to use or didn't realise till later that they did actually have all the resources available to produce
+* The value of the Goods in Coins should be more visible
+* At times, very hard to get all the resources needed as some required a large amount
