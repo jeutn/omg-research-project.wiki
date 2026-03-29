@@ -22,7 +22,7 @@ Properties:
 - Linked Production Chain 
 
 ### Resource Cards
-The Building cards can be chosen to represent a Resource Type (Clay, Wood, Wool, Grain, Stone)
+The Building cards can be chosen to represent a Resource Type (Clay, Wood, Wool, Grain, Stone).
 If played as a Resource Type, it has no other properties. 
 
 ### Market Office
