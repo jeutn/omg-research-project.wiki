@@ -3,7 +3,7 @@
 ### Deck
 - Ordered list of remaining cards
 - Source of all draws
-Rules:
+<br> Rules:
 - Cards are drawn from the top
 - Shuffled before each round
 - Cards discarded from player hands are reintegrated into deck
@@ -51,7 +51,7 @@ Function:
 
 ### Worker Mode
 Worker Mode = Efficient OR Sloppy
-Rules:
+<br> Rules:
 - Selected during Planning Phase
 - Affects production success
 
@@ -60,8 +60,7 @@ Rules:
 - e.g. Worker mode, selected building to produce
 
 Notes:
-This is temporary state
-Cleared after each round
+This is temporary state and cleared after each round
 
 ## Permanent Player State Properties
 
@@ -72,7 +71,7 @@ Cleared after each round
 
 ### Inventory (Goods Storage)
 - Record of goods produced so far and their corresponding economical value (coins)
-Rules:
+<br> Rules:
 - Buildings produce goods and have different values 
 
 
@@ -90,7 +89,7 @@ Planning
 
 Dusk
 - Reveal cards on tableau to close the market 
-Production
+<br> Production
 - Production of goods
 - Construction of buildings (OPT.)
 
