@@ -4,3 +4,4 @@ After playing the game a couple of times, some things worth noting for later dig
 * The value of the Goods in Coins should be more visible
 * At times, very hard to get all the resources needed as some required a large amount
 * It was more interesting and fun when there was a 'host' to narrate and announce what phase of the round it was - helped the game move along
+* Through playing the game, getting to 8 buildings sometimes took too long and it got a bit repetitive
