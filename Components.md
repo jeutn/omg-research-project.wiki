@@ -77,12 +77,22 @@ Function:
 - Provides available goods for production
 - Introduces probabilistic outcomes (uncertain supply)
 
-Relationships Between Components
+### Actions
+| **Action**     | **Description** |
+|--------------  |-----------------|
+| Clear   | Reset Market Display |
+| Sunrise   | Draw cards until 2 half suns appear |
+| Sunset          | Draw cards until 2 half suns appear |
+| | |
+| | |
+
+## Relationships Between Components
 - Cards -> define all gameplay elements
 - Buildings -> produce goods using Market + Inventory
 - Workers / Assistants -> enable production
 - Market Display -> defines available resources
 - Player Actions -> determine what gets resolved
+
 
 
 
