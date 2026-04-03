@@ -1,7 +1,8 @@
 ## Overview
 This page defines the core systems that drive gameplay, including round flow, production logic, resource usage, and player decision-making.
 The game operates as a phase-based system, where players:
-Draw cards -> Plan actions -> Play actions -> Resolve actions 
+<br>
+Draw cards #1 (Market Display Opens - Sunrise) → Plan actions → Draw cards #2 (Market Display Closes - Sunset) → Resolve actions 
 
 ## Setup 
 - Player is dealt 1 Charburner + 1 Main Worker
@@ -12,24 +13,25 @@ Draw cards -> Plan actions -> Play actions -> Resolve actions
 ## Round Structure
 Each round consists of 4 phases executed in order.
 
-### Phase 1 — Draw Phase
-Rules:
+### Phase 1 — Draw Phase #1 (Market Display opens - Sunrise)
+Step 1: Set-up
 - Each player is dealt 2 cards from the deck into their hand
+Step 2: Market Display opens (Sunrise)
+- Cards are drawn from the deck and placed onto the tableau
+- Stop when 2 Half Sun symbols are revealed
 
 Notes:
 - This is the primary way players gain new resources and options
-Cards drawn may be used as:
+
+Cards drawn to player hands may be used as:
 - Buildings
 - Resources
 - Economic resource
 
-### Phase 2 — Planning Phase (Sunrise)
-Step 1: Market Display Opens
-- Cards are drawn from the deck and placed onto the tableau
-- Stop when 2 Half Sun symbols are revealed
+### Phase 2 — Planning Phase
+Step 1: Player Decisions
 
-Step 2: Player Decisions
-- Each player simultaneously performs:
+Each player simultaneously performs:
 1. Select Worker Mode
 Choose one of either Efficient Worker or Sloppy Worker
 2. Assign Worker
@@ -43,7 +45,7 @@ Notes:
 - All decisions are locked in before Phase 3
 - No changes after this phase
 
-### Phase 3 — Market Display Closes (Sunset)
+### Phase 3 — Draw Cards #2 (Market Display Closes - Sunset)
 - Continue drawing cards onto the tableau
 - Stop when 2 additional Half Sun symbols appear
 
@@ -51,7 +53,7 @@ Result:
 - All revealed cards form the Market Display, or inventory of available resources for players
 
 ### Phase 4 — Resolution Phase
-- This is where all game logic is executed.
+- This is where all game logic / player actions are executed
 
 **Resource Aggregation**
 Available resources are pooled from:
@@ -60,16 +62,19 @@ Available resources are pooled from:
 
 **Production Resolution Order**
 Production is resolved in a strict order:
-- Step 1: Initial Production
-Condition: Required resources are available
-Effect: Consume required resources
-Produce: Goods Produced, Produced Goods Value (Coins)
-- Step 2: Linked Production Chain
-Condition: Base Production Chain succeeded, additional resources are available
-Effect: Produce additional Goods
-- Step 3: Assistant Bonus
-Condition: Assistant assigned to building
-Effect: Produce additional Goods
+
+Step 1: Initial Production
+- Condition: Required resources are available
+- Effect: Consume required resources
+- Produce: Goods Produced, Produced Goods Value (Coins)
+
+Step 2: Linked Production Chain
+- Condition: Base Production Chain succeeded, additional resources are available
+- Effect: Produce additional Goods
+
+Step 3: Assistant Bonus
+- Condition: Assistant assigned to building
+- Effect: Produce additional Goods
 
 **Apply Production Output**
 Add produced goods to:
