@@ -2,7 +2,7 @@
 This page defines the core systems that drive gameplay, including round flow, production logic, resource usage, and player decision-making.
 The game operates as a phase-based system, where players:
 <br>
-Draw cards #1 (Market Display Opens - Sunrise) → Plan actions → Draw cards #2 (Market Display Closes - Sunset) → Resolve actions 
+Draw cards #1 (Market Display Opens - Sunrise) → Plan actions → Draw cards #2 (Market Display Closes - Sunset) → Resolve actions (production begins) 
 
 ## Setup 
 - Player is dealt 1 Charburner + 1 Main Worker
@@ -52,7 +52,7 @@ Notes:
 Result:
 - All revealed cards form the Market Display, or inventory of available resources for players
 
-### Phase 4 — Resolution Phase
+### Phase 4 — Resolution Phase / Production 
 - This is where all game logic / player actions are executed
 
 **Resource Aggregation**
