@@ -50,6 +50,8 @@ Properties
 
 ### Properties
 - Hand (cards available for building, or resources)
+- Worker (sloppy or efficient)
+- Assistants (if active)
 - Buildings Site (active buildings)
 - Inventory (goods by type and quantity)
 - Economy (total coins and Victory Points)
