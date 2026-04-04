@@ -1,4 +1,4 @@
-## Overview
+# Overview
 This page defines the core systems that drive gameplay, including round flow, production logic, resource usage, and player decision-making.
 The game operates as a phase-based system, where players:
 <br>
@@ -115,6 +115,12 @@ Affects:
 | Market Display | Public |
 | Deck | Hidden |
 
+## Game End
+- Trigger: Any player reaches 8 Buildings
+- Final Round: Complete the current round
+- Play one additional round
+- Tally VPs, player with the highest wins
+
 ## Core Actions 
 These are the fundamental operations in the game.
 
@@ -131,9 +137,21 @@ Action List (not exhaustive)
 * CLEAR — reset temporary state
 * REPLACE HAND (if used) — refresh player hand
 
-## Game End
-- Trigger: Any player reaches 8 Buildings
-- Final Round: Complete the current round
-- Play one additional round
-- Tally VPs, player with the highest wins
+# Analysis using MDA Framework
+
+## Summary
+The Mechanics-Dynamics-Aesthetics (MDA) Framework describes a methodology to analyse game design and development, presented by Hunicke et. al. (2001). It helps with understanding the relationship between Mechanics (the components/actions of the game), Dynamics (the run-time behaviour of the mechanics acting on player inputs) and Aesthetics (the emotional responses from the player). 
+
+### Phase 0: Set-up
+
+1. Initial hand/game set-up (each player receives 1 Charburner, 1 Worker, shared tableau remains empty for now)
+
+| | |
+|---------------|-|
+| **Mechanic**  | DEAL predefined starting cards to each player (1 Charburner, 1 Worker) from the deck; initialise shared tableau as empty |
+| **Dynamic**   | Creates equal starting conditions; players begin with identical capabilities* |
+| **Aesthetic** | Signals beginning of the game |
+
+*While starter cards are the same, the Charburner may require different types of resources but still the same amount all around
+
 
