@@ -95,6 +95,7 @@ Effect: Pay Cost to Build (in Coins), move building to player’s Building Site 
 ## Economy System
 Coins: Represent economic value
 Used for: Building costs, measuring production output
+- Each good produced has a corresponding monetary value (coins). When paying for buildings with a certain coins value, pay the corresponding amount with goods. 
 
 Victory Point Conversion
 - 5 Coins = 1 Victory Point
@@ -194,7 +195,7 @@ Actions invoked:
 Actions invoked:
 * ReplaceHand
 
-05. (Sunrise - Market Display opens) Draw cards onto tableau until 2 half-suns appear
+05. (Market Display opens) Draw cards onto tableau until 2 half-suns appear
 
 | | |
 |---------------|-|
@@ -234,22 +235,188 @@ Actions invoked:
 
 | | |
 |---------------|-|
-| **Mechanic**  |  |
-| **Dynamic**   |  |
-| **Aesthetic** |  |
+| **Mechanic**  | Allow players to optionally select and construct one building from their hand by paying its cost after production; place the chosen building face-down on the player’s tableau |
+| **Dynamic**   | Introduces hidden information to all players; players invest resources for future benefit while obscuring their strategy from others|
+| **Aesthetic** | Sense of secrecy and anticipation (fantasy); strategic planning under uncertainty (challenge) |
 
 Actions invoked:
 * SelectBuildingToBuild(building, cost)
 * AddBuildingToTableau(player, building)
 
+09. (OPT) Move an assistant (if in use) to another building by paying 2 coins
+
 **template**
 | | |
 |---------------|-|
-| **Mechanic**  |  |
-| **Dynamic**   |  |
-| **Aesthetic** |  |
+| **Mechanic**  | Allow players to optionally move an assistant from one building to another by paying 2 coins. Assistant must be active for this to be allowed. |
+| **Dynamic**   | Enables reallocation of production support; allows players to adapt their production based on changing needs |
+| **Aesthetic** | Sense of control and flexibility (expression); strategic optimisation (challenge); satisfaction from improving efficiency (fantasy) |
 
 Actions invoked:
-*
+* SelectAssistant
+* MoveToBuilding(building)
+* PayCoins(num)
 
+### Phase 3 - Resource Finalisation (Draw Cards #2 - Market Display closes for sunset)
+
+10. (Sunset - Market Display closes) Draw cards onto tableau until 2 half-suns appear
+
+| | |
+|---------------|-|
+| **Mechanic**  | Reveal additional cards from the deck into the shared tableau until 2 half-sun symbols appear (completing the market display) |
+| **Dynamic**   | Completes previously hidden information; resolves uncertainty from earlier decisions; determines resource availability for production outcomes |
+| **Aesthetic** | Resolution of tension (sensation); excitement or disappointment based on outcomes (challenge); surprise from final reveal |
+
+Actions invoked:
+* DrawCard(deck)
+* RevealCard
+* CheckSun(half-sun symbols == 2)
+
+### Phase 4 - Production
+
+11. Successfully produce goods 
+
+| | |
+|---------------|-|
+| **Mechanic**  | If player has enough required goods, resolve production to generate output goods depending on worker type (efficient vs sloppy); receive 1 or 2 goods depending on worker type. Resource inventory will come from player hand + market display + any market offices in play per player. Discard cards if resources played from player hand. Receive goods into player inventory, update total coins value|
+| **Dynamic**   | Rewards accurate prediction and resource management |
+| **Aesthetic** | Satisfaction from successful planning (challenge); sense of progression (fantasy); reward and payoff after uncertainty (sensation) |
+
+Actions invoked:
+* ConsumeResources(tableau, optional hand)
+* ProduceGoods(worker type, building)
+* UpdateGoodsInventory
+* UpdateCoins
+
+12. Fail to produce goods
+
+| | |
+|---------------|-|
+| **Mechanic**  | If required goods are not available in the shared tableau or player hand, production fails and no output is generated, player turn is passed |
+| **Dynamic**   | Punishes poor prediction or risk-taking; reinforces importance of planning under uncertainty |
+| **Aesthetic** | Frustration or disappointment (challenge); tension from risk not paying off; learning through failure |
+
+Actions invoked:
+
+13. Produce goods with building production chain
+
+| | |
+|---------------|-|
+| **Mechanic**  | Invoked after initial production has commenced. Use extra resources from hand or market display to produce additional goods. Output goods from other buildings can also be used. Receive goods, update goods inventory and total coins value |
+| **Dynamic**   | Rewards efficient building order and planning |
+| **Aesthetic** | Satisfaction from creating efficient combos (challenge); sense of progression and engine-building (fantasy); reward from optimisation and synergy (expression) |
+
+Actions invoked:
+* ProductionChain
+* UpdateGoodsInventory
+* UpdateCoins
+
+14. (OPT) If assistant has been hired, produce goods with assistant after main worker has finished
+
+| | |
+|---------------|-|
+| **Mechanic**  | Allow players to optionally trigger an additional production using a hired assistant after the main worker resolves production. Update goods inventory and total coins value |
+| **Dynamic**   | Enables chained production and increased efficiency; rewards prior investment in assistants |
+| **Aesthetic** | Satisfaction from optimisation and combos (challenge); sense of efficiency and growth (fantasy); reward from strategic investment (expression) |
+
+Actions invoked:
+* ConsumeResources(tableau, optional hand)
+* ProduceGoods(worker type, building)
+* UpdateGoodsInventory
+* UpdateCoins
+
+15. (OPT) Build building (if chosen previously to build one) by paying >= cost required. Forfeit card if choosing to not build
+
+| | |
+|---------------|-|
+| **Mechanic**  | Allow players to resolve a previously selected building, either pay >= required cost to construct it or forfeit (discard) the card if choosing not to build. The discarded card goes back into the deck. |
+| **Dynamic**   | Enforces consequences for earlier decisions; encourages careful planning before selecting builds |
+| **Aesthetic** | Tension from commitment resolution (challenge); regret or loss when forfeiting (sensation); satisfaction when successfully completing a build (fantasy) |
+
+Actions invoked:
+* AddBuilding(building)
+* PayCoins
+
+16. Finalise and end production
+
+| | |
+|---------------|-|
+| **Mechanic**  | Complete the production phase by adding produced goods to inventory, updating newly built buildings and inventories |
+| **Dynamic**   | Consolidates all production outcomes; resets the game state for the next round |
+| **Aesthetic** | Sense of closure and progression (fantasy); satisfaction from completed production cycles (expression); anticipation for the next round (sensation) |
+
+Actions invoked:
+* UpdateGoodsInventory
+* UpdateBuildingSite
+* UpdateCoins
+
+17. Clear the market display
+
+| | |
+|---------------|-|
+| **Mechanic**  | Remove all cards from the shared market display, return to deck |
+| **Dynamic**   | Resets the market for the next round; ensures no carry-over of resources and allows for new cards to be dealt in next round |
+| **Aesthetic** | Sense of transition and clean slate (fantasy); anticipation for the next round’s market (sensation) |
+
+Actions invoked:
+* ClearDisplay
+
+### Game End
+
+18. Signal to play one more round if any player has reached 8 buildings 
+
+| | |
+|---------------|-|
+| **Mechanic**  | Check if any player has reached 8 buildings; if yes then trigger signal that one final round (after current one finishes) will be played before game end |
+| **Dynamic**   | Triggers endgame condition; creates urgency for remaining players to maximise actions |
+| **Aesthetic** | Tension and excitement from impending game end (challenge) |
+
+Actions invoked:
+* CheckEight
+* FinalRoundSignal
+
+19. Produce with all production chains
+
+| | |
+|---------------|-|
+| **Mechanic**  | Resolve production across buildings for all players, including chained production for all buildings regardless of if there is a worker active. Receive goods and update goods inventory, total coins value |
+| **Dynamic**   | Enables full building activation; rewards strategic planning from previous rounds |
+| **Aesthetic** | Satisfaction from seeing production run at full capacity (fantasy); accomplishment from optimisation (expression) |
+
+Actions invoked:
+* ProductionChain
+* ProduceGoods
+* UpdateGoodsInventory
+* UpdateCoins
+
+20. At the end of final round, tally VPs across all players and convert using remaining coins 
+
+| | |
+|---------------|-|
+| **Mechanic**  | At the end of the final round, calculate each player’s victory points from buildings and convert any remaining coins into additional points; update total VPs for each player |
+| **Dynamic**   | Determines the winner; rewards careful resource management throughout the game |
+| **Aesthetic** | Excitement and suspense as results are revealed (sensation); satisfaction or disappointment depending on outcome (expression) |
+
+Actions invoked:
+* CalculateVPFromBuildings
+* ConvertCoinsToVP
+* UpdateTotalVP
+
+21. Notify winner by choosing player with the highest amount of VPs
+
+| | |
+|---------------|-|
+| **Mechanic**  | Compare total victory points of all players and identify the player with the highest score as the winner |
+| **Dynamic**   | Resolves the game outcome; provides closure to competition; finalises rankings among players |
+| **Aesthetic** | Sense of achievement for the winner (fantasy); clarity and completion of the game (expression) |
+
+Actions invoked:
+* IdentifyWinner
+
+**template**
+| | |
+|---------------|-|
+| **Mechanic**  | |
+| **Dynamic**   | |
+| **Aesthetic** | |
 
