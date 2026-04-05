@@ -139,17 +139,6 @@ Action List (not exhaustive)
 
 # Analysis using MDA Framework
 
-template
-
-| | |
-|---------------|-|
-| **Mechanic**  |  |
-| **Dynamic**   |  |
-| **Aesthetic** |  |
-
-Actions invoked:
-*
-
 ## Summary
 The Mechanics-Dynamics-Aesthetics (MDA) Framework describes a methodology to analyse game design and development, presented by Hunicke et. al. (2001). It helps with understanding the relationship between Mechanics (the components/actions of the game), Dynamics (the run-time behaviour of the mechanics acting on player inputs) and Aesthetics (the emotional responses from the player). 
 
@@ -229,7 +218,31 @@ Actions invoked:
 Actions invoked:
 * SelectBuildingForProduction(hand)
 
+07. Players choose worker type 
 
+| | |
+|---------------|-|
+| **Mechanic**  | Allow each player to choose a worker type (Sloppy Worker or Efficient Worker) to assign to the selected building for production |
+| **Dynamic**   | Introduces a risk–reward trade-off, Efficient Worker increases reliability but require more resources, while Sloppy Worker allows flexibility at reduced efficiency; players adjust choices based on expected resource availability |
+| **Aesthetic** | Tension from risk–reward trade-off (challenge); control in tailoring strategy (expression); anticipation of whether the chosen worker will succeed (sensation) |
+
+Actions invoked:
+* SelectWorker([efficient, sloppy])
+* AssignWorkerToBuilding(worker, building)
+
+08. (OPT) Choose a building from player hand to build this round after production
+
+| | |
+|---------------|-|
+| **Mechanic**  |  |
+| **Dynamic**   |  |
+| **Aesthetic** |  |
+
+Actions invoked:
+* SelectBuildingToBuild(building, cost)
+* AddBuildingToTableau(player, building)
+
+**template**
 | | |
 |---------------|-|
 | **Mechanic**  |  |
