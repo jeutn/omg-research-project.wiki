@@ -139,19 +139,104 @@ Action List (not exhaustive)
 
 # Analysis using MDA Framework
 
+template
+
+| | |
+|---------------|-|
+| **Mechanic**  |  |
+| **Dynamic**   |  |
+| **Aesthetic** |  |
+
+Actions invoked:
+*
+
 ## Summary
 The Mechanics-Dynamics-Aesthetics (MDA) Framework describes a methodology to analyse game design and development, presented by Hunicke et. al. (2001). It helps with understanding the relationship between Mechanics (the components/actions of the game), Dynamics (the run-time behaviour of the mechanics acting on player inputs) and Aesthetics (the emotional responses from the player). 
 
 ### Phase 0: Set-up
 
-1. Initial hand/game set-up (each player receives 1 Charburner, 1 Worker, shared tableau remains empty for now)
+01. Initial hand/game set-up (each player receives 1 Charburner, 1 Worker, shared tableau remains empty for now)
 
 | | |
 |---------------|-|
-| **Mechanic**  | DEAL predefined starting cards to each player (1 Charburner, 1 Worker) from the deck; initialise shared tableau as empty |
+| **Mechanic**  | Deal predefined starting cards to each player (1 Charburner, 1 Worker) from the deck; initialise shared tableau as empty |
 | **Dynamic**   | Creates equal starting conditions; players begin with identical capabilities* |
 | **Aesthetic** | Signals beginning of the game |
 
-*While starter cards are the same, the Charburner may require different types of resources but still the same amount all around
+*While starter cards are the same, the Charburner may require different types of resources (but same amount per player) to start production
+
+Actions invoked:
+* DealCards(type, num)
+* ClearTable
+
+02. Shuffle cards and deal 5 random Building cards into each player hand, deal 7 Goods into each player's Charburner
+
+| | |
+|---------------|-|
+| **Mechanic**  | Shuffle the deck and deal 5 random Building cards to each player’s hand; DEAL 7 Goods cards into each player's Charburner |
+| **Dynamic**   | Adds randomness with starting resources (Buildings and Goods) to start planning and strategising; creates diversity in early game options |
+| **Aesthetic** | Randomness adds an element of surprise and variety |
+
+Actions invoked:
+* ShuffleDeck
+* DealCards(type, num)
+
+03. Choose a player to go first and act as 'active player'
+
+| | |
+|---------------|-|
+| **Mechanic**  | Select a player to act as 'host' or 'active player' for this round; establish clockwise turn order for action resolution |
+| **Dynamic**   | Introduces structured turn-taking and pacing; decision-making temporarily in the active player's power; creates anticipation and downtime for others while they observe and plan |
+| **Aesthetic** | Sense of order and clarity; anticipation while waiting for turns |
+
+Actions invoked:
+* SelectPlayer(players[])
+
+### Phase 1 - Preparation (Draw Cards #1 - Market Display opens for sunrise)
+
+04. Players can choose to replace their hand with new cards of the same amount
+
+| | |
+|---------------|-|
+| **Mechanic**  | Allow players to discard their entire hand and draw the same number of replacement cards (optional action) |
+| **Dynamic**   | Enables chance and risk management; players can mitigate poor draws but sacrifice current options; introduces a trade-off between certainty and potential improvement |
+| **Aesthetic** | Control over randomness (expression); tension from risk–reward decision (challenge); hope/excitement by seeking better outcomes (sensation of 'luck') |
+
+Actions invoked:
+* ReplaceHand
+
+05. (Sunrise - Market Display opens) Draw cards onto tableau until 2 half-suns appear
+
+| | |
+|---------------|-|
+| **Mechanic**  | Reveal cards from the deck into the shared tableau until 2 half-sun symbols appear (partial market reveal; remaining cards stay hidden for later phase) |
+| **Dynamic**   | Creates incomplete information about total resource inventory; forces players to make production/build decisions under uncertainty; encourages risk assessment and probabilistic thinking about what may appear later |
+| **Aesthetic** | Tension from uncertainty (challenge); anticipation of future reveals; excitement/hope when committing to a plan without full information (sensation) |
+
+Actions invoked:
+* DrawCard(deck)
+* RevealCard
+* CheckSun(half-sun symbols == 2)
+
+06. Players choose a building for production
+
+| | |
+|---------------|-|
+| **Mechanic**  | Allow each player to select one building card to activate for production this round |
+| **Dynamic**   | Forces commitment under incomplete information; players must evaluate between available resources vs potential future supply; differentiation in player strategies based on risk taken |
+| **Aesthetic** | Tension from committing to a choice (challenge); sense of agency and planning (expression); anticipation of outcome for full market reveal |
+
+Actions invoked:
+* SelectBuildingForProduction(hand)
+
+
+| | |
+|---------------|-|
+| **Mechanic**  |  |
+| **Dynamic**   |  |
+| **Aesthetic** |  |
+
+Actions invoked:
+*
 
 
