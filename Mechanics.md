@@ -4,6 +4,8 @@ The game operates as a phase-based system, where players:
 <br>
 Draw cards #1 (Market Display Opens - Sunrise) → Plan actions → Draw cards #2 (Market Display Closes - Sunset) → Resolve actions (production begins) 
 
+See [[Actions]] for a list of possible game actions.
+
 ## Setup 
 - Player is dealt 1 Charburner + 1 Main Worker
 - Assistants are placed on the side of tableau
@@ -121,22 +123,6 @@ Affects:
 - Final Round: Complete the current round
 - Play one additional round
 - Tally VPs, player with the highest wins
-
-## Core Actions 
-These are the fundamental operations in the game.
-
-Action List (not exhaustive)
-* SHUFFLE — randomise deck
-* DEAL — distribute cards
-* DRAW — take card from deck
-* DISCARD — move card to back into deck
-* BUILD — construct building
-* PRODUCE GOODS — execute production
-* HIRE ASSISTANT — recruit assistant
-* SELECT BUILDING - select production building
-* SELECT WORKER MODE — choose Efficient/Sloppy Worker
-* CLEAR — reset temporary state
-* REPLACE HAND (if used) — refresh player hand
 
 # Analysis using MDA Framework
 
