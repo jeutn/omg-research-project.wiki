@@ -19,10 +19,10 @@ The backs of all Building cards also represent Goods, produced from the building
 
 | Everything else | Charburner | Market Office | GlassMaker |
 |-----------------|------------|---------------|------------|
-| Coins to Build<br>Victory Point Value<br>Resource Type<br>Production Input<br>Production Output<br>Production Chain| |||
+| Coins to Build<br>Victory Point Value<br>Resource Type<br>Production Input<br>Production Output (Goods)<br>Production Chain<br>Goods Value| Production Input<br>Production Output (Goods)<br>Production Chain<br>Goods Value| Coins to Build<br>Victory Point Value<br>Resource Type | Coins to Build<br>Victory Point Value<br>Resource Type<br>Production Input<br>Production Output (Goods)<br>Goods Value |
 
 
-* Cost to Build (except Charburner)
+* Cost to Build (2-20)
 * Victory Point Value (except Charburner)
 * Resource Type (except Charburner)
 * Production Input
