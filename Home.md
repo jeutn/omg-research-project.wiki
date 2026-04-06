@@ -33,5 +33,5 @@ Be the player with the most Victory Points at the end of the game.
 | Wood (26)           | Tool Maker (4) <br/> Cooperage (4) <br/> Sawmill (5) <br/> Iron Smelter (6) <br/> Window Manufacture (3) <br/> Glassmaker (4) |
 | Grain (17)           | Mill (6) <br/> Bakery (5) <br/> Shoemaker (3) <br/> Food Factory (3) |
 | Clay (17)           | Cattle Ranch (6) <br/> Brick Manufacture (8) <br/> Tannery (3)|
-| Wool (17)           | Main Worker (4) <br/> Assistant (8) |
+| Wool (17)           | Tailor's Shop (6) <br/> Weaving Mill (8) <br/> Butcher (3) |
 | Stone (17)           | Market Office (17) |
