@@ -6,7 +6,7 @@ The game and gameplay are made up entirely of cards. The cards can be divided in
 
 | **Production Cards** | **Non-Production Cards** |
 |----------------------|--------------------------|
-| Charburner           | Market Office            |
+| Charburner           | Buildings - Market Office |
 | Buildings            | Worker                   |
 |                      | Assistant                |
 
