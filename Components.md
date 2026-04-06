@@ -14,13 +14,20 @@ The Building cards can also represent Resource cards.
 The backs of all Building cards also represent Goods, produced from the buildings. They have a specific economic value depending on which building they were produced from. 
 
 ### Building Cards
-Properties:
-- Cost to Build (except Charburner)
-- Victory Point Value (except Charburner)
-- Resource Type (except Charburner)
-- Production Input
-- Production Output (goods)
-- Linked Production Chain 
+
+**Properties**
+
+| Everything else | Charburner | Market Office | GlassMaker |
+|-----------------|------------|---------------|------------|
+| Coins to Build<br>Victory Point Value<br>Resource Type<br>Production Input<br>Production Output<br>Production Chain| |||
+
+
+* Cost to Build (except Charburner)
+* Victory Point Value (except Charburner)
+* Resource Type (except Charburner)
+* Production Input
+* Production Output (goods)
+* Production Chain (except Glassmaker)
 
 ### Resource Cards
 The Building cards can be chosen to represent a Resource Type (Clay, Wood, Wool, Grain, Stone).
