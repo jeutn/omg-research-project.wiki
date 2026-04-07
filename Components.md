@@ -63,26 +63,24 @@ Considered a Building card, but adds extra benefits and/or possible gameplay
 Properties. When in play, it can add one specific resource (wood, stone, clay, grain, wool) permanently to the player's available resource inventory. Some Market Office cards also allow player's to receive extra hands into their hand at the start of a round. It can also act as a standalone resource of type: stone
 
 ## Resource Cards
-The Building cards can be chosen to represent a Resource Type (wood, stone, clay, grain, wool). If played as a Resource Type, it has no other properties. If played as a resource card, the player must discard from their hand, and it is shuffled back into the deck.
-
+The Building cards can be chosen to represent a Resource Type (wood, stone, clay, grain, wool). If played as a Resource Type, it has no other properties. If played as a resource card for production, the player must discard from their hand, and it is shuffled back into the deck.
 
 ## Goods Cards
-In the physical game, the backs of each building card (except Charburner) can be played as a 'goods' card. They represent the outputs of each production building, with 1 card = 1 goods produced from that building. Each good has a specific goods value, represented by 'coins'. 
-
+In the physical game, the backs of each building card (except Charburner) can be played as a 'goods' card. They represent the outputs of each production building, with 1 card = 1 goods produced from that building. Each good has a specific goods value, represented in amount of 'coins'. 
 
 # Workers
 
 ## Main Worker 
-Properties
-- Sloppy Worker OR Efficient Worker (player must choose during Phase 2)
+Each player receives one main worker. Each main worker has two modes: sloppy and efficient worker. Players must choose between the two modes during Phase 2 of gameplay.
+* Efficient worker: players must use all resources required in order to produce goods, receives 2 goods after production
+* Sloppy worker: players can use one less required resource in order to produce goods, receives 1 good after production
 
 ## Assistant
-- Assistants can be hired to work on extra buildings, and conditions for buildings must be satisfied in order to hire one
-Properties
-- Cost to hire
-- Victory Point Value
+Assistants can be hired to work on extra buildings, during Phase 2. There are 2 assistants per player available for hire per round (e.g for 2 players, there are 4 assistants available). Each assistant card has a set of pre-requisite buildings required in order for players to hire. For example, one assistant may require 3 wood-based production buildings active on the player's building site before being able to hire. Each assistant card has a cost to hire (in coins) and a VP value.
 
+<br/>
 
+If a player already has an assistant hired, it is considered a permanent fixture on the building site. In order to move an assistant to another building, the player must pay 2 coins. 
 
 ## Market Display
 Shared area representing available resources each round.
