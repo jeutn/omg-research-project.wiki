@@ -1,19 +1,20 @@
-# Components
+# Overview
+A summary of all available components and elements within the game. 
 
-## Cards
+#Cards
 
 The game and gameplay are made up entirely of cards. The cards can be divided into two groups, whether they produce goods or not. 
 
 | **Production Cards** | **Non-Production Cards** |
 |----------------------|--------------------------|
-| Charburner           | Buildings - Market Office |
-| Buildings            | Worker                   |
+| Charburner           | Market Office Building (stone) |
+| Buildings (wood, grain, clay, wool) | Worker    |
 |                      | Assistant                |
 
-The Building cards can also represent Resource cards.
+Resource-based buildings (including the Market Office) are the cards that can be built on a player's building site. They represent any one of the resources (list: wood, stone, clay, grain, wool).  
 The backs of all Building cards also represent Goods, produced from the buildings. They have a specific economic value depending on which building they were produced from. 
 
-### Building Cards
+## Building Cards
 
 **Properties**
 
@@ -22,7 +23,7 @@ The backs of all Building cards also represent Goods, produced from the building
 | Coins to build<br/>Victory Point value<br/>Resource type<br/>Production input<br/>Production output(goods)<br/>Production chain<br/>Goods value| Production input<br/>Production output(Goods)<br/>Production chain<br/>Goods value| Coins to build<br/>Victory Point value<br/>Resource type | Coins to build<br/>Victory Point value<br/>Resource type<br/>Production input<br/>Production output(goods)<br/>Goods value |
 
 **Property conditions**
-* Cost to build (min:2, max:20)
+* Coins to build (min:2, max:20)
 * Victory Point value (min:2, max:4)
 * Resource type (list: wood, stone, clay, grain, wool)
 * Production input (2 resource types, each min:1, max:4; glassmaker: any 12 resources)
@@ -31,7 +32,7 @@ The backs of all Building cards also represent Goods, produced from the building
 * Goods value (min:1, max:8)
 
 **Production output (goods)**
-| Resource type | Building | Goods | Goods Value | 
+| Resource type | Building | Goods | Goods Value (Coins) | 
 |---------------|----------|-------|-------------|
 |      | charburner | coal | 1 | 
 | wood | tool maker | tools | 6 |
@@ -50,31 +51,38 @@ The backs of all Building cards also represent Goods, produced from the building
 | wool | tailor's shop | clothes | 4 |
 |      | weaving mill | fabric | 3 | 
 |      | butcher | meat | 7 | 
+| stone | market office | | | 
 
-### Resource Cards
-The Building cards can be chosen to represent a Resource Type (wood, stone, clay, grain, wool). If played as a Resource Type, it has no other properties. 
+**Building Card Distribution**
+In the physical game: there are a total of 94 Resource-based Buildings (including the Market Office). There are an equal distribution amongst grain, clay, wool and stone cards (17), with wood cards making up the majority (26). The wood cards have more variety in the different types of production buildings they have, and their production output. There are 16 different types of production buildings (detailed above), amongst the wood, grain, clay and wood cards.
+
+In a digital implementation, we will aim to keep in mind the distribution of resource-type cards and production buildings. To keep a sense of excitement or anticipation, we might randomise each card as it comes up*
 
 ### Market Office
-- Considered a Building card, but adds extra benefits and/or possible gameplay
-Properties
-- Resource Type (Stone)
-- Adds extra cards to hand OR adds extra resource to Market Display
+Considered a Building card, but adds extra benefits and/or possible gameplay
+Properties. When in play, it can add one specific resource (wood, stone, clay, grain, wool) permanently to the player's available resource inventory. Some Market Office cards also allow player's to receive extra hands into their hand at the start of a round. It can also act as a standalone resource of type: stone
 
-Notes:
-Still treated as a Building for construction and scoring
-Effects trigger based on game rules (define in mechanics section)
+## Resource Cards
+The Building cards can be chosen to represent a Resource Type (wood, stone, clay, grain, wool). If played as a Resource Type, it has no other properties. If played as a resource card, the player must discard from their hand, and it is shuffled back into the deck.
 
-### Worker
+
+## Goods Cards
+In the physical game, the backs of each building card (except Charburner) can be played as a 'goods' card. They represent the outputs of each production building, with 1 card = 1 goods produced from that building. Each good has a specific goods value, represented by 'coins'. 
+
+
+# Workers
+
+## Main Worker 
 Properties
 - Sloppy Worker OR Efficient Worker (player must choose during Phase 2)
 
-### Assistant
+## Assistant
 - Assistants can be hired to work on extra buildings, and conditions for buildings must be satisfied in order to hire one
 Properties
 - Cost to hire
 - Victory Point Value
 
-## Player
+# Player
 
 ### Properties
 - Hand (cards available for building, or resources) (min: 1 (charburner), max: 8)
