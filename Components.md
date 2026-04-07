@@ -82,6 +82,30 @@ Properties
 - Cost to hire
 - Victory Point Value
 
+
+
+## Market Display
+Shared area representing available resources each round.
+
+Properties:
+- Contains revealed cards from the deck
+- Updated during Dawn Phase and Dusk Phase
+Function:
+- Provides available goods for production
+- Introduces probabilistic outcomes (uncertain supply)
+
+### Actions
+| **Action**     | **Description** |
+|--------------  |-----------------|
+| Clear   | Reset Market Display |
+| Sunrise   | Draw cards until 2 half suns appear |
+| Sunset          | Draw cards until 2 half suns appear |
+| | |
+| | |
+
+# Economy System
+---
+
 # Player
 
 ### Properties
@@ -105,24 +129,6 @@ Properties
 - Actions are declared during planning and resolved later
 - Players act simultaneously, not turn-based in this phase
 
-## Market Display
-Shared area representing available resources each round.
-
-Properties:
-- Contains revealed cards from the deck
-- Updated during Dawn Phase and Dusk Phase
-Function:
-- Provides available goods for production
-- Introduces probabilistic outcomes (uncertain supply)
-
-### Actions
-| **Action**     | **Description** |
-|--------------  |-----------------|
-| Clear   | Reset Market Display |
-| Sunrise   | Draw cards until 2 half suns appear |
-| Sunset          | Draw cards until 2 half suns appear |
-| | |
-| | |
 
 ## Relationships Between Components
 - Cards -> define all gameplay elements
