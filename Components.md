@@ -1,7 +1,7 @@
 # Overview
-A summary of all available components and elements within the game. 
+A summary of all available components and elements within the game. Refer to [[Actions]] for a description of listed actions. 
 
-#Cards
+# Cards
 
 The game and gameplay are made up entirely of cards. The cards can be divided into two groups, whether they produce goods or not. 
 
@@ -54,7 +54,7 @@ The backs of all Building cards also represent Goods, produced from the building
 | stone | market office | | | 
 
 **Building Card Distribution**
-In the physical game: there are a total of 94 Resource-based Buildings (including the Market Office). There are an equal distribution amongst grain, clay, wool and stone cards (17), with wood cards making up the majority (26). The wood cards have more variety in the different types of production buildings they have, and their production output. There are 16 different types of production buildings (detailed above), amongst the wood, grain, clay and wood cards.
+In the physical game: there are a total of 94 Resource-based Buildings (including the Market Office). There are an equal distribution amongst grain, clay, wool and stone cards (17), with wood cards making up the majority (26). The wood cards have more variety in the different types of production buildings they have, and their production output. There are 16 different types of production buildings (detailed above), amongst the wood, grain, clay and wood cards. Amongst the production buildings: (min:3, max:8). 
 
 In a digital implementation, we will aim to keep in mind the distribution of resource-type cards and production buildings. To keep a sense of excitement or anticipation, we might randomise each card as it comes up*
 
@@ -82,51 +82,63 @@ Assistants can be hired to work on extra buildings, during Phase 2. There are 2 
 
 If a player already has an assistant hired, it is considered a permanent fixture on the building site. In order to move an assistant to another building, the player must pay 2 coins. 
 
-## Market Display
-Shared area representing available resources each round.
-
-Properties:
-- Contains revealed cards from the deck
-- Updated during Dawn Phase and Dusk Phase
-Function:
-- Provides available goods for production
-- Introduces probabilistic outcomes (uncertain supply)
+# Market Display
+Shared area representing available resources for use in production each round. There is a min:4 cards per market display, due to the condition of 2 half-suns being present each in phase 1 and 3. Cards are drawn from the shuffled deck (introducing probabilistic outcomes due to uncertain supply). 
 
 ### Actions
 | **Action**     | **Description** |
 |--------------  |-----------------|
-| Clear   | Reset Market Display |
-| Sunrise   | Draw cards until 2 half suns appear |
-| Sunset          | Draw cards until 2 half suns appear |
-| | |
-| | |
+| ShuffleDeck | shuffle deck before drawing cards | 
+| ClearDisplay   | Reset Market Display after each round |
+| DrawCard   | Draw cards |
+| RevealCard | Reveal drawn cards to tableau |
+| CheckSun   | Stopping condition if 2 half-suns appear | 
 
 # Economy System
 ---
 
 # Player
 
-### Properties
-- Hand (cards available for building, or resources) (min: 1 (charburner), max: 8)
-- Worker (sloppy or efficient)
-- Assistants (if active)
-- Buildings Site (active buildings)
-- Inventory (goods by type and quantity)
-- Economy (total coins and Victory Points)
+## Starting conditions
+* 1 Charburner
+* 1 Main Worker
+* 7 goods (coal) 
+* 5 random production building cards 
 
-### Actions
-| **Action**     | **Description** |
-|--------------  |-----------------|
-| SelectWorker   | Select Sloppy Worker or Efficient Worker |
-| AssignWorker   | Assign worker to Building |
-| Build          | Select Building from hand to build after production of goods |
-| SelectBuilding | Select Building to produce goods from |
-| | |
+## Player Components 
+
+| Components | Description/Conditions |
+|------------|------------------------|
+| Player hand | set of building cards, can be used for building or production input; min:5 |
+| Worker | each round, choose either sloppy or efficient, must have 1 | 
+| Assistants | min: 0, max: 2 | 
+| Goods inventory | goods by type, quantity | 
+| Buildings site | set of active buildings available for production, visually in front of the player; min: 1 (Charburner), max: 8 | 
+| Economy | total coins owned, total Victory Points owned | 
+
+### Actions that the player can invoke 
+| **Action**     |
+|--------------  |
+| SelectWorker   |
+| AssignWorker   |
+| BuildBuilding  |
+| SelectBuilding |
+| DiscardCard | 
+| SelectBuildingToBuild | 
+| HireAssistant | 
+| ProduceGoods |
+| UpdateGoodsInventory | 
+| PayCoins |
+| UpdateCoins | 
+| ReplaceHand | 
+| MoveAssistant | 
+| ConsumeResources | 
+| ProductionChain | 
+| UpdateBuildingSite | 
 
 **Action Notes (for digitisation)**
-- Actions are declared during planning and resolved later
-- Players act simultaneously, not turn-based in this phase
-
+* Actions are declared during planning and resolved later
+* Players act simultaneously, not turn-based in this phase
 
 ## Relationships Between Components
 - Cards -> define all gameplay elements
