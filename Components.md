@@ -145,14 +145,5 @@ Victory Points are used to determine the overall winner. Players earn VPs by bui
 * Actions are declared during planning and resolved later
 * Players act simultaneously, not turn-based in this phase
 
-## Relationships Between Components
-- Cards -> define all gameplay elements
-- Buildings -> produce goods using Market + Inventory
-- Workers / Assistants -> enable production
-- Market Display -> defines available resources
-- Player Actions -> determine what gets resolved
-
-
-
 
 
