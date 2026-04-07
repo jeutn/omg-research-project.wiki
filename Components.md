@@ -95,7 +95,12 @@ Shared area representing available resources for use in production each round. T
 | CheckSun   | Stopping condition if 2 half-suns appear | 
 
 # Economy System
----
+
+## Coins
+The main economical resource in the game is goods. Each good has a corresponding economical value, represented by coins. Players can earn coins by producing goods. Players lose coins by building and hiring assistants. 
+
+## Victory Points (VPs)
+Victory Points are used to determine the overall winner. Players earn VPs by building buildings, hiring assistants and paying with coins (5 coins = 1 VP). VPs are calculated during the final round. The player with the highest VPs is crowned the winner. 
 
 # Player
 
