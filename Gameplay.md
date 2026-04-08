@@ -105,31 +105,6 @@ Effect: Pay Cost to Build (in Coins), move building to player’s Building Site 
 - Play one additional round
 - Tally VPs, player with the highest wins
 
-### Player Decisions
-1. Choosing a Worker Mode
-<br> Players decide between:
-- Efficient Worker (safer, more reliable production)
-- Sloppy Worker (riskier, but potentially more flexible)
-
-2. Selecting Buildings to Activate
-Players choose which building to run this round.
-This decision depends on:
-- Available resources
-- Market uncertainty
-
-3. Build vs Hire Assistant
-Players must choose between:
-- Building a new building, allowing for expansion of production and goods OR
-- Hiring an assistant, which can help improve short-term output
-
-### Market Uncertainty
-A key part of gameplay is unpredictability.
-The market is revealed gradually and players must commit before full information is known
-
-This creates:
-- Risk management decisions
-- Strategic guessing
-
 ### Progression
 
 As the game progresses:
@@ -137,14 +112,6 @@ As the game progresses:
 - Players create production chains
 - Efficiency increases over time
 
-### Economic value
-
-Players generate value by:
-- Producing goods
-- Converting goods into coins
-- Getting Victory Points from built buildings and coins 
-
-### Endgame
 Toward the end of the game:
 - Production becomes more powerful
 - Decisions become tighter
