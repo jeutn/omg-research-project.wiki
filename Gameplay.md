@@ -28,7 +28,7 @@ Draw cards #1 (Market Display Opens - Sunrise) → Plan actions → Draw cards #
 ## Round Structure
 Each round consists of 4 phases executed in order.
 
-### Phase 1 — Draw Phase #1 (Market Display opens - Sunrise)
+### Phase 1 — Preparation - Draw Phase #1 (Market Display opens - Sunrise)
 Step 1: Set-up
 - Each player is dealt 2 cards from the deck into their hand
 Step 2: Market Display opens (Sunrise)
