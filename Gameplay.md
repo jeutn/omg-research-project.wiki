@@ -60,7 +60,7 @@ Notes:
 - All decisions are locked in before Phase 3
 - No changes after this phase
 
-### Phase 3 — Draw Cards #2 (Market Display Closes - Sunset)
+### Phase 3 — Resource Finalisation - Draw Cards #2 (Market Display Closes - Sunset)
 - Continue drawing cards onto the tableau
 - Stop when 2 additional Half Sun symbols appear
 
