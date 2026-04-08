@@ -185,7 +185,7 @@ Actions invoked:
 
 | | |
 |---------------|-|
-| **Mechanic**  | Reveal cards from the deck into the shared tableau until 2 half-sun symbols appear (partial market reveal; remaining cards stay hidden for later phase) |
+| **Mechanic**  | Reveal cards from the deck onto the shared tableau until 2 half-sun symbols appear (partial market reveal; remaining cards stay hidden for later phase) |
 | **Dynamic**   | Creates incomplete information about total resource inventory; forces players to make production/build decisions under uncertainty; encourages risk assessment and probabilistic thinking about what may appear later |
 | **Aesthetic** | Tension from uncertainty (challenge); anticipation of future reveals; excitement/hope when committing to a plan without full information (sensation) |
 
