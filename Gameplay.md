@@ -21,7 +21,7 @@ Draw cards #1 (Market Display Opens - Sunrise) → Plan actions → Draw cards #
 
 ## Setup 
 - Player is dealt 1 Charburner + 1 Main Worker
-- Assistants are placed on the side of tableau
+- Assistants are placed on the side of tableau (2 per player) 
 - Player is dealt 5 cards into their hand
 - Player is dealt 7 cards to be put on Charburner (represents Goods)
 
