@@ -3,7 +3,7 @@ For a summary of the gameplay loop, see [[Gameplay]]. This page details the mech
 
 See [[Actions]] for a list of possible game actions.
 
-# Analysis using MDA Framework
+# Analysis using MDA Framework & Formal Analysis 
 
 ## Summary
 The Mechanics-Dynamics-Aesthetics (MDA) Framework describes a methodology to analyse game design and development, presented by Hunicke et. al. (2001). It helps with understanding the relationship between Mechanics (the components/actions of the game), Dynamics (the run-time behaviour of the mechanics acting on player inputs) and Aesthetics (the emotional responses from the player). 
