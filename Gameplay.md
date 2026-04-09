@@ -100,6 +100,9 @@ Add produced goods to:
 Condition: Player queued a building in Phase 2
 Effect: Pay Cost to Build (in Coins), move building to player’s Building Site (face up)
 
+### Clean-up
+After all production has concluded, clear the Market Display. The next round will then start.
+
 ## Game End
 - Trigger: Any player reaches 8 Buildings
 - Final Round: Complete the current round
