@@ -6,6 +6,7 @@ After playing the game ourselves, here are some notes about gameplay which may b
 * It was more interesting and fun when there was a 'host' to narrate and announce what phase of the round it was - helped the game move along, but it was a bit of effort for one person to narrate the whole time - perhaps automate some of this
 * Through playing the game, getting to 8 buildings sometimes took too long and it got a bit repetitive, perhaps lessen amount of rounds or make some parts more efficient
 * If all players make choices simultaneously, after a small amount of time, players would announce their choices - digitising could involve time limits and symbols representing other player's decisions 
+* The multi-use card is very interesting and unique design, although it could be more visually easy if the buildings and resources were separate (but then when paying with resources, players lose the chance to build it as a building) - how to balance this when digitising 
 
 
 Some noteworthy comments from real players include:
