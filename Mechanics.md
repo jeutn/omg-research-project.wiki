@@ -62,7 +62,7 @@ Actions invoked:
 Actions invoked:
 * SelectPlayer(players[])
 
-*NB: In the physical board game, the turn structure and 'active' player describes the player who will 'host' or narrate for that round. All other actions are performed simultaneously. In a digital version, this may be automated to reduce load on the player, as these activities are considered 'housekeeping'. Therefore, when digitising, this mechanic may be chosen to be omitted. 
+*NB: In the physical board game, the turn structure and 'active' player describes the player who will 'host' or narrate for that round. All other actions are performed simultaneously. In a digital version, this may be automated to reduce load on the player, as these activities are considered 'housekeeping'. This hosting has little impact on a player's decision-making or strategising during gameplay. Therefore, when digitising, this mechanic may be chosen to be omitted. 
 
 ## Phase 1 - Preparation (Draw Cards #1 - Market Display opens for sunrise)
 
