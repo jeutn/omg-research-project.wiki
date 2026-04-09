@@ -1,5 +1,5 @@
 # Overview
-A summary of all available components and elements within the game. Refer to [[Actions]] for a description of listed actions. 
+A summary of all available components and elements within the game. 
 
 # Cards
 
@@ -140,10 +140,6 @@ Victory Points are used to determine the overall winner. Players earn VPs by bui
 | ConsumeResources | 
 | ProductionChain | 
 | UpdateBuildingSite | 
-
-**Action Notes (for digitisation)**
-* Actions are declared during planning and resolved later
-* Players act simultaneously, not turn-based in this phase
 
 
 
