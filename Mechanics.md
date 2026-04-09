@@ -18,7 +18,12 @@ The Mechanics-Dynamics-Aesthetics (MDA) Framework describes a methodology to ana
 | **Dynamic**   | Creates equal starting conditions; players begin with identical capabilities* |
 | **Aesthetic** | Creates a sense of clarity and readiness, as players recognise a fair starting point and begin thinking about possible strategies |
 
-*While starter cards are the same, the Charburner may require different types of resources (but same amount per player) to start production
+*NB: While starter cards are the same, the Charburner may require different types of resources (but same amount per player) to start production. This allows for players to have different starting conditions each time, leading to variability in gameplay actions. 
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: Each player receives fixed starting cards; shared tableau is reset to an empty state
+* **Action → System Response**: System distributes predefined cards to all players → system clears any existing shared state
+* **Dependencies**: Sets up the basic conditions for the rest of the game; later actions like production and building, and inventory management rely on these starting resources
 
 Actions invoked:
 * DealCards(type, num)
@@ -32,6 +37,11 @@ Actions invoked:
 | **Dynamic**   | Adds randomness with starting resources (Buildings and Goods) to start planning and strategising; creates diversity in early game options |
 | **Aesthetic** | Evokes curiosity and anticipation as players discover their starting options and consider potential directions for individual gameplay |
 
+**Formal Analysis of Gameplay**
+* **Game State Change**: Each player’s hand are filled with 5 random cards from the deck
+* **Action → System Response**: The system shuffles the deck and deals cards to players, assigning certain amounts of buildings and goods
+* **Dependencies**: Depends on the deck’s composition and and introduces randomness; directly affects what strategies players can consider early in the game, or how players can structure their gameplay to produce the most profit
+
 Actions invoked:
 * ShuffleDeck
 * DealCards(type, num)
@@ -43,6 +53,11 @@ Actions invoked:
 | **Mechanic**  | Select a player to act as 'host' or 'active player' for this round; establish clockwise turn order for action resolution |
 | **Dynamic**   | Introduces structured turn-taking and pacing; decision-making temporarily in the active player's power; creates anticipation and downtime for others while they observe and plan |
 | **Aesthetic** | Creates anticipation and attentiveness, as players prepare to act or observe others before their turn |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: One player is assigned as the starting player, and the turn order for the round is set
+* **Action → System Response**: The system selects a player and assigns them as the active player, defining the order of play
+* **Dependencies**: When players are the active player, they host that particular round, dealing cards and narrating - player is able to influence the pace of the round. Being the active player should not affect the strategy and decision-making autonomy of other players
 
 Actions invoked:
 * SelectPlayer(players[])
@@ -59,6 +74,11 @@ Actions invoked:
 | **Dynamic**   | Enables chance and risk management; players can mitigate poor draws but sacrifice current options; introduces a trade-off between certainty and potential improvement |
 | **Aesthetic** | Creates tension and a sense of control, as players decide whether to risk their current hand for a potentially better one |
 
+**Formal Analysis of Gameplay**
+* **Game State Change**: Player’s entire hand is discarded and replaced with a new set of cards of equal size
+* **Action → System Response**: Player triggers replacement → system removes current hand and draws new cards of equal amount from the deck, this action can only be performed once at the start of each round
+* **Dependencies**: Depends on player's current hand, deck composition and introduces randomness; directly affects player's options for upcoming production and building decisions
+
 Actions invoked:
 * ReplaceHand
 
@@ -69,6 +89,11 @@ Actions invoked:
 | **Mechanic**  | Reveal cards from the deck onto the shared tableau until 2 half-sun symbols appear (partial market reveal; remaining cards stay hidden for later phase) |
 | **Dynamic**   | Creates incomplete information about total resource inventory; forces players to make production/build decisions under uncertainty; encourages risk assessment and probabilistic thinking about what may appear later |
 | **Aesthetic** | Evokes uncertainty and anticipation, as players react to partial information and speculate about what might appear next |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: Shared tableau is partially filled with revealed cards until the stopping condition is met
+* **Action → System Response**: System draws and reveals cards sequentially (one by one) → checks for half-sun condition → stops when condition is met
+* **Dependencies**: Depends on distribution of symbols in the deck; influences player production planning and probability estimation of resource availability 
 
 Actions invoked:
 * DrawCard(deck)
@@ -83,6 +108,11 @@ Actions invoked:
 | **Dynamic**   | Forces commitment under incomplete information; players must evaluate between available resources vs potential future supply; differentiation in player strategies based on risk taken |
 | **Aesthetic** | Creates tension and commitment, as players lock in a choice without knowing the full outcome, anticipation for the final market reveal |
 
+**Formal Analysis of Gameplay**
+* **Game State Change**: One building per player is marked as active for production this round
+* **Action → System Response**: Player selects a building → system assigns it as the active production target, only that particular building can produce goods via main worker for this round 
+* **Dependencies**: Depends on available buildings in hand and visible resources; player chooses based on potential future resources that may be revealed based on chance; interacts with worker assigned and resource inventory
+
 Actions invoked:
 * SelectBuildingForProduction(hand)
 
@@ -93,6 +123,11 @@ Actions invoked:
 | **Mechanic**  | Allow each player to choose a worker type (Sloppy Worker or Efficient Worker) to assign to the selected building for production |
 | **Dynamic**   | Introduces a risk–reward trade-off, Efficient Worker increases reliability but require more resources, while Sloppy Worker allows flexibility at reduced efficiency; players adjust choices based on expected resource availability |
 | **Aesthetic** | Produces a feeling of caution decision-making, do players risk the market for higher profit or play it safe for guaranteed production? |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: Selected worker is assigned to the chosen building, modifying production conditions for that round
+* **Action → System Response**: Player selects worker type → system binds worker to building and applies corresponding production rules
+* **Dependencies**: Depends on expected resource availability; directly affects production success and goods outputted and its value
 
 Actions invoked:
 * SelectWorker([efficient, sloppy])
@@ -106,6 +141,11 @@ Actions invoked:
 | **Dynamic**   | Introduces hidden information to all players; players invest resources for future benefit while obscuring their strategy from others|
 | **Aesthetic** | Creates a sense of secrecy and personal planning, as players commit to future strategies without revealing intentions |
 
+**Formal Analysis of Gameplay**
+* **Game State Change**: Selected building is reserved (hidden for other players) for later construction; resources are not yet deducted
+* **Action → System Response**: Player selects building → system places it in a pending build state on player tableau
+* **Dependencies**: Depends on current hand and future predicted resource availability; interacts with later coins payment and construction resolution on the player's building site (or resolution of being forfeited if choosing not to build/can't build)
+
 Actions invoked:
 * SelectBuildingToBuild(building, cost)
 * AddBuildingToTableau(player, building)
@@ -117,6 +157,11 @@ Actions invoked:
 | **Mechanic**  | Allow players to optionally move an assistant from one building to another by paying 2 coins. Assistant must be active for this to be allowed. |
 | **Dynamic**   | Enables reallocation of production support; allows players to adapt their production based on changing needs |
 | **Aesthetic** | Produces a feeling of control and adaptability, as players adjust their setup to better suit their strategy |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: Assistant is reassigned from one building to another; player's coin total is reduced by 2
+* **Action → System Response**: Player selects assistant and target building → system updates and adds additional production → deducts coins
+* **Dependencies**: Requires active assistant and sufficient coins; affects production efficiency in later steps
 
 Actions invoked:
 * SelectAssistant
@@ -133,6 +178,11 @@ Actions invoked:
 | **Dynamic**   | Completes previously hidden information; resolves uncertainty from earlier decisions; determines resource availability for production outcomes |
 | **Aesthetic** | Creates a moment of reveal and resolution, as uncertainty is replaced with full information and outcomes become clear |
 
+**Formal Analysis of Gameplay**
+* **Game State Change**: Shared tableau is completed with additional revealed cards until the stopping condition is met
+* **Action → System Response**: System continues drawing and revealing cards one by one → checks half-sun condition → stops when complete
+* **Dependencies**: Depends on deck composition; resolves earlier uncertainty and finalises available resources for production
+
 Actions invoked:
 * DrawCard(deck)
 * RevealCard
@@ -148,6 +198,11 @@ Actions invoked:
 | **Dynamic**   | Rewards accurate prediction and resource management |
 | **Aesthetic** | Creates satisfaction and reward as players see their plans successfully resolve itself |
 
+**Formal Analysis of Gameplay**
+* **Game State Change**: Resources are consumed; new goods are added to player inventory; coin totals are updated
+* **Action → System Response**: System checks resource availability from player hand & market display → consumes required inputs → generates output based on worker type → updates inventory and coins
+* **Dependencies**: Depends on combined resources from hand, market, and buildings; influenced by earlier production and worker decisions
+
 Actions invoked:
 * ConsumeResources(tableau, optional hand)
 * ProduceGoods(worker type, building)
@@ -162,6 +217,11 @@ Actions invoked:
 | **Dynamic**   | Punishes poor prediction or risk-taking; reinforces importance of planning under uncertainty |
 | **Aesthetic** | Produces disappointment and frustration, highlighting the risk of earlier decisions. Players use this learning for future play |
 
+**Formal Analysis of Gameplay**
+* **Game State Change**: No resources are consumed and no goods are produced; player state remains unchanged i.e player essentially forfeits a turn to produce
+* **Action → System Response**: System checks requirements → detects insufficient resources → cancels production
+* **Dependencies**: Depends on resource availability and prior decisions; reinforces outcomes of earlier risk-taking
+
 Actions invoked:
 
 ### 13. Produce goods with building production chain
@@ -171,6 +231,11 @@ Actions invoked:
 | **Mechanic**  | Invoked after initial production has commenced. Use extra resources from hand or market display to produce additional goods. Output goods from other buildings can also be used. Receive goods, update goods inventory and total coins value |
 | **Dynamic**   | Rewards efficient building order and planning |
 | **Aesthetic** | Creates satisfaction and enjoyment from optimisation, as players gain more goods from their strategic planning |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: Additional goods are produced through chained building effects; goods inventory and coins increase
+* **Action → System Response**: System evaluates eligible chains → consumes additional resources if available → produces further outputs
+* **Dependencies**: Depends on chosen building chain and available resources; interacts with earlier production outcomes (linked chain production is available if >=1 good is produced via initial production)
 
 Actions invoked:
 * ProductionChain
@@ -184,6 +249,11 @@ Actions invoked:
 | **Mechanic**  | Allow players to optionally trigger an additional production using a hired assistant after the main worker resolves production. Update goods inventory and total coins value |
 | **Dynamic**   | Enables chained production and increased efficiency; rewards prior investment in assistants |
 | **Aesthetic** | Produces a sense of payoff and reinforcement, as earlier investments lead to additional benefits |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: Additional production occurs using assistant; goods and coins increase
+* **Action → System Response**: System triggers secondary production using assistant → consumes resources → updates inventory and coins
+* **Dependencies**: Requires previously assigned assistant and sufficient resources; builds on prior investment decisions
 
 Actions invoked:
 * ConsumeResources(tableau, optional hand)
@@ -199,6 +269,11 @@ Actions invoked:
 | **Dynamic**   | Enforces consequences for earlier decisions; encourages careful planning before selecting builds |
 | **Aesthetic** | Creates either satisfaction or regret, depending on whether earlier commitments successfully pay off or not |
 
+**Formal Analysis of Gameplay**
+* **Game State Change**: Building is either added to player's building site (if cost paid) or discarded back into deck 
+* **Action → System Response**: System checks if player pays required cost → if yes, constructs building → if no, discards card
+* **Dependencies**: Depends on earlier build selection and available resources; affects future production capacity
+
 Actions invoked:
 * AddBuilding(building)
 * PayCoins
@@ -210,6 +285,11 @@ Actions invoked:
 | **Mechanic**  | Complete the production phase by adding produced goods to inventory, updating newly built buildings and inventories |
 | **Dynamic**   | Consolidates all production outcomes; resets the game state for the next round |
 | **Aesthetic** | Creates a sense of closure and reflection, as players review the outcomes of their decisions |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: All production results are consolidated; inventories and building states are updated
+* **Action → System Response**: System updates all player resources, buildings, and coins inventory → prepares state for next round
+* **Dependencies**: Aggregates outcomes from all previous production steps; resets conditions for future actions
 
 Actions invoked:
 * UpdateGoodsInventory
@@ -224,6 +304,11 @@ Actions invoked:
 | **Dynamic**   | Resets the market for the next round; ensures no carry-over of resources and allows for new cards to be dealt in next round |
 | **Aesthetic** | Produces a sense of reset and anticipation, as the game prepares for a new round with unknown possibilities |
 
+**Formal Analysis of Gameplay**
+* **Game State Change**: All cards are removed from the shared tableau (market display) and returned to the deck
+* **Action → System Response**: System clears tableau → reintegrates cards into deck
+* **Dependencies**: Prepares for next round’s draw; removes previously available shared resources
+
 Actions invoked:
 * ClearDisplay
 
@@ -237,6 +322,11 @@ Actions invoked:
 | **Dynamic**   | Triggers endgame condition; creates urgency for remaining players to maximise actions |
 | **Aesthetic** | Creates urgency and heightened tension, as players realise opportunities are running out; excitement for final results and outcomes |
 
+**Formal Analysis of Gameplay**
+* **Game State Change**: Game enters final round state once current is completed
+* **Action → System Response**: System checks building count → if threshold reached, notice to players to finish the current round → flags that the next round will be the final round using all production chains 
+* **Dependencies**: Depends on number of constructed buildings; affects player decision urgency in remaining turns
+
 Actions invoked:
 * CheckEight
 * FinalRoundSignal
@@ -248,6 +338,11 @@ Actions invoked:
 | **Mechanic**  | Resolve production across buildings for all players, including chained production for all buildings regardless of if there is a worker active. Receive goods and update goods inventory, total coins value |
 | **Dynamic**   | Enables full building activation; rewards strategic planning from previous rounds |
 | **Aesthetic** | Produces a strong sense of payoff and culmination, as players see their full strategy in action |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: All buildings produce goods regardless of worker assignment; inventories and coins increase
+* **Action → System Response**: System triggers production across all eligible buildings → applies chaining → updates resources
+* **Dependencies**: Depends on all available buildings active for a player; reflects cumulative effects of earlier strategic decisions
 
 Actions invoked:
 * ProductionChain
@@ -263,6 +358,11 @@ Actions invoked:
 | **Dynamic**   | Determines the winner; rewards careful resource management throughout the game |
 | **Aesthetic** | Creates suspense and evaluation, as players compare outcomes and reflect on their overall performance |
 
+**Formal Analysis of Gameplay**
+* **Game State Change**: Player scores are finalised based on buildings VP value and converted resources
+* **Action → System Response**: System calculates points from buildings → converts remaining coins → updates total scores
+* **Dependencies**: Depends on all accumulated resources (goods) and constructed buildings throughout the game
+
 Actions invoked:
 * CalculateVPFromBuildings
 * ConvertCoinsToVP
@@ -275,6 +375,11 @@ Actions invoked:
 | **Mechanic**  | Compare total victory points of all players and identify the player with the highest score as the winner |
 | **Dynamic**   | Resolves the game outcome; provides closure to competition; finalises rankings among players |
 | **Aesthetic** | Produces closure, along with feelings of satisfaction or disappointment depending on the result |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: Winning player is determined and game state is finalised
+* **Action → System Response**: System compares total victory points → selects highest scoring player as winner
+* **Dependencies**: Depends on final score calculations; concludes all prior game processes
 
 Actions invoked:
 * IdentifyWinner
@@ -342,4 +447,9 @@ Affects:
 | **Mechanic**  | |
 | **Dynamic**   | |
 | **Aesthetic** | |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: 
+* **Action → System Response**: 
+* **Dependencies**: 
 
