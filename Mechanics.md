@@ -8,9 +8,9 @@ See [[Actions]] for a list of possible game actions.
 ## Summary
 The Mechanics-Dynamics-Aesthetics (MDA) Framework describes a methodology to analyse game design and development, presented by Hunicke et. al. (2001). It helps with understanding the relationship between Mechanics (the components/actions of the game), Dynamics (the run-time behaviour of the mechanics acting on player inputs) and Aesthetics (the emotional responses from the player). 
 
-### Phase 0: Set-up
+## Phase 0: Set-up
 
-**01. Initial hand/game set-up (each player receives 1 Charburner, 1 Worker, shared tableau remains empty for now)**
+### 01. Initial hand/game set-up (each player receives 1 Charburner, 1 Worker, shared tableau remains empty for now)
 
 | | |
 |---------------|-|
@@ -24,7 +24,7 @@ Actions invoked:
 * DealCards(type, num)
 * ClearTable
 
-**02. Shuffle cards and deal 5 random Building cards into each player hand, deal 7 Goods into each player's Charburner**
+### 02. Shuffle cards and deal 5 random Building cards into each player hand, deal 7 Goods into each player's Charburner
 
 | | |
 |---------------|-|
@@ -36,7 +36,7 @@ Actions invoked:
 * ShuffleDeck
 * DealCards(type, num)
 
-**03. Choose a player to go first and act as 'active player'**
+### 03. Choose a player to go first and act as 'active player'
 
 | | |
 |---------------|-|
@@ -49,9 +49,9 @@ Actions invoked:
 
 *NB: In the physical board game, the turn structure and 'active' player describes the player who will 'host' or narrate for that round. All other actions are performed simultaneously. In a digital version, this may be automated to reduce load on the player, as these activities are considered 'housekeeping'. Therefore, when digitising, this mechanic may be chosen to be omitted. 
 
-### Phase 1 - Preparation (Draw Cards #1 - Market Display opens for sunrise)
+## Phase 1 - Preparation (Draw Cards #1 - Market Display opens for sunrise)
 
-**04. Players can choose to replace their hand with new cards of the same amount (optional)**
+### 04. Players can choose to replace their hand with new cards of the same amount (optional)
 
 | | |
 |---------------|-|
@@ -62,7 +62,7 @@ Actions invoked:
 Actions invoked:
 * ReplaceHand
 
-**05. (Market Display opens) Draw cards onto tableau until 2 half-suns appear**
+### 05. (Market Display opens) Draw cards onto tableau until 2 half-suns appear
 
 | | |
 |---------------|-|
@@ -75,7 +75,7 @@ Actions invoked:
 * RevealCard
 * CheckSun(half-sun symbols == 2)
 
-**06. Players choose a building for production**
+### 06. Players choose a building for production
 
 | | |
 |---------------|-|
@@ -86,7 +86,7 @@ Actions invoked:
 Actions invoked:
 * SelectBuildingForProduction(hand)
 
-**07. Players choose worker type **
+### 07. Players choose worker type 
 
 | | |
 |---------------|-|
@@ -98,7 +98,7 @@ Actions invoked:
 * SelectWorker([efficient, sloppy])
 * AssignWorkerToBuilding(worker, building)
 
-**08. (OPT) Choose a building from player hand to build this round after production**
+### 08. (OPT) Choose a building from player hand to build this round after production
 
 | | |
 |---------------|-|
@@ -110,9 +110,8 @@ Actions invoked:
 * SelectBuildingToBuild(building, cost)
 * AddBuildingToTableau(player, building)
 
-**09. (OPT) Move an assistant (if in use) to another building by paying 2 coins**
+### 09. (OPT) Move an assistant (if in use) to another building by paying 2 coins
 
-**template**
 | | |
 |---------------|-|
 | **Mechanic**  | Allow players to optionally move an assistant from one building to another by paying 2 coins. Assistant must be active for this to be allowed. |
@@ -124,9 +123,9 @@ Actions invoked:
 * MoveToBuilding(building)
 * PayCoins(num)
 
-### Phase 3 - Resource Finalisation (Draw Cards #2 - Market Display closes for sunset)
+## Phase 3 - Resource Finalisation (Draw Cards #2 - Market Display closes for sunset)
 
-**10. (Sunset - Market Display closes) Draw cards onto tableau until 2 half-suns appear**
+### 10. (Sunset - Market Display closes) Draw cards onto tableau until 2 half-suns appear
 
 | | |
 |---------------|-|
@@ -139,9 +138,9 @@ Actions invoked:
 * RevealCard
 * CheckSun(half-sun symbols == 2)
 
-### Phase 4 - Production
+## Phase 4 - Production
 
-**11. Successfully produce goods **
+### 11. Successfully produce goods 
 
 | | |
 |---------------|-|
@@ -155,7 +154,7 @@ Actions invoked:
 * UpdateGoodsInventory
 * UpdateCoins
 
-**12. Fail to produce goods**
+### 12. Fail to produce goods
 
 | | |
 |---------------|-|
@@ -165,7 +164,7 @@ Actions invoked:
 
 Actions invoked:
 
-**13. Produce goods with building production chain**
+### 13. Produce goods with building production chain
 
 | | |
 |---------------|-|
@@ -178,7 +177,7 @@ Actions invoked:
 * UpdateGoodsInventory
 * UpdateCoins
 
-**14. (OPT) If assistant has been hired, produce goods with assistant after main worker has finished**
+### 14. (OPT) If assistant has been hired, produce goods with assistant after main worker has finished
 
 | | |
 |---------------|-|
@@ -192,7 +191,7 @@ Actions invoked:
 * UpdateGoodsInventory
 * UpdateCoins
 
-**15. (OPT) Build building (if chosen previously to build one) by paying >= cost required. Forfeit card if choosing to not build/can't build**
+### 15. (OPT) Build building (if chosen previously to build one) by paying >= cost required. Forfeit card if choosing to not build/can't build
 
 | | |
 |---------------|-|
@@ -204,7 +203,7 @@ Actions invoked:
 * AddBuilding(building)
 * PayCoins
 
-**16. Finalise and end production**
+### 16. Finalise and end production
 
 | | |
 |---------------|-|
@@ -217,7 +216,7 @@ Actions invoked:
 * UpdateBuildingSite
 * UpdateCoins
 
-**17. Clear the market display**
+### 17. Clear the market display
 
 | | |
 |---------------|-|
@@ -228,7 +227,7 @@ Actions invoked:
 Actions invoked:
 * ClearDisplay
 
-### Game End
+## Game End
 
 **18. Signal to play one more round if any player has reached 8 buildings **
 
@@ -242,7 +241,7 @@ Actions invoked:
 * CheckEight
 * FinalRoundSignal
 
-**19. Produce with all production chains**
+### 19. Produce with all production chains
 
 | | |
 |---------------|-|
@@ -256,7 +255,7 @@ Actions invoked:
 * UpdateGoodsInventory
 * UpdateCoins
 
-**20. At the end of final round, tally VPs across all players and convert using remaining coins **
+### 20. At the end of final round, tally VPs across all players and convert using remaining coins 
 
 | | |
 |---------------|-|
@@ -269,7 +268,7 @@ Actions invoked:
 * ConvertCoinsToVP
 * UpdateTotalVP
 
-**21. Notify winner by choosing player with the highest amount of VPs**
+### 21. Notify winner by choosing player with the highest amount of VPs
 
 | | |
 |---------------|-|
@@ -282,7 +281,7 @@ Actions invoked:
 
 # Gameplay systems 
 
-### Player Decisions
+## Player Decisions
 1. Choosing a Worker Mode
 <br> Players decide between:
 - Efficient Worker (safer, more reliable production)
