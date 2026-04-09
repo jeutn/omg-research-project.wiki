@@ -1,5 +1,8 @@
 [[Home]]  <br>
 [[Gameplay]] <br>
-[[Mechanics]] <br>
+[[Components]] <br>
+[[Mechanics]] and [[Actions]] <br>
 [[Game State Model]] <br>
 [[Temporal Structure Analysis]] <br>
+[[Information Analysis of Gameplay]] <br>
+[[Play Notes & Other Opinions]]
