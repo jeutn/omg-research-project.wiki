@@ -1,31 +1,49 @@
 # Global State
 
 ### Deck
-- Ordered list of remaining cards
-- Source of all draws
-<br> Rules:
-- Cards are drawn from the top
-- Shuffled before each round
-- Cards discarded from player hands are reintegrated into deck
+**Type**: List<Card>
+**Description**: Represents the draw pile
+
+**Invariants**:
+* deck.size > 0 at all times 
+* Cards are always drawn from deck[0] (top of deck)
+* Deck must be shuffled at the start of each round
+
+**Transitions**:
+* On discard: cards discarded from hands are appended to a discard pool
+* On reshuffle: the discard pool is shuffled and reassigned to deck
+
+### Discard Pile
+**Type**: List<Card>
+**Description**: Stores used or discarded cards before reshuffle
+
+**Invariants**:
+* discardPile.size >= 0
 
 ### Market Display
-- Visible pool of cards for the current round
+**Type**: List<Card>
+**Description**: Publicly visible cards determining available resources; 'market display' 
 
-Properties:
-- Updated during Dawn Phase and Dusk Phase
+**Invariants**:
+* marketDisplay.size >= 0
+* Cards are only added during Phase 1 and 3
+* Cards remain visible until end of the round, then it is reset 
 
-Function:
-- Determines which goods are available for production
+**Derived State:**
+* availableResources = marketDisplay + playerHand
 
 ### Round Number
-- Tracks game progression
+**Type**: Integer
+
+**Invariants**:
+* roundNumber >= 1
+* Increments only after Clean-up phase
 
 ### Phase
-- one of: Dawn, Planning, Dusk, Cleanup 
+**Type**: Enum {Preparation (Sunrise), Planning, Resource Finalisation (Sunset), Production, Cleanup}
 
-### First Player
-- Determines resolution order if needed
-- May rotate each round
+**Invariants**
+* Follows an order
 
 # Player State
 
@@ -35,63 +53,138 @@ Function:
 Rules:
 - Cards are multi-purpose (Building, Resource, Economy)
 
-### Available Resources
-- Aggregation of Market Display and player hand 
+**Type**: List<Card>
+
+**Invariants**:
+* hand.size >= 0
+* Cards are hidden from other players
+* Cards are multi-purpose: {building, resource}
 
 ### Buildings (Building Site)
-- List of constructed buildings
-Notes:
-- Used during production
+**Type**: List<BuildingCard, Worker, Assistant(Opt.)>
+
+**Invariants**:
+* buildings.size >= 1 (player must always have at least one building including the Charburner)
+* Only constructed buildings exist in this list
+* There is always at least 1 active building (for production) per round 
 
 ### Assistants
-- Number of assistants owned
-- Only satisfied under certain conditions (e.g. certain number of buildings) 
-Function:
-- Allows activation of additional buildings
+**Type**: Integer
+
+**Invariants**:
+* 0 <= assistants <= 2
+* Assistants are unlocked only when: certain combinations of buildings in a player's building site are active 
 
 ### Worker Mode
-Worker Mode = Efficient OR Sloppy
-<br> Rules:
-- Selected during Planning Phase
-- Affects production success
+**Type**: Enum { Efficient, Sloppy }
 
-### Planned Actions
-- Stores player decisions before resolution
-- e.g. Worker mode, selected building to produce
+**Invariants**:
+* Must be selected during Planning phase
+* Cannot change after Planning phase ends
 
-Notes:
-This is temporary state and cleared after each round
+### Planned Actions (Temporary State)
+
+**Type**: Struct
+
+Planned actions can include:
+* Worker mode (sloppy or efficient)
+* Chosen building for production
+* Additional building for production (if assistant in use) 
+* Optional additional building for construction 
+
+**Invariants**:
+* Must be fully defined before Production phase
+* Cleared after Cleanup phase
 
 ## Permanent Player State Properties
 
-### Total Victory Points
-- Record of total VPs
-- Accumulated from buildings and coins 
-- Updated each round
+### Victory Points
+**Type**: Integer
+
+**Invariants**:
+* victoryPoints >= 0
+* Updated only during Cleanup or scoring events
+* Aggregated from buildings, coins, assistants 
+
+Note: this may or may not be visible to the player in digitisation 
 
 ### Inventory (Goods Storage)
-- Record of goods produced so far and their corresponding economical value (coins)
-<br> Rules:
-- Buildings produce goods and have different values 
+* Record of goods produced and their corresponding economical value (coins)
+
+**Type**: Dictionary<GoodType, Integer>
+
+**Invariants**:
+* All values ≥ 0
+* Goods are produced via buildings only
+
+### Coins
+**Type**: Integer
+
+**Invariants**:
+* coins >= 0
 
 
 # Phase State 
+### Preparation (Sunrise)
 
-### Phase Flow
-Dawn (Market Display opens) -> Planning -> Dusk (Market Display Closes) -> Cleanup -> Next Round
+**Effects**:
+* Reveal cards onto market display 
 
-### Phase Responsibilities
-Dawn
-- Reveal cards on tableau to open the market 
+**Constraints**:
+* Only modifies marketDisplay
 
-Planning
-- Players set worker mode, building assignments, additional optional building to build  
 
-Dusk
-- Reveal cards on tableau to close the market 
-<br> Production
-- Production of goods
-- Construction of buildings (OPT.)
+### Planning
 
-Cleanup
-- Reset temporary state
+**Effects**:
+* Players select: worker mode, production building, optional construction, optional assistant hire 
+
+**Constraints**:
+* No randomness introduced
+* All decisions stored in plannedActions
+
+### Resource Finalisation (Sunset)
+
+**Effects**:
+* Additional cards added to Market Display
+
+### Production
+
+**Effects**:
+* Resolve all planned actions
+* Determine success/failure of production
+
+**Constraints**:
+* Probabilistic outcomes should be logged (for transparency)
+* Function will check if any player has 8 buildings - if yes, trigger final round process 
+
+### Cleanup
+
+**Effects**:
+* Clear plannedActions
+* Move used cards to discard pile
+* Update round number
+
+# System-Level Invariants
+
+These must always hold true:
+
+Every player has:
+* ≥ 1 building
+* ≥ 0 cards in hand
+* No resource or currency can be negative
+* Deck + discard + all player zones = full card set (no duplication/loss)
+
+The card draws must be random to emulate the physical game. Randomness in digital games can be deterministic (using seeds) or logged for replayability. See more [[Randomness Model]].
+
+# Transparency Requirements
+
+For increased visibility of actions, consequences and the game state, the digitised game could have:
+
+* Full history/log of: 
+* * Card draws
+* * Production outcomes
+* * Resource calculations
+* Predicted production outcomes
+* Recommended production activity 
+
