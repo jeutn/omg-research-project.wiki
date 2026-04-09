@@ -23,7 +23,7 @@ Draw cards #1 (Market Display Opens - Sunrise) → Plan actions → Draw cards #
 - Player is dealt 1 Charburner + 1 Main Worker
 - Assistants are placed on the side of tableau (2 per player) 
 - Player is dealt 5 cards into their hand
-- Player is dealt 7 cards to be put on Charburner (represents Goods)
+- Player is dealt 7 cards to be put on Charburner (represents goods)
 
 ## Round Structure
 Each round consists of 4 phases executed in order.
@@ -31,6 +31,7 @@ Each round consists of 4 phases executed in order.
 ### Phase 1 — Preparation - Draw Phase #1 (Market Display opens - Sunrise)
 Step 1: Set-up
 - Each player is dealt 2 cards from the deck into their hand
+<br>
 Step 2: Market Display opens (Sunrise)
 - Cards are drawn from the deck and placed onto the tableau
 - Stop when 2 Half Sun symbols are revealed
