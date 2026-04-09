@@ -8,7 +8,7 @@ After playing the game ourselves, here are some notes about gameplay which may b
 * Through playing the game, getting to 8 buildings sometimes took too long and it got a bit repetitive, perhaps lessen amount of rounds or make some parts more efficient
 * If all players make choices simultaneously, after a small amount of time, players would announce their choices - digitising could involve time limits and symbols representing other player's decisions 
 * The multi-use card is very interesting and unique design, although it could be more visually easy if the buildings and resources were separate (but then when paying with resources, players lose the chance to build it as a building) - how to balance this when digitising 
-
+* Actions are declared during planning and resolved later, maybe keep a history log? 
 
 Some noteworthy comments from real players include:
 * "In fact the only interaction really is trying to gauge other players' tempo, but that's what drives so many of your decisions. Do you hold on to that 19 cost building in hopes to build it or do you use it as a resource? do you push your luck and risk an efficient action? Do you bother picking up that extra worker in place of building? Additionally, this is not a euro game where you all sit quietly and the only sound you hear is the occasional shuffle of cards. Because of the push your luck and excitement of a revealing market, players very audibly express their excitement or their disappointment." - @Etward, _Oh My Goods! Base Game review_, BoardGameGeek.com
