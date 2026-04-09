@@ -16,7 +16,7 @@ The Mechanics-Dynamics-Aesthetics (MDA) Framework describes a methodology to ana
 |---------------|-|
 | **Mechanic**  | Deal predefined starting cards to each player (1 Charburner, 1 Worker) from the deck; initialise shared tableau as empty |
 | **Dynamic**   | Creates equal starting conditions; players begin with identical capabilities* |
-| **Aesthetic** | Signals beginning of the game |
+| **Aesthetic** | Creates a sense of clarity and readiness, as players recognise a fair starting point and begin thinking about possible strategies |
 
 *While starter cards are the same, the Charburner may require different types of resources (but same amount per player) to start production
 
@@ -30,32 +30,34 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Shuffle the deck and deal 5 random Building cards to each player’s hand; DEAL 7 Goods cards into each player's Charburner |
 | **Dynamic**   | Adds randomness with starting resources (Buildings and Goods) to start planning and strategising; creates diversity in early game options |
-| **Aesthetic** | Randomness adds an element of surprise and variety |
+| **Aesthetic** | Evokes curiosity and anticipation as players discover their starting options and consider potential directions for individual gameplay |
 
 Actions invoked:
 * ShuffleDeck
 * DealCards(type, num)
 
-03. Choose a player to go first and act as 'active player'
+03. Choose a player to go first and act as 'active player'*
 
 | | |
 |---------------|-|
 | **Mechanic**  | Select a player to act as 'host' or 'active player' for this round; establish clockwise turn order for action resolution |
 | **Dynamic**   | Introduces structured turn-taking and pacing; decision-making temporarily in the active player's power; creates anticipation and downtime for others while they observe and plan |
-| **Aesthetic** | Sense of order and clarity; anticipation while waiting for turns |
+| **Aesthetic** | Creates anticipation and attentiveness, as players prepare to act or observe others before their turn |
 
 Actions invoked:
 * SelectPlayer(players[])
 
+*NB: In the physical board game, the turn structure and 'active' player describes the player who will 'host' or narrate for that round. All other actions are performed simultaneously. In a digital version, this may be automated to reduce load on the player, as these activities are considered 'housekeeping'. Therefore, when digitising, this mechanic may be chosen to be omitted. 
+
 ### Phase 1 - Preparation (Draw Cards #1 - Market Display opens for sunrise)
 
-04. Players can choose to replace their hand with new cards of the same amount
+04. Players can choose to replace their hand with new cards of the same amount (optional)
 
 | | |
 |---------------|-|
 | **Mechanic**  | Allow players to discard their entire hand and draw the same number of replacement cards (optional action) |
 | **Dynamic**   | Enables chance and risk management; players can mitigate poor draws but sacrifice current options; introduces a trade-off between certainty and potential improvement |
-| **Aesthetic** | Control over randomness (expression); tension from risk–reward decision (challenge); hope/excitement by seeking better outcomes (sensation of 'luck') |
+| **Aesthetic** | Creates tension and a sense of control, as players decide whether to risk their current hand for a potentially better one |
 
 Actions invoked:
 * ReplaceHand
@@ -66,7 +68,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Reveal cards from the deck onto the shared tableau until 2 half-sun symbols appear (partial market reveal; remaining cards stay hidden for later phase) |
 | **Dynamic**   | Creates incomplete information about total resource inventory; forces players to make production/build decisions under uncertainty; encourages risk assessment and probabilistic thinking about what may appear later |
-| **Aesthetic** | Tension from uncertainty (challenge); anticipation of future reveals; excitement/hope when committing to a plan without full information (sensation) |
+| **Aesthetic** | Evokes uncertainty and anticipation, as players react to partial information and speculate about what might appear next |
 
 Actions invoked:
 * DrawCard(deck)
@@ -79,7 +81,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Allow each player to select one building card to activate for production this round |
 | **Dynamic**   | Forces commitment under incomplete information; players must evaluate between available resources vs potential future supply; differentiation in player strategies based on risk taken |
-| **Aesthetic** | Tension from committing to a choice (challenge); sense of agency and planning (expression); anticipation of outcome for full market reveal |
+| **Aesthetic** | Creates tension and commitment, as players lock in a choice without knowing the full outcome, anticipation for the final market reveal |
 
 Actions invoked:
 * SelectBuildingForProduction(hand)
@@ -90,7 +92,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Allow each player to choose a worker type (Sloppy Worker or Efficient Worker) to assign to the selected building for production |
 | **Dynamic**   | Introduces a risk–reward trade-off, Efficient Worker increases reliability but require more resources, while Sloppy Worker allows flexibility at reduced efficiency; players adjust choices based on expected resource availability |
-| **Aesthetic** | Tension from risk–reward trade-off (challenge); control in tailoring strategy (expression); anticipation of whether the chosen worker will succeed (sensation) |
+| **Aesthetic** | Produces a feeling of caution decision-making, balancing safety against flexibility and risk |
 
 Actions invoked:
 * SelectWorker([efficient, sloppy])
