@@ -384,6 +384,21 @@ Actions invoked:
 Actions invoked:
 * IdentifyWinner
 
+## Other mechanics
+
+### 22. Player hires an assistant 
+
+| | |
+|---------------|-|
+| **Mechanic**  | Allow a player to hire an assistant by paying the required coin cost; the assistant is placed on the player’s tableau and can be assigned to buildings in future rounds. An assistant can be hired if the player meets the pre-requisite conditions (e.g., owns specific buildings required to unlock that assistant) |
+| **Dynamic**   | Encourages long-term planning, players may adjust their choices in earlier phases to meet the conditions for hiring a desired assistant. This creates a series of interdependent decisions between building acquisition, resource management, and production strategy |
+| **Aesthetic** | Evokes anticipation and strategic foresight, as players plan several rounds ahead to unlock and hire a desired assistant. Provides a visible goal that informs their current and future actions, reinforcing decision-making awareness |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: Player coins decrease; assistant token is added to player tableau; future production actions are enhanced via assistant assignment 
+* **Action → System Response**: Player chooses assistant → system verifies pre-requisites → coins are deducted → assistant is immediately assigned to a building → assistant becomes available for production after main worker finalises their own production → assistant stays on particular building unless moved by player by paying coins 
+* **Dependencies**: Requires sufficient coins and meeting assistant pre-requisites; interacts with building selection, resource accumulation, and production mechanics; influences planning for future rounds
+
 # Gameplay systems 
 
 ## Player Decisions
