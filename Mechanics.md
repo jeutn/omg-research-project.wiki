@@ -92,7 +92,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Allow each player to choose a worker type (Sloppy Worker or Efficient Worker) to assign to the selected building for production |
 | **Dynamic**   | Introduces a risk–reward trade-off, Efficient Worker increases reliability but require more resources, while Sloppy Worker allows flexibility at reduced efficiency; players adjust choices based on expected resource availability |
-| **Aesthetic** | Produces a feeling of caution decision-making, balancing safety against flexibility and risk |
+| **Aesthetic** | Produces a feeling of caution decision-making, do players risk the market for higher profit or play it safe for guaranteed production? |
 
 Actions invoked:
 * SelectWorker([efficient, sloppy])
@@ -104,7 +104,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Allow players to optionally select and construct one building from their hand by paying its cost after production; place the chosen building face-down on the player’s tableau |
 | **Dynamic**   | Introduces hidden information to all players; players invest resources for future benefit while obscuring their strategy from others|
-| **Aesthetic** | Sense of secrecy and anticipation (fantasy); strategic planning under uncertainty (challenge) |
+| **Aesthetic** | Creates a sense of secrecy and personal planning, as players commit to future strategies without revealing intentions |
 
 Actions invoked:
 * SelectBuildingToBuild(building, cost)
@@ -117,7 +117,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Allow players to optionally move an assistant from one building to another by paying 2 coins. Assistant must be active for this to be allowed. |
 | **Dynamic**   | Enables reallocation of production support; allows players to adapt their production based on changing needs |
-| **Aesthetic** | Sense of control and flexibility (expression); strategic optimisation (challenge); satisfaction from improving efficiency (fantasy) |
+| **Aesthetic** | Produces a feeling of control and adaptability, as players adjust their setup to better suit their strategy |
 
 Actions invoked:
 * SelectAssistant
@@ -132,7 +132,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Reveal additional cards from the deck into the shared tableau until 2 half-sun symbols appear (completing the market display) |
 | **Dynamic**   | Completes previously hidden information; resolves uncertainty from earlier decisions; determines resource availability for production outcomes |
-| **Aesthetic** | Resolution of tension (sensation); excitement or disappointment based on outcomes (challenge); surprise from final reveal |
+| **Aesthetic** | Creates a moment of reveal and resolution, as uncertainty is replaced with full information and outcomes become clear |
 
 Actions invoked:
 * DrawCard(deck)
@@ -147,7 +147,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | If player has enough required goods, resolve production to generate output goods depending on worker type (efficient vs sloppy); receive 1 or 2 goods depending on worker type. Resource inventory will come from player hand + market display + any market offices in play per player. Discard cards if resources played from player hand. Receive goods into player inventory, update total coins value|
 | **Dynamic**   | Rewards accurate prediction and resource management |
-| **Aesthetic** | Satisfaction from successful planning (challenge); sense of progression (fantasy); reward and payoff after uncertainty (sensation) |
+| **Aesthetic** | Creates satisfaction and reward as players see their plans successfully resolve itself |
 
 Actions invoked:
 * ConsumeResources(tableau, optional hand)
@@ -161,7 +161,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | If required goods are not available in the shared tableau or player hand, production fails and no output is generated, player turn is passed |
 | **Dynamic**   | Punishes poor prediction or risk-taking; reinforces importance of planning under uncertainty |
-| **Aesthetic** | Frustration or disappointment (challenge); tension from risk not paying off; learning through failure |
+| **Aesthetic** | Produces disappointment and frustration, highlighting the risk of earlier decisions. Players use this learning for future play |
 
 Actions invoked:
 
@@ -171,7 +171,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Invoked after initial production has commenced. Use extra resources from hand or market display to produce additional goods. Output goods from other buildings can also be used. Receive goods, update goods inventory and total coins value |
 | **Dynamic**   | Rewards efficient building order and planning |
-| **Aesthetic** | Satisfaction from creating efficient combos (challenge); sense of progression and engine-building (fantasy); reward from optimisation and synergy (expression) |
+| **Aesthetic** | Creates satisfaction and enjoyment from optimisation, as players gain more goods from their strategic planning |
 
 Actions invoked:
 * ProductionChain
@@ -184,7 +184,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Allow players to optionally trigger an additional production using a hired assistant after the main worker resolves production. Update goods inventory and total coins value |
 | **Dynamic**   | Enables chained production and increased efficiency; rewards prior investment in assistants |
-| **Aesthetic** | Satisfaction from optimisation and combos (challenge); sense of efficiency and growth (fantasy); reward from strategic investment (expression) |
+| **Aesthetic** | Produces a sense of payoff and reinforcement, as earlier investments lead to additional benefits |
 
 Actions invoked:
 * ConsumeResources(tableau, optional hand)
@@ -192,13 +192,13 @@ Actions invoked:
 * UpdateGoodsInventory
 * UpdateCoins
 
-15. (OPT) Build building (if chosen previously to build one) by paying >= cost required. Forfeit card if choosing to not build
+15. (OPT) Build building (if chosen previously to build one) by paying >= cost required. Forfeit card if choosing to not build/can't build
 
 | | |
 |---------------|-|
 | **Mechanic**  | Allow players to resolve a previously selected building, either pay >= required cost to construct it or forfeit (discard) the card if choosing not to build. The discarded card goes back into the deck. |
 | **Dynamic**   | Enforces consequences for earlier decisions; encourages careful planning before selecting builds |
-| **Aesthetic** | Tension from commitment resolution (challenge); regret or loss when forfeiting (sensation); satisfaction when successfully completing a build (fantasy) |
+| **Aesthetic** | Creates either satisfaction or regret, depending on whether earlier commitments successfully pay off or not |
 
 Actions invoked:
 * AddBuilding(building)
@@ -210,7 +210,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Complete the production phase by adding produced goods to inventory, updating newly built buildings and inventories |
 | **Dynamic**   | Consolidates all production outcomes; resets the game state for the next round |
-| **Aesthetic** | Sense of closure and progression (fantasy); satisfaction from completed production cycles (expression); anticipation for the next round (sensation) |
+| **Aesthetic** | Creates a sense of closure and reflection, as players review the outcomes of their decisions |
 
 Actions invoked:
 * UpdateGoodsInventory
@@ -223,7 +223,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Remove all cards from the shared market display, return to deck |
 | **Dynamic**   | Resets the market for the next round; ensures no carry-over of resources and allows for new cards to be dealt in next round |
-| **Aesthetic** | Sense of transition and clean slate (fantasy); anticipation for the next round’s market (sensation) |
+| **Aesthetic** | Produces a sense of reset and anticipation, as the game prepares for a new round with unknown possibilities |
 
 Actions invoked:
 * ClearDisplay
@@ -236,7 +236,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Check if any player has reached 8 buildings; if yes then trigger signal that one final round (after current one finishes) will be played before game end |
 | **Dynamic**   | Triggers endgame condition; creates urgency for remaining players to maximise actions |
-| **Aesthetic** | Tension and excitement from impending game end (challenge) |
+| **Aesthetic** | Creates urgency and heightened tension, as players realise opportunities are running out; excitement for final results and outcomes |
 
 Actions invoked:
 * CheckEight
@@ -248,7 +248,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Resolve production across buildings for all players, including chained production for all buildings regardless of if there is a worker active. Receive goods and update goods inventory, total coins value |
 | **Dynamic**   | Enables full building activation; rewards strategic planning from previous rounds |
-| **Aesthetic** | Satisfaction from seeing production run at full capacity (fantasy); accomplishment from optimisation (expression) |
+| **Aesthetic** | Produces a strong sense of payoff and culmination, as players see their full strategy in action |
 
 Actions invoked:
 * ProductionChain
@@ -262,7 +262,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | At the end of the final round, calculate each player’s victory points from buildings and convert any remaining coins into additional points; update total VPs for each player |
 | **Dynamic**   | Determines the winner; rewards careful resource management throughout the game |
-| **Aesthetic** | Excitement and suspense as results are revealed (sensation); satisfaction or disappointment depending on outcome (expression) |
+| **Aesthetic** | Creates suspense and evaluation, as players compare outcomes and reflect on their overall performance |
 
 Actions invoked:
 * CalculateVPFromBuildings
@@ -275,7 +275,7 @@ Actions invoked:
 |---------------|-|
 | **Mechanic**  | Compare total victory points of all players and identify the player with the highest score as the winner |
 | **Dynamic**   | Resolves the game outcome; provides closure to competition; finalises rankings among players |
-| **Aesthetic** | Sense of achievement for the winner (fantasy); clarity and completion of the game (expression) |
+| **Aesthetic** | Produces closure, along with feelings of satisfaction or disappointment depending on the result |
 
 Actions invoked:
 * IdentifyWinner
