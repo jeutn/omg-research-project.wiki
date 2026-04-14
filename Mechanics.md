@@ -399,6 +399,19 @@ Actions invoked:
 * **Action → System Response**: Player chooses assistant → system verifies pre-requisites → coins are deducted → assistant is immediately assigned to a building → assistant becomes available for production after main worker finalises their own production → assistant stays on particular building unless moved by player by paying coins 
 * **Dependencies**: Requires sufficient coins and meeting assistant pre-requisites; interacts with building selection, resource accumulation, and production mechanics; influences planning for future rounds
 
+### 23. Player builds a market office
+
+| | |
+|---------------|-|
+| **Mechanic**  | Building a Market Office either adds a resource for play in the player's market display, OR draws an extra card into player hand at the start of each round once active |
+| **Dynamic**   | Changes player resource access and card flow by either expanding available market options or increasing hand size, enabling more flexible strategic planning and long-term production development |
+| **Aesthetic** | Conveys a sense of economic expansion, reinforcing the feeling of building a stronger trading presence and gaining greater control over available opportunities |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: The player permanently adds a Market Office building to their board. Depending on the selected variant, the building either modifies the market display by adding a specific resource card or increases the player’s hand limit by +1 each round while active 
+* **Action → System Response**: When the player builds the Market Office, the system identifies resource costs, removes required resources, and places the building in the active building area. The game state is then updated so that either (1) an additional resource card is added to that player’s market options, or (2) the player’s hand limit is increased at the start of each round
+* **Dependencies**: Players must have sufficient resources to construct the building, action must occur during a valid build phase, building effect depends on selected Market Office variant, turn manager must apply passive effects at round start
+
 # Gameplay systems 
 
 ## Player Decisions
