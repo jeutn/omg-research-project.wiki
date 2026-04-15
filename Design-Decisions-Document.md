@@ -43,6 +43,9 @@ A clear turn indicator is displayed to show which player is currently active. Th
 Game rules such as valid actions and phase restrictions are enforced through the central game manager in Unity, ensuring that players can only perform actions appropriate to the current game state. Visual messages will also pop up to aid players in gameplay. 
 * will list once developed and programmed 
 
+### A06. Active player omittance
+In the physical board game, the turn structure and 'active' player describes the player who will 'host' or narrate for that round. All other actions are performed simultaneously. This action his may be automated to reduce load on the player, as these activities are considered 'housekeeping'. This hosting has little impact on a player's decision-making or strategising during gameplay. Therefore, when digitising, this mechanic will be omitted.
+
 ## B: Game start
 
 ### B01. Start screen, game round customisation
