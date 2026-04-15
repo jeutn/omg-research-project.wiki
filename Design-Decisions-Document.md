@@ -6,7 +6,7 @@ A description of all decisions pertaining to design and development of the board
 ## A: Set-up
 
 ### A01. Number of players
-For simplicity sake, the number of players for this game will be limited to 2. BoardGameGeek also recommends that Oh My Goods! be played with 2 players. This will make analysis and development simpler, as the number of players is not the primary focus of this research. 
+For simplicity sake, the number of players for this game will be limited to 2. BoardGameGeek also recommends that Oh My Goods! be played with 2 players. This will make analysis and development simpler, as the number of players is not the primary focus of this research. Each turn will be referred to under Player 1, Player 2 etc. 
 
 ### A02. Multiplayer without networking
 For ease of development, the multiplayer aspect will be implemented using a 'pass-and-play' method rather than with networking. 
@@ -17,7 +17,9 @@ Each player takes turns on the same device, with a transition screen displayed a
 Necessary player information is still hidden for other players, keeping the original essence of the game. 
 
 ### A03. Hidden vs shared information design
-The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players.
+The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players. With the 'pass-and-play' method, here is what should be visible/hidden at each turn:
+<br>
+
 
 ### A04. Turn readiness / game flow clarity
 A clear turn indicator is displayed to show which player is currently active. This reduces confusion during pass-and-play and ensures players are aware of when they can perform actions.
