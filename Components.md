@@ -81,6 +81,12 @@ Assistants can be hired to work on extra buildings, during Phase 2. There are 2 
 <br/>
 
 If a player already has an assistant hired, it is considered a permanent fixture on the building site. In order to move an assistant to another building, the player must pay 2 coins. 
+<br/>
+Other constraints:
+* Assistant can only be hired if >= 1 building is present 
+* No more than 1 assistant per building 
+* Players can have at most 2 assistants on their building site 
+* Can only be hired after production in Phase 4 has finished (perhaps add a mini phase in between, for hire of assistants) 
 
 # Market Display
 Shared area representing available resources for use in production each round. There is a min:4 cards per market display, due to the condition of 2 half-suns being present each in phase 1 and 3. Cards are drawn from the shuffled deck (introducing probabilistic outcomes due to uncertain supply). 
