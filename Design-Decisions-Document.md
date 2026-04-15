@@ -103,8 +103,15 @@ Each card placed into the market display will briefly flip face-up when revealed
 Banner showing 'Phase 2 - Planning'. Players will take turns to swipe up their player tab to access their building site, inventory and hand cards. This ensures that planning decisions remain hidden from the other player in the pass-and-play. Visual cues and instructions will be made clear when players can swipe up on their tab for their turn to play. 
 
 ### E02. Building and worker mode selection
-After the first market reveal, player swipes up on their tab and reveals their drawn cards. They must make a decision about which building to produce in. Players tap a card on their building site to assign a worker (sloppy or efficient). 
+After the first market reveal, player swipes up on their tab and reveals their drawn cards. They must make a decision about which building to produce in. Players tap a card on their building site to assign a worker (sloppy or efficient). Players also have the option to forfeit their production opportunity via a button. 
 
 (Maybe) Visuals might accompany that describe exactly what each worker can produce with the available resources so far, for example, selecting (but not confirming) efficient worker might show how many/which resources are needed to complete production. This might aid players in performing the best actions for their production. Once selected, a worker icon will appear on the chosen building which is marked as active for that round. 
 
+### E03. Queuing building for construction 
+Players may optionally queue a building for construction during this phase. This will be implemented through player's dragging a building card from their hand into a construction slot on the tableau, with markers indicating which player's building it is. When placed in this slot, the card will automatically flip face-down to indicate that it has been committed to construction. Once it is in the slot, it is not removable. These actions mimic the board game play where players can see if other players have chosen to construct a new building, urging other players to think about their strategy and focus on more buildings or producing more goods etc. 
+
+### E05. Assistant hiring
+Assistants provide bonuses to specific buildings and may be hired if prerequisite conditions are met.
+Assistants will be displayed in a side panel next to the main tableau. Each assistant card will display the required building prerequisite. When a player meets the requirement and has enough coins, the assistant can be selected and hired.
+Once hired, the assistant card moves to the corresponding building and remains attached to it for the rest of the game.
 
