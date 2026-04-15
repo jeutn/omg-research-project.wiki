@@ -96,8 +96,7 @@ A dedicated market display area will exist in the centre of the screen where sha
 Each card placed into the market display will briefly flip face-up when revealed. This animation provides visual clarity and reinforces the random nature of the draw.
 
 ## E: Phase 2 - Planning 
-
-
-
+### E01. Planning phase activation
+Banner showing 'Phase 2 - Planning'. Players will take turns to swipe up their player tab to access their building site, inventory and hand cards. This ensures that planning decisions remain hidden from the other player in the pass-and-play.
 
 
