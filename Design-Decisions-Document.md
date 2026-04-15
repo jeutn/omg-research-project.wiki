@@ -56,11 +56,48 @@ At the start of each game, the system automatically initialises the deck, shuffl
 * charburners are assigned to each player
 * 7 goods are assigned to each player's charburner
 * 5 cards drawn into player hand 
+* worker card assigned to each player 
 * player economy initialised to 0 coins (visible), 0 VPs (not visible) 
+* tableau initialised as empty, perhaps with visual symbol to mark the market display
+* 4 assistants are generated with random pre-requisite buildings and are visible on the side of tableau ready for hire 
 
 Coins will be displayed as a visible icon for each player, as they are a primary resource used for building and production decisions. Keeping coin values clearly accessible supports strategic planning by allowing players to immediately evaluate what actions are available and what future moves are economically feasible.
 <br> 
 Victory Points (VPs) will remain hidden throughout the game and only be revealed at the end. This design choice is intended to preserve suspense and prevent players from being influenced by score tracking during gameplay. By hiding VPs, players are encouraged to focus on optimising their decisions based on resource efficiency and long-term strategy rather than short-term score comparisons. As VPs are the deciding factor for the winner, a 'big reveal' at the end comparing VPs adds excitement following gameplay. 
+
+## C: Round start 
+
+### C01. Visual banner 'Start turn - Player X' 
+Indicates which player to have the screen and swipe up on their tab to play within their building site. This provides clear visual indication of which player is to be making decisions currently. 
+
+### C02. Phase indicator 
+Small banner will display the current game phase (out of: Game Start, Phase 1 - Preparation, Phase 2 - Planning, Phase 3 - Resource Finalisation, Phase 4 - Production Resolution,  Phase 5 - Clean-up, Final Round, Game End). This helps players understand which actions are currently available. 
+
+### C03. Automatic phase transitions 
+Transitions will be handled by the game manager, once requirements from current phase are completed. This will prevent players from accidentally skipping steps or making premature actions. 
+
+## D: Phase 1 - Preparation 
+ 
+### D01. Player drawing cards 
+At the start of preparation phase, each player automatically draws 2 cards from the deck into the card. This will be automated, as it falls under 'housekeeping' actions. Cards are visually animated from deck into the player's hand area. The cards will be drawn face down into each player tab, for the idea of simultaneous play. Players will not be able to see their cards until it is time to make decisions about production after the first market display reveal. 
+<br/>
+In the physical game, players are able to see their hands before the first market display is revealed. Due to the limitations of the pass-and-play, for ease and flow of the game, players can swipe up their tabs to see their cards to make decisions after the first market reveal, rather than passing the screen back and forth to see their 2 drawn cards and then putting it back for the first market reveal. In essence, there is not much difference if players see their cards before or after the first market reveal, since the decisions are made after both are revealed. The order of actions are slightly adjusted. 
+
+### D02. Deck visualisation
+The deck will be represented as a card stack on the tableau, to replicate the visual experience of the board game. 
+
+### D03. Deck composition 
+The deck will be programmed to have a similar distribution of resource-type cards and production buildings. Each building card is randomised by its resource type, which will randomise a building type. 
+
+### D04. Market display area
+A dedicated market display area will exist in the centre of the screen where shared cards are revealed and will remain visible throughout the round. 
+
+### D05. Card reveal animation
+Each card placed into the market display will briefly flip face-up when revealed. This animation provides visual clarity and reinforces the random nature of the draw.
+
+## E: Phase 2 - Planning 
+
+
 
 
 
