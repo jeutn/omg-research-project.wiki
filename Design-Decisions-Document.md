@@ -35,15 +35,18 @@ The implementation separates shared game information (such as the market row and
 * * player tabs are hidden
 * * cards are drawn 
 
-### A04. Turn readiness / game flow clarity
+### A04. Player tab interaction system
+The player’s building site, inventory, and hand will be contained within a collapsible player tab UI element at the bottom of the screen. This tab expands when the active player swipes upward and collapses when the player ends their turn. The tab system functions as a container that enables or disables interaction with player-specific objects depending on which player is currently active. This approach allows the system to manage hidden information by simply disabling rendering and interaction for non-active players' tabs.
+
+### A05. Turn readiness / game flow clarity
 A clear turn indicator is displayed to show which player is currently active. This reduces confusion during pass-and-play and ensures players are aware of when they can perform actions. For example, a banner at the top of the screen with 'Player 1's turn'. Buttons appear for game flow including 'end turn' and 'start turn'. 
 * will list once developed and programmed 
 
-### A05. Rule enforcement
+### A06. Rule enforcement
 Game rules such as valid actions and phase restrictions are enforced through the central game manager in Unity, ensuring that players can only perform actions appropriate to the current game state. Visual messages will also pop up to aid players in gameplay. 
 * will list once developed and programmed 
 
-### A06. Active player omittance
+### A07. Active player omittance
 In the physical board game, the turn structure and 'active' player describes the player who will 'host' or narrate for that round. All other actions are performed simultaneously. This action his may be automated to reduce load on the player, as these activities are considered 'housekeeping'. This hosting has little impact on a player's decision-making or strategising during gameplay. Therefore, when digitising, this mechanic will be omitted.
 
 ## B: Game start
@@ -106,6 +109,8 @@ Banner showing 'Phase 2 - Planning'. Players will take turns to swipe up their p
 After the first market reveal, player swipes up on their tab and reveals their drawn cards. They must make a decision about which building to produce in. Players tap a card on their building site to assign a worker (sloppy or efficient). Players also have the option to forfeit their production opportunity via a button. 
 
 (Maybe) Visuals might accompany that describe exactly what each worker can produce with the available resources so far, for example, selecting (but not confirming) efficient worker might show how many/which resources are needed to complete production. This might aid players in performing the best actions for their production. Once selected, a worker icon will appear on the chosen building which is marked as active for that round. 
+<br/>
+Worker assignment will be implemented through selecting a building card within the player’s tableau. When a building is selected, a worker assignment flag is stored within that building object. The system ensures that only one building may hold the worker assignment at a time by clearing any previous assignment before assigning a new one. This flag is later referenced during the production resolution phase to determine which building’s production logic should be executed.
 
 ### E03. Queuing building for construction 
 Players may optionally queue a building for construction during this phase. This will be implemented through player's dragging a building card from their hand into a construction slot on the tableau, with markers indicating which player's building it is. When placed in this slot, the card will automatically flip face-down to indicate that it has been committed to construction. Once it is in the slot, it is not removable. These actions mimic the board game play where players can see if other players have chosen to construct a new building, urging other players to think about their strategy and focus on more buildings or producing more goods etc. 
@@ -115,3 +120,97 @@ Assistants provide bonuses to specific buildings and may be hired if prerequisit
 Assistants will be displayed in a side panel next to the main tableau. Each assistant card will display the required building prerequisite. When a player meets the requirement and has enough coins, the assistant can be selected and hired.
 Once hired, the assistant card moves to the corresponding building and remains attached to it for the rest of the game.
 
+### E06. Finalise planning
+Once the player has completed their planning decisions, they must confirm their choices by pressing an “Finalise plan” button. This button locks in all decisions made during the planning phase, including worker mode selection, worker assignment, and any queued building construction or assistant hiring.
+Locking decisions at this stage ensures that no changes can be made once the next phase begins, preserving the simultaneous decision-making structure of the original board game, also allowing for no accidental actions occurring during the next phases. 
+
+### E07. Planning information visibility
+
+During the planning phase, the player’s hand, buildings, and inventory are only visible within the active player’s tab. When the player ends their turn, the tab slides down and hides this information before the next player begins their planning phase. This maintains hidden information despite the pass-and-play implementation.
+
+## F: Phase 3 - Resource Finalisation
+
+### F01. Market display completion
+This phase completes the market display by revealing additional cards from the shuffled deck. Cards are drawn sequentially into the market display until two additional half-sun icons appear. In the physical version of the game, these half-sun icons are printed on specific cards within the deck. However, in the digital implementation the half-sun icons will be generated randomly and independently from the card. 
+<br/> 
+The system will assign the half-sun symbol using a randomised algorithm during the draw process. Each card drawn from the deck is evaluated against a probability check that determines whether it contains a half-sun symbol. Once the system detects that two half-sun icons have appeared during this phase, the draw sequence stops. This approach simplifies deck construction while preserving the intended uncertainty of the sunrise–sunset mechanic. Players still cannot predict how many cards will appear in the market display, maintaining the strategic tension of the original game.
+
+### F02. Market resource visibility
+Resource icons on the cards are displayed clearly to allow players to quickly evaluate which production chains may succeed. This visibility supports strategic decision-making by allowing players to compare their planned production with the available shared resources.
+
+## G: Phase 4 - Production
+
+### G01. Automated production execution
+The production phase is executed automatically by the Game Manager once all players have completed planning. Player interaction is temporarily disabled during this phase to ensure that the system can process production calculations without interruption. Automating this phase ensures rule consistency and prevents calculation errors that may occur in the physical version of the game.
+<br/>
+Goods production occurs side by side for each player. The system will announce how much goods/value each player received. This explicit comparison between the players production output might foster healthy competition, urging players to think about their future play. 
+
+### G07. Resource flow visualisation
+To improve clarity during automated calculations, the system visually displays resource flows during production. Animated sequences will show resources moving through the production process:
+resource → building → produced output
+These animations allow players to observe how resources are consumed and transformed during production.This design improves the legibility of the economic system, helping players understand why production succeeded or failed.
+
+### G08. Before-and-after resource comparison
+
+After production occurs, the system briefly displays a resource change summary.
+For example: “2 coal consumed → 1 iron produced”
+This comparison highlights how resources were transformed during production and helps players track economic outcomes. This feature reduces confusion that can occur when production calculations are automated.
+
+### G09. Turn history and action log
+A scrollable game log will record key events during each round.
+
+Entries may include:
+* building activations
+* previous goods produced
+* coins gained
+* buildings constructed
+
+Example log entry: “Round 3: Player 1 produced 1 Iron using Charburner.”
+
+The log allows players to review past actions and helps recover information that players would normally remember in the physical game.
+
+### G10. Production transparency
+The production phase is largely automated, therefore players may still want to understand how outcome are determined. In the physical version of the game, players manually perform production calculations and therefore naturally observe which resources are consumed and which goods are produced. In a digital system, this process occurs internally within the program. Without additional feedback, this could make the economic system difficult for players to interpret.
+
+To address this, the implementation includes several production transparency mechanisms:
+* resource flow visualisation to show how resources move through production chains
+* before-and-after summaries that display resource consumption and production results
+* highlighted state changes to indicate when buildings activate or goods are produced
+* action log to allow players to review actions from previous rounds
+
+By making the underlying production processes legible, players are better able to evaluate their strategies and understand how earlier planning decisions influenced the final outcome of the round.
+
+## H: Clean-up
+### H01. Worker removal from buildings
+Workers assigned during the planning phase are automatically removed from buildings at the end of the round. The worker icon displayed on the building card will visually disappear to indicate that the building is no longer active. This mirrors the physical game where workers are returned after production has occurred. Removing the worker also signals to players that a new production decision must be made in the next round, reinforcing the cyclical structure of the game.
+
+### H02. Discard pile
+Discarded cards are stored in a discard pile object managed by the Game Manager. If the draw deck becomes empty during the game, the discard pile is automatically shuffled and reused as the new deck. This behaviour ensures continuous gameplay without requiring manual deck resets. A brief shuffle animation will indicate that the deck has been refreshed.
+
+### H03. Transition to next round
+
+Once all clean-up actions are complete, the game transitions the game into the next round. A short transition screen will appear displaying 'Round X Complete' followed by 'Round X+1 Begin'. This transition helps players mentally separate rounds and prepares them for the next planning cycle.
+
+## I: Game end
+### I01. Victory Point reveal
+
+Once scoring has been calculated, the game reveals the Victory Point totals for each player.
+
+A results screen will display: Player 1 – Total VP, Player 2 – Total VP. This reveal acts as the final resolution of the game, providing a clear comparison between player strategies. Keeping Victory Points hidden until this moment creates suspense and reinforces the outcome of long-term planning decisions.
+
+### I02. Results screen
+
+A final results screen summarises the outcome of the match. Displayed information may include:
+* total Victory Points
+* total coins earned
+* buildings constructed
+* assistants hired
+Providing this overview allows players to reflect on their strategies and compare their economic development over the course of the game.
+
+### I03. Game restart option
+
+After the results screen is displayed, players are given the option to:
+* start a new game
+* return to the start screen
+
+Restarting the game will trigger the full game initialisation process again, ensuring that all game states are reset before a new match begins.
