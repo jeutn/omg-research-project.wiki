@@ -17,15 +17,31 @@ Each player takes turns on the same device, with a transition screen displayed a
 Necessary player information is still hidden for other players, keeping the original essence of the game. 
 
 ### A03. Hidden vs shared information design
-The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players. With the 'pass-and-play' method, here is what should be visible/hidden at each turn:
+The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players. With the 'pass-and-play' method, here is what should be visible/hidden to other players at each turn:
 <br>
-
+* Game start
+* * empty shared tableau (visible to all) 
+* * side-by-side tabs at bottom of screen representing building sites for Player 1 and 2 (hidden at the start)
+* Player 1 turn
+* * player should swipe up from their tab to show their buildings site and inventory (visible to only Player 1)
+* * player gets starting materials 
+* * when complete with actions, press button that indicates to move to Player 2 
+* * tab swipes down and passes to Player 2
+* Player 2 turn
+* * player swipes up on tab to start their turn
+* * gameplay actions
+* * press button to end turn 
+* market display (visible to all) 
+* * player tabs are hidden
+* * cards are drawn 
 
 ### A04. Turn readiness / game flow clarity
-A clear turn indicator is displayed to show which player is currently active. This reduces confusion during pass-and-play and ensures players are aware of when they can perform actions.
+A clear turn indicator is displayed to show which player is currently active. This reduces confusion during pass-and-play and ensures players are aware of when they can perform actions. For example, a banner at the top of the screen with 'Player 1's turn'. Buttons appear for game flow including 'end turn' and 'start turn'. 
+* will list once developed and programmed 
 
 ### A05. Rule enforcement
 Game rules such as valid actions and phase restrictions are enforced through the central game manager in Unity, ensuring that players can only perform actions appropriate to the current game state. Visual messages will also pop up to aid players in gameplay. 
+* will list once developed and programmed 
 
 ## B: Game start
 
