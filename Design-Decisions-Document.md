@@ -116,25 +116,35 @@ In the physical board game, the turn structure and 'active' player describes the
 
 ## B: Game start
 
-### B01. Start screen, game round customisation
-The game begins with a start screen that reflects the visual theme of the game. After pressing start, players can select the total number of rounds using a slider.
-<br>
-This allows for flexible game length, supporting both short and longer sessions. The minimum is set to 4 rounds, ensuring enough time for meaningful strategic progression, while the maximum is 10 rounds to prevent overly long or repetitive gameplay.
+### B01. Game round customisation
 
-### B02. Game initialisation
-At the start of each game, the system automatically initialises the deck, shuffles cards, and assigns starting hands and resources to each player. This ensures a consistent setup and removes manual preparation steps required in the physical version. Automated gameplay here includes:
-* shuffling cards - adding a shuffling animation gives players visual confirmation that randomness is in play
-* charburners are assigned to each player
-* 7 goods are assigned to each player's charburner
-* 5 cards drawn into player hand 
-* worker card assigned to each player 
-* player economy initialised to 0 coins (visible), 0 VPs (not visible) 
-* tableau initialised as empty, perhaps with visual symbol to mark the market display
-* 4 assistants are generated with random pre-requisite buildings and are visible on the side of tableau ready for hire 
+| | |
+|-|-|
+| **Context** | Players may want different game lengths depending on the session, in the physical game this is fixed, but a digital implementation can support flexible play durations |
+| **Decision** | The game begins with a themed start screen where players can select the total number of rounds using a slider between 4 and 10 rounds |
+| **Rationale** | A slider offers flexibility while remaining simple to implement within the UI system |
+| **Alternatives Considered** | Fixed round count matching the physical game; predefined short/medium/long presets rather than a slider |
+| **Implications** | Allowing players to adjust game length affects how long-term strategies are planned. Shorter games encourage faster economic development, while longer games allow more complex production chains and strategic investment |
+| **Mechanics/Components Affected** | Turn manager, UI manager | 
 
-Coins will be displayed as a visible icon for each player, as they are a primary resource used for building and production decisions. Keeping coin values clearly accessible supports strategic planning by allowing players to immediately evaluate what actions are available and what future moves are economically feasible.
-<br> 
-Victory Points (VPs) will remain hidden throughout the game and only be revealed at the end. This design choice is intended to preserve suspense and prevent players from being influenced by score tracking during gameplay. By hiding VPs, players are encouraged to focus on optimising their decisions based on resource efficiency and long-term strategy rather than short-term score comparisons. As VPs are the deciding factor for the winner, a 'big reveal' at the end comparing VPs adds excitement following gameplay. 
+*explain why 4 and 10
+
+
+### B02. Automated game initialisation
+
+| | |
+|-|-|
+| **Context** | In the physical game, players must manually shuffle decks, distribute cards, and prepare starting resources. These setup actions provide players with immediate information about the starting state of the game (cards, assistants, and resources). This information must be generated and communicated through the system while ensuring the game begins in a valid and fair state  |
+| **Decision** | Game will initialise automatically at the start of each session through a central game initialisation routine. This routine shuffles the deck, distributes starting resources, generates assistants, and prepares each player’s initial game state before the first round begins |
+| **Rationale** | Automated setup reduces player workload, ensures rule consistency, and guarantees that the system begins in a valid game state. Consistent automated setup ensures all players begin from the same baseline conditions, allowing strategy to develop from gameplay decisions rather than differences in manual setup. The visibility of certain generated elements (such as assistants and market cards) provides players with early strategic information |
+| **Alternatives Considered** | A manual setup interface allowing players to draw cards and assign resources themselves |
+| **Implications** | The initialisation routine is managed by the Game Manager, which coordinates setup across multiple systems including the Deck Manager, Player Manager, and UI Manager. This centralised approach ensures the game state is fully defined before gameplay begins |
+| **Mechanics/Components Affected** | Deck system, player state model, assistant generation, resource allocation |
+
+### B03. Visible economic resources
+
+
+### B04. Hidden victory point tracking
 
 ## C: Round start 
 
