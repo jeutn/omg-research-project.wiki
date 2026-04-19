@@ -1,12 +1,30 @@
-# Overview
-A description of all decisions pertaining to design and development of the board game Oh My Goods! to a digital implementation. This will be done in Unity game engine. The scope of this project is limited to the base game only, with a focus on how core mechanics are translated into a digital format and how design choices support strategy visibility and player decision-making. 
+# 5.1 Overview
+This section documents the major design decisions made when translating the board game Oh My Goods! into a digital implementation using the Unity game engine. The scope of the project is limited to the base game, with a focus on how core mechanics are represented digitally and how interface design influences strategy visibility and player decision-making. Each decision records the problem context, chosen solution, rationale, and alternatives considered.
 
-# Design Decisions
+# 5.2 Constraints and assumptions  
+| ID | Constraint/Assumption | Affected components |
+|----|-----------------------|---------------------|
+|5.2.1 | Implementation limited to the base game only | Gameplay systems, card database |
+|5.2.2 | Multiplayer implemented using pass-and-play rather than networking | Turn system, UI, player data |
+|5.2.3 | System developed in Unity using object-oriented components | Architecture design |
+|5.2.4 | Project focuses on strategy and decision-making visibility | Information system, UI design | 
+
+# 5.3 Design Decisions
 
 ## A: Set-up
 
 ### A01. Number of players
 For simplicity sake, the number of players for this game will be limited to 2. BoardGameGeek also recommends that Oh My Goods! be played with 2 players. This will make analysis and development simpler, as the number of players is not the primary focus of this research. Each turn will be referred to under Player 1, Player 2 etc. 
+
+| Context | Decision | Rationale | Alternatives Considered | Implications | 
+|---------|----------|-----------|-------------------------|--------------|
+| | | | | |
+|-|-|
+| | |
+| | |
+| | |
+
+
 
 ### A02. Multiplayer without networking
 For ease of development, the multiplayer aspect will be implemented using a 'pass-and-play' method rather than with networking. 
