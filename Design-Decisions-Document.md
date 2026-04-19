@@ -83,7 +83,6 @@ template
 
 ### A05. Turn readiness / game flow clarity
  
-* will list once developed and programmed 
 | | |
 |-|-|
 | **Context** | In pass-and-play, players must clearly understand when their turn begins and ends |
@@ -92,9 +91,10 @@ template
 | **Alternatives Considered** | |
 | **Implications** | Turn state must be tracked by the central game controller, UI elements must enable or disable interaction based on the active player |
 
-### A06. Rule enforcement
+*will list once developed and programmed 
 
-* will list once developed and programmed 
+
+### A06. Rule enforcement
 | | |
 |-|-|
 | **Context** | Players in the physical game enforce rules themselves, in a digital implementation, rules must be handled automatically |
@@ -102,6 +102,9 @@ template
 | **Rationale** | Centralising rule enforcement ensures consistent gameplay and prevents invalid actions |
 | **Alternatives Considered** | |
 | **Implications** | All player actions must be validated against the current game state and phase, UI feedback and visuals will inform players when actions are invalid |
+
+*will list once developed and programmed 
+
 
 ### A07. Active player omittance
 In the physical board game, the turn structure and 'active' player describes the player who will 'host' or narrate for that round. All other actions are performed simultaneously. This action his may be automated to reduce load on the player, as these activities are considered 'housekeeping'. This hosting has little impact on a player's decision-making or strategising during gameplay. Therefore, when digitising, this mechanic will be omitted.
