@@ -9,32 +9,7 @@ This section documents the major design decisions made when translating the boar
 |5.2.3 | System developed in Unity using object-oriented components | Architecture design |
 |5.2.4 | Project focuses on strategy and decision-making visibility | Information system, UI design | 
 
-# 5.3 Design Decisions
-
-## A: Set-up
-
-### A01. Number of players
-For simplicity sake, the number of players for this game will be limited to 2. BoardGameGeek also recommends that Oh My Goods! be played with 2 players. This will make analysis and development simpler, as the number of players is not the primary focus of this research. Each turn will be referred to under Player 1, Player 2 etc. 
-
-| Context | Decision | Rationale | Alternatives Considered | Implications | 
-|---------|----------|-----------|-------------------------|--------------|
-| | | | | |
-|-|-|
-| | |
-| | |
-| | |
-
-
-
-### A02. Multiplayer without networking
-For ease of development, the multiplayer aspect will be implemented using a 'pass-and-play' method rather than with networking. 
-This removes the need to synchronise game states across devices and simplifies implementation by focusing on core gameplay systems.
-<br>
-Each player takes turns on the same device, with a transition screen displayed at the end of each turn to prevent other players from seeing hidden information such as cards in hand. The card draws for market display will be always visible. Turn management is handled through a central Unity system that tracks the active player and controls which UI elements and actions are available.
-<br>
-Necessary player information is still hidden for other players, keeping the original essence of the game. 
-
-### A03. Hidden vs shared information design
+# 5.3 Pass-and-play model
 The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players. With the 'pass-and-play' method, here is what should be visible/hidden to other players at each turn:
 <br>
 * Game start
@@ -53,19 +28,91 @@ The implementation separates shared game information (such as the market row and
 * * player tabs are hidden
 * * cards are drawn 
 
+
+# 5.4 Design Decisions
+
+template
+| | |
+|-|-|
+| **Context** | |
+| **Decision** | |
+| **Rationale** | |
+| **Alternatives Considered** | |
+| **Implications** | |
+
+## A: Set-up
+
+### A01. Number of players
+
+| | |
+|-|-|
+| **Context** | The physical game supports up to 4 players, which would require dynamic player management |
+| **Decision** | The digital implementation will support two players only |
+| **Rationale** | BoardGameGeek recommends two players as an optimal configuration for Oh My Goods!. Restricting the player count simplifies implementation and allows the project to focus on analysing decision visibility rather than multiplayer scalability |
+| **Alternatives Considered** | Support a range of 2–4 players (closer to the physical game); implement an NPC/bot opponent - these were not pursued because they increase complexity without contributing directly to the research focus |
+| **Implications** | Turn management only needs to track Player 1 and Player 2; UI layout can assume a two-player structure |
+
+### A02. Multiplayer without networking
+
+| | |
+|-|-|
+| **Context** | Digital multiplayer typically requires networking infrastructure to synchronise game states across devices |
+| **Decision** | Multiplayer will be implemented using a pass-and-play model on a single device - each player takes turns on the same device and a transition screen hides private information between turns |
+| **Rationale** | Avoids implementing networking infrastructure; keeps development focused on core gameplay mechanics |
+| **Alternatives Considered** | Online multiplayer using networking - these approaches require additional complexity such as state synchronisation and connection management |
+| **Implications** | Turn management must control which UI elements are visible, private information must be temporarily hidden between turns |
+
+### A03. Hidden vs shared information design
+
+| | |
+|-|-|
+| **Context** | The board game contains both shared information (buildings, market cards) and hidden information (player hands). In a digital interface, this must be enforced through UI and system logic |
+| **Decision** | The implementation separates shared game state and private player state; shared information (market display, constructed buildings), hidden information (player hand, inventory and resources) |
+| **Rationale** | Maintaining hidden information preserves the strategic uncertainty of the original game |
+| **Alternatives Considered** | |
+| **Implications** | Player interfaces must be carefully constructed, turn transitions must hide private player information |
+
 ### A04. Player tab interaction system
-The player’s building site, inventory, and hand will be contained within a collapsible player tab UI element at the bottom of the screen. This tab expands when the active player swipes upward and collapses when the player ends their turn. The tab system functions as a container that enables or disables interaction with player-specific objects depending on which player is currently active. This approach allows the system to manage hidden information by simply disabling rendering and interaction for non-active players' tabs.
+| | |
+|-|-|
+| **Context** | Players need access to private information while preventing other players from seeing it during pass-and-play |
+| **Decision** | Each player’s inventory and buildings are contained in a collapsible player tab at the bottom of the screen, the tab: The tab: expands when the active player swipes upward, collapses when the player ends their turn |
+| **Rationale** | This provides a clear separation between private and shared game information while maintaining a compact interface within the pass-and-play |
+| **Alternatives Considered** | Separate screens for each player, permanent side panels - these options either interrupt gameplay flow or make hidden information harder to manage, especially due to the real estate of the screen |
+| **Implications** | |
 
 ### A05. Turn readiness / game flow clarity
-A clear turn indicator is displayed to show which player is currently active. This reduces confusion during pass-and-play and ensures players are aware of when they can perform actions. For example, a banner at the top of the screen with 'Player 1's turn'. Buttons appear for game flow including 'end turn' and 'start turn'. 
+ 
 * will list once developed and programmed 
+| | |
+|-|-|
+| **Context** | In pass-and-play, players must clearly understand when their turn begins and ends |
+| **Decision** | The interface displays a turn indicator showing the active player, along with Start Turn and End Turn controls |
+| **Rationale** | Explicit turn signalling prevents confusion and ensures that players only perform actions during their valid turn window |
+| **Alternatives Considered** | |
+| **Implications** | Turn state must be tracked by the central game controller, UI elements must enable or disable interaction based on the active player |
 
 ### A06. Rule enforcement
-Game rules such as valid actions and phase restrictions are enforced through the central game manager in Unity, ensuring that players can only perform actions appropriate to the current game state. Visual messages will also pop up to aid players in gameplay. 
+
 * will list once developed and programmed 
+| | |
+|-|-|
+| **Context** | Players in the physical game enforce rules themselves, in a digital implementation, rules must be handled automatically |
+| **Decision** | A central game manager enforces rules and validates actions based on the current game state |
+| **Rationale** | Centralising rule enforcement ensures consistent gameplay and prevents invalid actions |
+| **Alternatives Considered** | |
+| **Implications** | All player actions must be validated against the current game state and phase, UI feedback and visuals will inform players when actions are invalid |
 
 ### A07. Active player omittance
 In the physical board game, the turn structure and 'active' player describes the player who will 'host' or narrate for that round. All other actions are performed simultaneously. This action his may be automated to reduce load on the player, as these activities are considered 'housekeeping'. This hosting has little impact on a player's decision-making or strategising during gameplay. Therefore, when digitising, this mechanic will be omitted.
+
+| | |
+|-|-|
+| **Context** | In the physical game, the active player manages certain 'housekeeping' tasks during each round, such as narrating or shuffling the deck |
+| **Decision** | This hosting role will be automated in the digital implementation |
+| **Rationale** | Out of scope: the hosting mechanic does not significantly influence player strategy and mainly involves administrative actions, automating these tasks: reduces cognitive load on players, streamlines gameplay flow |
+| **Alternatives Considered** | |
+| **Implications** | The system handles card draws and phase transitions automatically, players interact only with decision-relevant mechanics |
 
 ## B: Game start
 
