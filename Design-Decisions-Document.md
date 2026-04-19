@@ -9,7 +9,7 @@ This section documents the major design decisions made when translating the boar
 |5.2.3 | System developed in Unity using object-oriented components | Architecture design |
 |5.2.4 | Project focuses on strategy and decision-making visibility | Information system, UI design | 
 
-# 5.3 Pass-and-play model
+# 5.3 Pass-and-play model - WIP
 The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players. With the 'pass-and-play' method, here is what should be visible/hidden to other players at each turn:
 <br>
 * Game start
