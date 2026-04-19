@@ -1,3 +1,5 @@
+# 1.1 Objective 
+
 Oh My Goods! is a card-driven strategy game where players develop production chains to generate goods and convert them into victory points.
 
 Players must balance:
@@ -5,7 +7,7 @@ Players must balance:
 - Risk vs reliability
 - Long-term strategy
 
-### Core Gameplay Loop
+# 1.2 Core Gameplay Loop
 
 Each round follows this rhythm:
 - Gain new cards
@@ -13,7 +15,7 @@ Each round follows this rhythm:
 - Watch the market unfold
 - Resolve production and build
 
-# Summary of Gameplay
+# 1.3 Summary of Gameplay
 
 The game operates as a phase-based system, where players:
 <br>
@@ -108,18 +110,6 @@ After all production has concluded, clear the Market Display. The next round wil
 - Final Round: Complete the current round
 - Play one additional round
 - Tally VPs, player with the highest wins
-
-### Progression
-
-As the game progresses:
-- Buildings begin to support each other
-- Players create production chains
-- Efficiency increases over time
-
-Toward the end of the game:
-- Production becomes more powerful
-- Decisions become tighter
-- Efficiency matters more than expansion
 
 ### Skills
 Strong play involves:
