@@ -10,7 +10,7 @@ This section documents the major design decisions made when translating the boar
 |5.2.4 | Project focuses on strategy and decision-making visibility | Information system, UI design | 
 
 # 5.3 Pass-and-play model - WIP
-The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players. With the 'pass-and-play' method, here is what should be visible/hidden to other players at each turn:
+With the constraint of no networking, the game will be implemented using a pass-and-play gameplay style, where play is done on one screen and shared between players. The challenge will come from making sure necessary information is hidden from other plays. The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players. With the 'pass-and-play' method, here is what should be visible/hidden to other players at each turn:
 <br>
 * Game start
 * * empty shared tableau (visible to all) 
@@ -39,6 +39,7 @@ template
 | **Rationale** | |
 | **Alternatives Considered** | |
 | **Implications** | |
+| **Affected Systems/Mechanics** | |
 
 ## A: Set-up
 
@@ -50,7 +51,8 @@ template
 | **Decision** | The digital implementation will support two players only |
 | **Rationale** | BoardGameGeek recommends two players as an optimal configuration for Oh My Goods!. Restricting the player count simplifies implementation and allows the project to focus on analysing decision visibility rather than multiplayer scalability |
 | **Alternatives Considered** | Support a range of 2–4 players (closer to the physical game); implement an NPC/bot opponent - these were not pursued because they increase complexity without contributing directly to the research focus |
-| **Implications** | Turn management only needs to track Player 1 and Player 2; UI layout can assume a two-player structure |
+| **Implications** | Turn management only needs to track Player 1 and Player 2; UI layout can assume a two-player structure; a two-player structure simplifies strategic observation by making it easier to analyse how each player reacts to visible information and opponent actions. |
+| **Affected Systems/Mechanics** | Turn Manager, Player Manager, UI layout system |
 
 ### A02. Multiplayer without networking
 
@@ -61,6 +63,7 @@ template
 | **Rationale** | Avoids implementing networking infrastructure; keeps development focused on core gameplay mechanics |
 | **Alternatives Considered** | Online multiplayer using networking - these approaches require additional complexity such as state synchronisation and connection management |
 | **Implications** | Turn management must control which UI elements are visible, private information must be temporarily hidden between turns |
+| **Affected Systems/Mechanics** | Turn Manager, UI visibility system, Player state model |
 
 ### A03. Hidden vs shared information design
 
@@ -70,7 +73,8 @@ template
 | **Decision** | The implementation separates shared game state and private player state; shared information (market display, constructed buildings), hidden information (player hand, inventory and resources) |
 | **Rationale** | Maintaining hidden information preserves the strategic uncertainty of the original game |
 | **Alternatives Considered** | |
-| **Implications** | Player interfaces must be carefully constructed, turn transitions must hide private player information |
+| **Implications** | Player interfaces must be carefully constructed, turn transitions must hide private player information; strategic decisions must be made using only publicly visible information, requiring players to infer opponent intentions rather than directly observing their resources |
+| **Affected Systems/Mechanics** |Player state model, UI visibility system, Turn Manager |
 
 ### A04. Player tab interaction system
 | | |
@@ -79,7 +83,8 @@ template
 | **Decision** | Each player’s inventory and buildings are contained in a collapsible player tab at the bottom of the screen, the tab: The tab: expands when the active player swipes upward, collapses when the player ends their turn |
 | **Rationale** | This provides a clear separation between private and shared game information while maintaining a compact interface within the pass-and-play |
 | **Alternatives Considered** | Separate screens for each player, permanent side panels - these options either interrupt gameplay flow or make hidden information harder to manage, especially due to the real estate of the screen |
-| **Implications** | |
+| **Implications** | The tab interface allows players to access their strategic resources while ensuring opponents cannot view them, maintaining hidden decision-making elements |
+| **Affected Systems/Mechanics** | UI Manager, Player Manager, Turn Manager |
 
 ### A05. Turn readiness / game flow clarity
  
@@ -89,7 +94,8 @@ template
 | **Decision** | The interface displays a turn indicator showing the active player, along with Start Turn and End Turn controls |
 | **Rationale** | Explicit turn signalling prevents confusion and ensures that players only perform actions during their valid turn window |
 | **Alternatives Considered** | |
-| **Implications** | Turn state must be tracked by the central game controller, UI elements must enable or disable interaction based on the active player |
+| **Implications** | Clear turn indicators must ensure players can focus on planning actions and evaluating available options rather than determining whose turn it is |
+| **Affected Systems/Mechanics** | Turn Manager, Game Manager, UI Manager |
 
 *will list once developed and programmed 
 
@@ -101,7 +107,8 @@ template
 | **Decision** | A central game manager enforces rules and validates actions based on the current game state |
 | **Rationale** | Centralising rule enforcement ensures consistent gameplay and prevents invalid actions |
 | **Alternatives Considered** | |
-| **Implications** | All player actions must be validated against the current game state and phase, UI feedback and visuals will inform players when actions are invalid |
+| **Implications** | All player actions must be validated against the current game state and phase, UI feedback and visuals will inform players when actions are invalid; automated rule enforcement ensures players make decisions within valid strategic constraints, preventing accidental or invalid actions that could disrupt gameplay balance |
+| **Affected Systems/Mechanics** | Game Manager, Turn Manager, action validation system |
 
 *will list once developed and programmed 
 
@@ -116,6 +123,7 @@ In the physical board game, the turn structure and 'active' player describes the
 | **Rationale** | Out of scope: the hosting mechanic does not significantly influence player strategy and mainly involves administrative actions, automating these tasks: reduces cognitive load on players, streamlines gameplay flow |
 | **Alternatives Considered** | |
 | **Implications** | The system handles card draws and phase transitions automatically, players interact only with decision-relevant mechanics |
+| **Affected Systems/Mechanics** | |
 
 ## B: Game start
 
@@ -128,7 +136,7 @@ In the physical board game, the turn structure and 'active' player describes the
 | **Rationale** | A slider offers flexibility while remaining simple to implement within the UI system |
 | **Alternatives Considered** | Fixed round count matching the physical game; predefined short/medium/long presets rather than a slider |
 | **Implications** | Allowing players to adjust game length affects how long-term strategies are planned. Shorter games encourage faster economic development, while longer games allow more complex production chains and strategic investment |
-| **Mechanics/Components Affected** | Turn manager, UI manager | 
+| **Affected Systems/Mechanics** | Turn manager, UI manager | 
 
 *explain why 4 and 10
 
@@ -142,7 +150,7 @@ In the physical board game, the turn structure and 'active' player describes the
 | **Rationale** | Automated setup reduces player workload, ensures rule consistency, and guarantees that the system begins in a valid game state. Consistent automated setup ensures all players begin from the same baseline conditions, allowing strategy to develop from gameplay decisions rather than differences in manual setup. The visibility of certain generated elements (such as assistants and market cards) provides players with early strategic information |
 | **Alternatives Considered** | A manual setup interface allowing players to draw cards and assign resources themselves |
 | **Implications** | The initialisation routine is managed by the Game Manager, which coordinates setup across multiple systems including the Deck Manager, Player Manager, and UI Manager. This centralised approach ensures the game state is fully defined before gameplay begins |
-| **Mechanics/Components Affected** | Deck system, player state model, assistant generation, resource allocation |
+| **Affected Systems/Mechanics** | Deck system, player state model, assistant generation, resource allocation |
 
 ### B03. Visible economic resources
 
