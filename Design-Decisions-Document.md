@@ -129,7 +129,6 @@ In the physical board game, the turn structure and 'active' player describes the
 
 *explain why 4 and 10
 
-
 ### B02. Automated game initialisation
 
 | | |
@@ -144,59 +143,59 @@ In the physical board game, the turn structure and 'active' player describes the
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | Players must track economic resources such as coins and goods in order to plan production and building strategies |
+| **Decision** | Economic resources (coins and goods) will be displayed publicly in the shared interface |
+| **Rationale** | Visible resources allow players to anticipate opponent actions and evaluate economic strategies during gameplay |
+| **Development Impact** | Resource values must be stored in the player state model and synchronised with shared UI elements so both players can view them at all times |
+| **Alternatives Considered** | Keeping resources hidden within player tabs; displaying only partial information about opponent resources, as per the original game |
 
 
 ### B04. Hidden victory point tracking
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | Victory Points determine the winner but revealing them during gameplay may influence player behaviour and reduce uncertainty |
+| **Decision** | Victory Points will be tracked internally and only revealed at the end of the game |
+| **Rationale** | Hiding Victory Points preserves suspense and encourages players to infer their standing based on visible economic development rather than exact scores |
+| **Development Impact** | The scoring system must maintain an internal tally of Victory Points without displaying them in the main interface until the end results screen |
+| **Alternatives Considered** | Displaying Victory Points throughout gameplay; displaying approximate score indicators |
 
 ## C: Round start 
 
-### C01. Visual banner 'Start turn - Player X' 
+### C01. Active player identification
 Indicates which player to have the screen and swipe up on their tab to play within their building site. This provides clear visual indication of which player is to be making decisions currently. 
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | In pass-and-play gameplay, players must clearly know when it is their turn to interact with the game |
+| **Decision** | A visual banner will display the active player at the start of each turn |
+| **Rationale** | Clear turn indication prevents confusion and ensures the correct player performs actions |
+| **Development Impact** | The Turn Manager must update the banner when control passes between players and restrict input to the active player |
+| **Alternatives Considered** | Relying on implicit turn order or player memory without explicit indicators |
 
 ### C02. Phase indicator 
 Small banner will display the current game phase (out of: Game Start, Phase 1 - Preparation, Phase 2 - Planning, Phase 3 - Resource Finalisation, Phase 4 - Production Resolution,  Phase 5 - Clean-up, Final Round, Game End). This helps players understand which actions are currently available. 
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | The game contains multiple phases where different actions are permitted. Players must understand the current phase to make valid decisions |
+| **Decision** | The interface will display a persistent indicator showing the current game phase |
+| **Rationale** | Visible phase information helps players understand which actions are currently available |
+| **Development Impact** | Game Manager must update the phase indicator whenever the game state transitions between phases |
+| **Alternatives Considered** | No phase indicator; displaying phase information only in rule documentation, or letting players pace themselves |
 
 ### C03. Automatic phase transitions 
 Transitions will be handled by the game manager, once requirements from current phase are completed. This will prevent players from accidentally skipping steps or making premature actions. 
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | In the physical game, players manually progress through phases, which can lead to skipped steps or incorrect sequencing |
+| **Decision** | Phase transitions will be handled automatically by the Game Manager once phase requirements are met |
+| **Rationale** | Automating transitions ensures the correct sequence of gameplay and prevents invalid actions |
+| **Development Impact** | Game Manager must track phase completion conditions and trigger transitions while enabling or disabling actions accordingly |
+| **Alternatives Considered** | Manual phase advancement controlled by players; allowing phases to be skipped |
 
-## D: Phase 1 - Preparation 
+## D: Deck & Cards Systems 
  
 ### D01. Player drawing cards 
 At the start of preparation phase, each player automatically draws 2 cards from the deck into the card. This will be automated, as it falls under 'housekeeping' actions. Cards are visually animated from deck into the player's hand area. The cards will be drawn face down into each player tab, for the idea of simultaneous play. Players will not be able to see their cards until it is time to make decisions about production after the first market display reveal. 
@@ -205,69 +204,35 @@ In the physical game, players are able to see their hands before the first marke
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | Players draw cards at the start of each round. In pass-and-play gameplay, repeatedly passing the device would disrupt flow |
+| **Decision** | Card drawing is automated and cards are revealed to players only when they access their tab during the planning phase |
+| **Rationale** | This maintains hidden information while avoiding unnecessary screen passing |
+| **Development Impact** | Deck system must automatically draw cards and store them in each player’s hidden hand state until revealed |
+| **Alternatives Considered** | Immediate card viewing by each player before the market reveal |
 
-### D02. Deck visualisation
-The deck will be represented as a card stack on the tableau, to replicate the visual experience of the board game. 
-
-| | |
-|-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
-
-### D03. Deck composition 
+### D02. Deck Structure: Deck composition 
 The deck will be programmed to have a similar distribution of resource-type cards and production buildings. Each building card is randomised by its resource type, which will randomise a building type. 
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | The deck must maintain a balanced distribution of resources and buildings to preserve gameplay balance |
+| **Decision** | The deck is generated programmatically using predefined resource and building distributions |
+| **Rationale** | This preserves the statistical structure of the physical game while allowing simplified implementation |
+| **Development Impact** | Deck Manager must generate cards based on resource categories and randomise their order at game start |
+| **Alternatives Considered** | Hard-coding every card individually in the deck |
 
-### D04. Market display area
-A dedicated market display area will exist in the centre of the screen where shared cards are revealed and will remain visible throughout the round. 
-
+### D03. Deck Behaviour: Deck shuffling 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | The deck must be randomised at the start of the game and whenever the discard pile is reshuffled to ensure unpredictable card order |
+| **Decision** | The deck will be shuffled using the Fisher–Yates shuffle algorithm |
+| **Rationale** | Fisher–Yates produces a uniform random permutation and is computationally efficient, making it well suited for card shuffling in digital games |
+| **Development Impact** | Deck Manager must implement the shuffle algorithm during deck initialisation and when the discard pile is recycled into the deck |
+| **Alternatives Considered** | Using built-in list randomisation functions or simpler shuffle methods that may introduce bias in card order |
 
-### D05. Card reveal animation
-Each card placed into the market display will briefly flip face-up when revealed. This animation provides visual clarity and reinforces the random nature of the draw.
+## E: Planning Actions, Hidden Information
 
-| | |
-|-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
-
-## E: Phase 2 - Planning 
-### E01. Planning phase activation
-Banner showing 'Phase 2 - Planning'. Players will take turns to swipe up their player tab to access their building site, inventory and hand cards. This ensures that planning decisions remain hidden from the other player in the pass-and-play. Visual cues and instructions will be made clear when players can swipe up on their tab for their turn to play. 
-
-| | |
-|-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
-
-### E02. Building and worker mode selection
+### E01. Building and worker mode selection
 After the first market reveal, player swipes up on their tab and reveals their drawn cards. They must make a decision about which building to produce in. Players tap a card on their building site to assign a worker (sloppy or efficient). Players also have the option to forfeit their production opportunity via a button. 
 
 (Maybe) Visuals might accompany that describe exactly what each worker can produce with the available resources so far, for example, selecting (but not confirming) efficient worker might show how many/which resources are needed to complete production. This might aid players in performing the best actions for their production. Once selected, a worker icon will appear on the chosen building which is marked as active for that round. 
@@ -276,61 +241,48 @@ Worker assignment will be implemented through selecting a building card within t
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
+| **Context** | Players must choose a building and worker type to determine production output |
+| **Decision** | Worker assignment is stored as a flag within the selected building object |
+| **Rationale** | Storing the assignment in the building simplifies production resolution later in the round |
+| **Development Impact** | The system must ensure only one building can hold the worker assignment at a time |
 | **Alternatives Considered** | |
 
-### E03. Queuing building for construction 
+### E03. Building construction queue
 Players may optionally queue a building for construction during this phase. This will be implemented through player's dragging a building card from their hand into a construction slot on the tableau, with markers indicating which player's building it is. When placed in this slot, the card will automatically flip face-down to indicate that it has been committed to construction. Once it is in the slot, it is not removable. These actions mimic the board game play where players can see if other players have chosen to construct a new building, urging other players to think about their strategy and focus on more buildings or producing more goods etc. 
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
+| **Context** | Players may choose to commit to constructing a building during the planning phase, which must be visible but not immediately active |
+| **Decision** | Buildings are queued via drag-and-drop into a construction slot and become locked (face-down) until resolved in a later phase |
+| **Rationale** | This preserves strategic signalling between players while preventing premature activation of buildings |
+| **Development Impact** | Game Manager must store queued building states per player and enforce immutability once placed in the construction slot |
 | **Alternatives Considered** | |
 
-### E05. Assistant hiring
-Assistants provide bonuses to specific buildings and may be hired if prerequisite conditions are met.
-Assistants will be displayed in a side panel next to the main tableau. Each assistant card will display the required building prerequisite. When a player meets the requirement and has enough coins, the assistant can be selected and hired.
-Once hired, the assistant card moves to the corresponding building and remains attached to it for the rest of the game.
-
-| | |
-|-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
-
-### E06. Finalise planning
+### E04. Finalising planning
 Once the player has completed their planning decisions, they must confirm their choices by pressing an “Finalise plan” button. This button locks in all decisions made during the planning phase, including worker mode selection, worker assignment, and any queued building construction or assistant hiring.
 Locking decisions at this stage ensures that no changes can be made once the next phase begins, preserving the simultaneous decision-making structure of the original board game, also allowing for no accidental actions occurring during the next phases. 
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
+| **Context** | Players may otherwise modify decisions after seeing additional game state changes |
+| **Decision** | A lock-in system finalises all planning decisions before phase transition |
+| **Rationale** | This preserves simultaneous decision-making and prevents post-hoc strategy changes |
+| **Development Impact** | Game Manager must freeze player input states and persist all planning actions before transitioning phases |
 | **Alternatives Considered** | |
 
-### E07. Planning information visibility
+### E06. Planning information visibility
 
 During the planning phase, the player’s hand, buildings, and inventory are only visible within the active player’s tab. When the player ends their turn, the tab slides down and hides this information before the next player begins their planning phase. This maintains hidden information despite the pass-and-play implementation.
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | Pass-and-play requires strict separation of private player information |
+| **Decision** | Only the active player’s tab reveals hidden information; all other data is hidden during turn transitions |
+| **Rationale** | This maintains hidden information integrity without requiring networking |
+| **Development Impact** | UI visibility must be dynamically toggled based on active player state during turn changes |
+| **Alternatives Considered** | Separate full-screen player views; shared visible state with manual honour system |
 
-## F: Phase 3 - Resource Finalisation
+## F: Market Mechanics
 
 ### F01. Market display completion
 This phase completes the market display by revealing additional cards from the shuffled deck. Cards are drawn sequentially into the market display until two additional half-sun icons appear. In the physical version of the game, these half-sun icons are printed on specific cards within the deck. However, in the digital implementation the half-sun icons will be generated randomly and independently from the card. 
@@ -339,24 +291,33 @@ The system will assign the half-sun symbol using a randomised algorithm during t
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | The market display is determined by card draws until a termination condition is met (two half-sun symbols) |
+| **Decision** | Market generation continues until two probabilistically assigned half-sun markers are triggered during card draws |
+| **Rationale** | This replicates the uncertainty of the physical system while simplifying deck design |
+| **Development Impact** | The draw system must evaluate each card and terminate generation when conditions are satisfied |
+| **Alternatives Considered** | Predefined fixed half-sun cards embedded in the deck |
 
 ### F02. Market resource visibility
 Resource icons on the cards are displayed clearly to allow players to quickly evaluate which production chains may succeed. This visibility supports strategic decision-making by allowing players to compare their planned production with the available shared resources.
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
+| **Context** | Players must evaluate shared resources to plan production strategies |
+| **Decision** | Resource icons are always visible on market cards during the phase |
+| **Rationale** | Visible resources support informed decision-making and planning efficiency |
+| **Development Impact** | UI must render resource metadata consistently for all market cards during active phases |
 | **Alternatives Considered** | |
 
-## G: Phase 4 - Production
+### F03. Half-sun generation 
+| | |
+|-|-|
+| **Context** | In the physical game, half-sun markers are fixed to specific cards in the deck, controlling when the market display ends. This creates deterministic stopping points embedded in card identity |
+| **Decision** | Half-sun markers are decoupled from card identity and instead generated dynamically during gameplay using a random assignment process during card draws |
+| **Rationale** | Separating half-sun logic from card data simplifies deck construction and increases flexibility in balancing market length. It also preserves uncertainty by removing predictable card-based stopping conditions |
+| **Development Impact** | The Market/Deck system must assign half-sun flags at runtime independent of card objects and track their occurrence count to determine when to terminate market generation. This introduces a separate state variable for market-ending conditions outside the deck structure. There must also be an empty property of cards that allow for suns to appear |
+| **Alternatives Considered** | Preserving the physical design by embedding half-sun markers into specific predefined cards; using fixed trigger cards instead of probabilistic assignment |
+
+## G: Production System
 
 ### G01. Automated production execution
 The production phase is executed automatically by the Game Manager once all players have completed planning. Player interaction is temporarily disabled during this phase to ensure that the system can process production calculations without interruption. Automating this phase ensures rule consistency and prevents calculation errors that may occur in the physical version of the game.
@@ -365,24 +326,24 @@ Goods production occurs side by side for each player. The system will announce h
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | Production involves multiple conditional checks across buildings and resources |
+| **Decision** | Production is fully automated and resolved by the Game Manager after planning lock-in, and explicit to players |
+| **Rationale** | Automation ensures rule consistency and prevents player error during calculation-heavy resolution; explicit production fosters competition |
+| **Development Impact** | The system must iterate through player states, evaluate production chains and store these results|
+| **Alternatives Considered** | Manual step-by-step player-driven production resolution |
 
-### G07. Resource flow visualisation
+### G02. Production transparency 
 To improve clarity during automated calculations, the system visually displays resource flows during production. Animated sequences will show resources moving through the production process:
 resource → building → produced output
 These animations allow players to observe how resources are consumed and transformed during production.This design improves the legibility of the economic system, helping players understand why production succeeded or failed.
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | Automated resolution can obscure how outcomes are derived |
+| **Decision** | Production is accompanied by visual and textual feedback showing resource transformation |
+| **Rationale** | This ensures players can interpret and learn from system-driven outcomes |
+| **Development Impact** | The UI must track and display intermediate production states during resolution |
+| **Alternatives Considered** | Silent computation with only final results shown |
 
 ### G08. Before-and-after resource comparison
 
@@ -392,11 +353,11 @@ This comparison highlights how resources were transformed during production and 
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | Players need clarity on resource changes after production |
+| **Decision** | The system displays a summary of resources consumed and produced |
+| **Rationale** | This improves interpretability of economic outcomes |
+| **Development Impact** | Resource state differences must be computed and stored for UI display after production |
+| **Alternatives Considered** | No explicit comparison, only final state shown |
 
 ### G09. Turn history and action log
 A scrollable game log will record key events during each round.
@@ -413,13 +374,13 @@ The log allows players to review past actions and helps recover information that
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | Players may lose track of past actions in an automated system, also may want to refer to previous strategy to help inform of new one |
+| **Decision** | A persistent action log records key game events per round |
+| **Rationale** | This supports strategic reflection and compensates for reduced manual tracking |
+| **Development Impact** | The system must append structured event logs at each state change |
+| **Alternatives Considered** | No persistent history; relying on player memory |
 
-### G10. Production transparency
+### G10. Production transparency (consolidated)
 The production phase is largely automated, therefore players may still want to understand how outcome are determined. In the physical version of the game, players manually perform production calculations and therefore naturally observe which resources are consumed and which goods are produced. In a digital system, this process occurs internally within the program. Without additional feedback, this could make the economic system difficult for players to interpret.
 
 To address this, the implementation includes several production transparency mechanisms:
@@ -432,46 +393,36 @@ By making the underlying production processes legible, players are better able t
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
+| **Context** | Automated production risks reducing player understanding of economic systems |
+| **Decision** | Multiple feedback systems (animations, summaries, logs) are used to expose production logic |
+| **Rationale** | This improves system legibility and supports strategic learning |
+| **Development Impact** | The production pipeline must emit events consumable by UI, animation, and logging systems |
 | **Alternatives Considered** | |
 
-## H: Clean-up
+## H: Clean-up & State Management
 ### H01. Worker removal from buildings
 Workers assigned during the planning phase are automatically removed from buildings at the end of the round. The worker icon displayed on the building card will visually disappear to indicate that the building is no longer active. This mirrors the physical game where workers are returned after production has occurred. Removing the worker also signals to players that a new production decision must be made in the next round, reinforcing the cyclical structure of the game.
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | Workers are temporary assignments that reset each round |
+| **Decision** | Workers are automatically removed at end-of-round state transition |
+| **Rationale** | This enforces the cyclical structure of gameplay |
+| **Development Impact** | Game Manager must reset worker state flags during cleanup phase |
+| **Alternatives Considered** | Persistent worker assignments across rounds |
 
 ### H02. Discard pile
 Discarded cards are stored in a discard pile object managed by the Game Manager. If the draw deck becomes empty during the game, the discard pile is automatically shuffled and reused as the new deck. This behaviour ensures continuous gameplay without requiring manual deck resets. A brief shuffle animation will indicate that the deck has been refreshed.
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
+| **Context** | The deck must remain playable even when depleted |
+| **Decision** | The discard pile is reshuffled into a new deck when required |
+| **Rationale** | Ensures uninterrupted gameplay flow |
+| **Development Impact** | Deck Manager must monitor deck size and trigger reshuffle events |
 | **Alternatives Considered** | |
 
-### H03. Transition to next round
-
-Once all clean-up actions are complete, the game transitions the game into the next round. A short transition screen will appear displaying 'Round X Complete' followed by 'Round X+1 Begin'. This transition helps players mentally separate rounds and prepares them for the next planning cycle.
-
-| | |
-|-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+**consider** no discard pile, as each card is randomly generated card by card, discard pile is just an animation 
 
 ## I: Game end
 ### I01. Victory Point reveal
@@ -482,11 +433,11 @@ A results screen will display: Player 1 – Total VP, Player 2 – Total VP. Thi
 
 | | |
 |-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
+| **Context** | Victory Points determine final outcome but should not influence mid-game decisions, also creates suspense |
+| **Decision** | Victory Points are hidden during gameplay and revealed only at game end |
+| **Rationale** | This preserves long-term strategic uncertainty and prevents score-based optimisation during play |
+| **Development Impact** | Scoring system must maintain hidden state variables and only expose results in final UI state |
+| **Alternatives Considered** | Continuous score tracking visible during gameplay |
 
 ### I02. Endgame scoring calculation
 
