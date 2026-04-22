@@ -7,9 +7,10 @@ This wiki breaks down the game into components, mechanics, and system relationsh
 
 1. [[Gameplay]] for gameplay summary
 2. [[Components]] for a detailed summary of the game's components
-3. [[Mechanics]] for core systems and [[Actions]] for a list of available game actions
-4. [[Game State Model]] for data modelling
-5. [[Design Decisions Document]]
+3. [[Mechanics]] for core systems
+4. [[Actions]] for a list of available game actions
+5. [[Game State Model]] for data modelling
+6. [[Design Decisions Document]]
 
 # Overview
 
