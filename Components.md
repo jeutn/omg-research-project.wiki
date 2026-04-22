@@ -1,7 +1,7 @@
 # Overview
 A summary of all available components and elements within the game. 
 
-#2.1 Cards
+# 2.1 Cards
 
 The game and gameplay are made up entirely of cards. The cards can be divided into two groups, whether they produce goods or not. 
 
