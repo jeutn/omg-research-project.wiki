@@ -1,7 +1,7 @@
-# 5.1 Overview
+# 6.1 Overview
 This section documents the major design decisions made when translating the board game Oh My Goods! into a digital implementation using the Unity game engine. The scope of the project is limited to the base game, with a focus on how core mechanics are represented digitally and how interface design influences strategy visibility and player decision-making. Each decision records the problem context, chosen solution, rationale, and alternatives considered.
 
-# 5.2 Constraints and assumptions  
+# 6.2 Constraints and assumptions  
 | ID | Constraint/Assumption | Affected components |
 |----|-----------------------|---------------------|
 |5.2.1 | Implementation limited to the base game only | Gameplay systems, card database |
@@ -9,7 +9,7 @@ This section documents the major design decisions made when translating the boar
 |5.2.3 | System developed in Unity using object-oriented components | Architecture design |
 |5.2.4 | Project focuses on strategy and decision-making visibility | Information system, UI design | 
 
-# 5.3 Pass-and-play model - WIP
+# 6.3 Pass-and-play model - WIP
 With the constraint of no networking, the game will be implemented using a pass-and-play gameplay style, where play is done on one screen and shared between players. The challenge will come from making sure necessary information is hidden from other plays. The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players. With the 'pass-and-play' method, here is what should be visible/hidden to other players at each turn:
 <br>
 * Game start
@@ -29,7 +29,7 @@ With the constraint of no networking, the game will be implemented using a pass-
 * * cards are drawn 
 
 
-# 5.4 Design Decisions
+# 6.4 Design Decisions
 
 template
 | | |
