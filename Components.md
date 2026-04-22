@@ -1,5 +1,6 @@
 # Overview
 A summary of all available components and elements within the game. 
+[[Assets]] for a list of assets to be used for development.
 
 # 2.1 Cards
 
