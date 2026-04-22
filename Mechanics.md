@@ -10,7 +10,7 @@ The Mechanics-Dynamics-Aesthetics (MDA) Framework describes a methodology to ana
 
 ## 3.1.2 Phase 0: Set-up
 
-### M01. Initial hand/game set-up (each player receives 1 Charburner, 1 Worker, shared tableau remains empty for now)
+### M01. Initial card distribution
 
 | | |
 |---------------|-|
@@ -29,7 +29,7 @@ Actions invoked:
 * DealCards(type, num)
 * ClearTable
 
-### M02. Shuffle cards and deal 5 random Building cards into each player hand, deal 7 Goods into each player's Charburner
+### M02. Randomised starting hand
 
 | | |
 |---------------|-|
@@ -38,7 +38,7 @@ Actions invoked:
 | **Aesthetic** | Evokes curiosity and anticipation as players discover their starting options and consider potential directions for individual gameplay |
 
 **Formal Analysis of Gameplay**
-* **Game State Change**: Each player’s hand are filled with 5 random cards from the deck
+* **Game State Change**: Each player's hand receives five randomly selected building cards, and each player's Charburner receives seven goods cards
 * **Action → System Response**: The system shuffles the deck and deals cards to players, assigning certain amounts of buildings and goods
 * **Dependencies**: Depends on the deck’s composition and and introduces randomness; directly affects what strategies players can consider early in the game, or how players can structure their gameplay to produce the most profit
 
@@ -46,7 +46,7 @@ Actions invoked:
 * ShuffleDeck
 * DealCards(type, num)
 
-### M03. Choose a player to go first and act as 'active player'
+### M03. Setting the 'active' player 
 
 | | |
 |---------------|-|
@@ -66,7 +66,7 @@ Actions invoked:
 
 ## 3.1.3 Phase 1 - Preparation (Draw Cards #1 - Market Display opens for sunrise)
 
-### M04. Players can choose to replace their hand with new cards of the same amount (optional)
+### M04. Replace current hand (optional)
 
 | | |
 |---------------|-|
@@ -82,7 +82,7 @@ Actions invoked:
 Actions invoked:
 * ReplaceHand
 
-### M05. (Market Display opens) Draw cards onto tableau until 2 half-suns appear
+### M05. Initial market generation
 
 | | |
 |---------------|-|
@@ -100,7 +100,7 @@ Actions invoked:
 * RevealCard
 * CheckSun(half-sun symbols == 2)
 
-### M06. Players choose a building for production
+### M06. Choose a building for production
 
 | | |
 |---------------|-|
@@ -116,7 +116,7 @@ Actions invoked:
 Actions invoked:
 * SelectBuildingForProduction(hand)
 
-### M07. Players choose worker type 
+### M07. Worker mode selection
 
 | | |
 |---------------|-|
@@ -133,7 +133,7 @@ Actions invoked:
 * SelectWorker([efficient, sloppy])
 * AssignWorkerToBuilding(worker, building)
 
-### M08. (OPT) Choose a building from player hand to build this round after production
+### M08. (OPT) Queue building for construction
 
 | | |
 |---------------|-|
@@ -150,7 +150,7 @@ Actions invoked:
 * SelectBuildingToBuild(building, cost)
 * AddBuildingToTableau(player, building)
 
-### M09. (OPT) Move an assistant (if in use) to another building by paying 2 coins
+### M09. (OPT) Move an assistant to another building by paying 2 coins
 
 | | |
 |---------------|-|
@@ -170,7 +170,7 @@ Actions invoked:
 
 ## 3.1.4 Phase 3 - Resource Finalisation (Draw Cards #2 - Market Display closes for sunset)
 
-### M10. (Sunset - Market Display closes) Draw cards onto tableau until 2 half-suns appear
+### M10. Final market generation
 
 | | |
 |---------------|-|
@@ -314,7 +314,7 @@ Actions invoked:
 
 ## 3.1.6 Game End
 
-** M18. Signal to play one more round if any player has reached 8 buildings **
+** M18. Final round signal **
 
 | | |
 |---------------|-|
@@ -350,7 +350,7 @@ Actions invoked:
 * UpdateGoodsInventory
 * UpdateCoins
 
-### M20. At the end of final round, tally VPs across all players and convert using remaining coins 
+### M20. Tally VPs across all players and convert using remaining coins 
 
 | | |
 |---------------|-|
@@ -386,7 +386,7 @@ Actions invoked:
 
 ## 3.1.7 Other mechanics
 
-### M22. Player hires an assistant 
+### M22. Hire an assistant 
 
 | | |
 |---------------|-|
@@ -399,7 +399,7 @@ Actions invoked:
 * **Action → System Response**: Player chooses assistant → system verifies pre-requisites → coins are deducted → assistant is immediately assigned to a building → assistant becomes available for production after main worker finalises their own production → assistant stays on particular building unless moved by player by paying coins 
 * **Dependencies**: Requires sufficient coins and meeting assistant pre-requisites; interacts with building selection, resource accumulation, and production mechanics; influences planning for future rounds
 
-### M23. Player builds a market office
+### M23. Building a market office
 
 | | |
 |---------------|-|
