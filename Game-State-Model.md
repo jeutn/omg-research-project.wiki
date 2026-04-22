@@ -174,7 +174,7 @@ Every player has:
 * No resource or currency can be negative
 * Deck + discard + all player zones = full card set (no duplication/loss)
 
-The card draws must be random to emulate the physical game. Randomness in digital games can be deterministic (using seeds) or logged for replayability. See more [[Randomness Model]].
+The card draws must be random to emulate the physical game. Randomness in digital games can be deterministic (using seeds) or logged for replayability. See more [[Mechanics]].
 
 # 5.5 Transparency Requirements
 
