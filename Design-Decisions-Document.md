@@ -9,24 +9,8 @@ This section documents the major design decisions made when translating the boar
 |5.2.3 | System developed in Unity using object-oriented components | Architecture design |
 |5.2.4 | Project focuses on strategy and decision-making visibility | Information system, UI design | 
 
-# 6.3 Pass-and-play model - WIP
-With the constraint of no networking, the game will be implemented using a pass-and-play gameplay style, where play is done on one screen and shared between players. The challenge will come from making sure necessary information is hidden from other plays. The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players. With the 'pass-and-play' method, here is what should be visible/hidden to other players at each turn:
-<br>
-* Game start
-* * empty shared tableau (visible to all) 
-* * side-by-side tabs at bottom of screen representing building sites for Player 1 and 2 (hidden at the start)
-* Player 1 turn
-* * player should swipe up from their tab to show their buildings site and inventory (visible to only Player 1)
-* * player gets starting materials 
-* * when complete with actions, press button that indicates to move to Player 2 
-* * tab swipes down and passes to Player 2
-* Player 2 turn
-* * player swipes up on tab to start their turn
-* * gameplay actions
-* * press button to end turn 
-* market display (visible to all) 
-* * player tabs are hidden
-* * cards are drawn 
+# 6.3 Pass-and-play model 
+With the constraint of no networking, the game will be implemented using a pass-and-play gameplay style, where play is done on one screen and shared between players. The challenge will come from making sure necessary information is hidden from other plays. The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players. The multiplayer gameplay will be handled using a tab system, where players can swipe up to view their gameplay, hiding it from the other player.
 
 
 # 6.4 Design Decisions
