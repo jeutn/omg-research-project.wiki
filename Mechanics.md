@@ -8,7 +8,7 @@ See [[Actions]] for a list of possible game actions.
 ## 3.1.1 Summary
 The Mechanics-Dynamics-Aesthetics (MDA) Framework describes a methodology to analyse game design and development, presented by Hunicke et. al. (2001). It helps with understanding the relationship between Mechanics (the components/actions of the game), Dynamics (the run-time behaviour of the mechanics acting on player inputs) and Aesthetics (the emotional responses from the player). 
 
-## 3.1.2 Phase 0: Set-up
+## 3.1.2 Game initialisation
 
 ### M01. Initial card distribution
 
@@ -64,8 +64,6 @@ Actions invoked:
 
 *NB: In the physical board game, the turn structure and 'active' player describes the player who will 'host' or narrate for that round. All other actions are performed simultaneously. In a digital version, this may be automated to reduce load on the player, as these activities are considered 'housekeeping'. This hosting has little impact on a player's decision-making or strategising during gameplay. Therefore, when digitising, this mechanic may be chosen to be omitted. 
 
-## 3.1.3 Phase 1 - Preparation (Draw Cards #1 - Market Display opens for sunrise)
-
 ### M04. Replace current hand (optional)
 
 | | |
@@ -81,6 +79,8 @@ Actions invoked:
 
 Actions invoked:
 * ReplaceHand
+
+## 3.1.3 Buildings, workers, market display
 
 ### M05. Initial market generation
 
@@ -168,8 +168,6 @@ Actions invoked:
 * MoveToBuilding(building)
 * PayCoins(num)
 
-## 3.1.4 Phase 3 - Resource Finalisation (Draw Cards #2 - Market Display closes for sunset)
-
 ### M10. Final market generation
 
 | | |
@@ -188,7 +186,8 @@ Actions invoked:
 * RevealCard
 * CheckSun(half-sun symbols == 2)
 
-## 3.1.5 Phase 4 - Production
+
+## 3.1.4 Producing goods and buildings
 
 ### M11. Successfully produce goods 
 
@@ -312,7 +311,7 @@ Actions invoked:
 Actions invoked:
 * ClearDisplay
 
-## 3.1.6 Game End
+## 3.1.5 Game End
 
 ** M18. Final round signal **
 
@@ -384,7 +383,7 @@ Actions invoked:
 Actions invoked:
 * IdentifyWinner
 
-## 3.1.7 Other mechanics
+## 3.1.6 Other mechanics
 
 ### M22. Hire an assistant 
 
