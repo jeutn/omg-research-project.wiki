@@ -1,5 +1,5 @@
 # Core Actions 
-These are the fundamental operations in the game. Actions include anything that changes that state of any component. 
+Core actions represent the fundamental operations and interactions that modify the game state. These include player commands, automated system processes, state transitions, and game lifecycle events that collectively drive gameplay progression.
 
 ## 4.1 Player Actions 
 Actions that represent decisions that players can make/invoke.
