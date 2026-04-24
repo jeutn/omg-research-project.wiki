@@ -64,7 +64,7 @@ Actions invoked:
 
 *NB: In the physical board game, the turn structure and 'active' player describes the player who will 'host' or narrate for that round. All other actions are performed simultaneously. In a digital version, this may be automated to reduce load on the player, as these activities are considered 'housekeeping'. This hosting has little impact on a player's decision-making or strategising during gameplay. Therefore, when digitising, this mechanic may be chosen to be omitted. 
 
-### M04. Replace current hand (optional)
+### M04. (OPT) Replace current hand
 
 | | |
 |---------------|-|
@@ -80,7 +80,7 @@ Actions invoked:
 Actions invoked:
 * ReplaceHand
 
-## 3.1.3 Buildings, workers, market display
+## 3.1.3 Market display generation
 
 ### M05. Initial market generation
 
@@ -100,75 +100,7 @@ Actions invoked:
 * RevealCard
 * CheckSun(half-sun symbols == 2)
 
-### M06. Choose a building for production
-
-| | |
-|---------------|-|
-| **Mechanic**  | Allow each player to select one building card to activate for production this round |
-| **Dynamic**   | Forces commitment under incomplete information; players must evaluate between available resources vs potential future supply; differentiation in player strategies based on risk taken |
-| **Aesthetic** | Creates tension and commitment, as players lock in a choice without knowing the full outcome, anticipation for the final market reveal |
-
-**Formal Analysis of Gameplay**
-* **Game State Change**: One building per player is marked as active for production this round
-* **Action → System Response**: Player selects a building → system assigns it as the active production target, only that particular building can produce goods via main worker for this round 
-* **Dependencies**: Depends on available buildings in hand and visible resources; player chooses based on potential future resources that may be revealed based on chance; interacts with worker assigned and resource inventory
-
-Actions invoked:
-* SelectBuildingForProduction(hand)
-
-### M07. Worker mode selection
-
-| | |
-|---------------|-|
-| **Mechanic**  | Allow each player to choose a worker type (Sloppy Worker or Efficient Worker) to assign to the selected building for production |
-| **Dynamic**   | Introduces a risk–reward trade-off, Efficient Worker increases reliability but require more resources, while Sloppy Worker allows flexibility at reduced efficiency; players adjust choices based on expected resource availability |
-| **Aesthetic** | Produces a feeling of caution decision-making, do players risk the market for higher profit or play it safe for guaranteed production? |
-
-**Formal Analysis of Gameplay**
-* **Game State Change**: Selected worker is assigned to the chosen building, modifying production conditions for that round
-* **Action → System Response**: Player selects worker type → system binds worker to building and applies corresponding production rules
-* **Dependencies**: Depends on expected resource availability; directly affects production success and goods outputted and its value
-
-Actions invoked:
-* SelectWorker([efficient, sloppy])
-* AssignWorkerToBuilding(worker, building)
-
-### M08. (OPT) Queue building for construction
-
-| | |
-|---------------|-|
-| **Mechanic**  | Allow players to optionally select and construct one building from their hand by paying its cost after production; place the chosen building face-down on the player’s tableau |
-| **Dynamic**   | Introduces hidden information to all players; players invest resources for future benefit while obscuring their strategy from others|
-| **Aesthetic** | Creates a sense of secrecy and personal planning, as players commit to future strategies without revealing intentions |
-
-**Formal Analysis of Gameplay**
-* **Game State Change**: Selected building is reserved (hidden for other players) for later construction; resources are not yet deducted
-* **Action → System Response**: Player selects building → system places it in a pending build state on player tableau
-* **Dependencies**: Depends on current hand and future predicted resource availability; interacts with later coins payment and construction resolution on the player's building site (or resolution of being forfeited if choosing not to build/can't build)
-
-Actions invoked:
-* SelectBuildingToBuild(building, cost)
-* AddBuildingToTableau(player, building)
-
-### M09. (OPT) Move an assistant to another building by paying 2 coins
-
-| | |
-|---------------|-|
-| **Mechanic**  | Allow players to optionally move an assistant from one building to another by paying 2 coins. Assistant must be active for this to be allowed. |
-| **Dynamic**   | Enables reallocation of production support; allows players to adapt their production based on changing needs |
-| **Aesthetic** | Produces a feeling of control and adaptability, as players adjust their setup to better suit their strategy |
-
-**Formal Analysis of Gameplay**
-* **Game State Change**: Assistant is reassigned from one building to another; player's coin total is reduced by 2
-* **Action → System Response**: Player selects assistant and target building → system updates and adds additional production → deducts coins
-* **Dependencies**: Requires active assistant and sufficient coins; affects production efficiency in later steps
-
-Actions invoked:
-* SelectAssistant
-* MoveToBuilding(building)
-* PayCoins(num)
-
-### M10. Final market generation
+### M06. Final market generation
 
 | | |
 |---------------|-|
@@ -186,10 +118,92 @@ Actions invoked:
 * RevealCard
 * CheckSun(half-sun symbols == 2)
 
+## 3.1.4 Player planning decisions (buildings, workers)
 
-## 3.1.4 Producing goods and buildings
+### M07. Choose a building for production
 
-### M11. Successfully produce goods 
+| | |
+|---------------|-|
+| **Mechanic**  | Allow each player to select one building card to activate for production this round |
+| **Dynamic**   | Forces commitment under incomplete information; players must evaluate between available resources vs potential future supply; differentiation in player strategies based on risk taken |
+| **Aesthetic** | Creates tension and commitment, as players lock in a choice without knowing the full outcome, anticipation for the final market reveal |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: One building per player is marked as active for production this round
+* **Action → System Response**: Player selects a building → system assigns it as the active production target, only that particular building can produce goods via main worker for this round 
+* **Dependencies**: Depends on available buildings in hand and visible resources; player chooses based on potential future resources that may be revealed based on chance; interacts with worker assigned and resource inventory
+
+Actions invoked:
+* SelectBuildingForProduction(hand)
+
+### M08. Worker mode selection
+
+| | |
+|---------------|-|
+| **Mechanic**  | Allow each player to choose a worker type (Sloppy Worker or Efficient Worker) to assign to the selected building for production |
+| **Dynamic**   | Introduces a risk–reward trade-off, Efficient Worker increases reliability but require more resources, while Sloppy Worker allows flexibility at reduced efficiency; players adjust choices based on expected resource availability |
+| **Aesthetic** | Produces a feeling of caution decision-making, do players risk the market for higher profit or play it safe for guaranteed production? |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: Selected worker is assigned to the chosen building, modifying production conditions for that round
+* **Action → System Response**: Player selects worker type → system binds worker to building and applies corresponding production rules
+* **Dependencies**: Depends on expected resource availability; directly affects production success and goods outputted and its value
+
+Actions invoked:
+* SelectWorker([efficient, sloppy])
+* AssignWorkerToBuilding(worker, building)
+
+### M09. (OPT) Queue building for construction
+
+| | |
+|---------------|-|
+| **Mechanic**  | Allow players to optionally select and construct one building from their hand by paying its cost after production; place the chosen building face-down on the player’s tableau |
+| **Dynamic**   | Introduces hidden information to all players; players invest resources for future benefit while obscuring their strategy from others|
+| **Aesthetic** | Creates a sense of secrecy and personal planning, as players commit to future strategies without revealing intentions |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: Selected building is reserved (hidden for other players) for later construction; resources are not yet deducted
+* **Action → System Response**: Player selects building → system places it in a pending build state on player tableau
+* **Dependencies**: Depends on current hand and future predicted resource availability; interacts with later coins payment and construction resolution on the player's building site (or resolution of being forfeited if choosing not to build/can't build)
+
+Actions invoked:
+* SelectBuildingToBuild(building, cost)
+* AddBuildingToTableau(player, building)
+
+### M10. (OPT) Move an assistant to another building by paying 2 coins
+
+| | |
+|---------------|-|
+| **Mechanic**  | Allow players to optionally move an assistant from one building to another by paying 2 coins. Assistant must be active for this to be allowed. |
+| **Dynamic**   | Enables reallocation of production support; allows players to adapt their production based on changing needs |
+| **Aesthetic** | Produces a feeling of control and adaptability, as players adjust their setup to better suit their strategy |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: Assistant is reassigned from one building to another; player's coin total is reduced by 2
+* **Action → System Response**: Player selects assistant and target building → system updates and adds additional production → deducts coins
+* **Dependencies**: Requires active assistant and sufficient coins; affects production efficiency in later steps
+
+Actions invoked:
+* SelectAssistant
+* MoveToBuilding(building)
+* PayCoins(num)
+
+### M11. Hire an assistant 
+
+| | |
+|---------------|-|
+| **Mechanic**  | Allow a player to hire an assistant by paying the required coin cost; the assistant is placed on the player’s tableau and can be assigned to buildings in future rounds. An assistant can be hired if the player meets the pre-requisite conditions (e.g., owns specific buildings required to unlock that assistant) |
+| **Dynamic**   | Encourages long-term planning, players may adjust their choices in earlier phases to meet the conditions for hiring a desired assistant. This creates a series of interdependent decisions between building acquisition, resource management, and production strategy |
+| **Aesthetic** | Evokes anticipation and strategic foresight, as players plan several rounds ahead to unlock and hire a desired assistant. Provides a visible goal that informs their current and future actions, reinforcing decision-making awareness |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: Player coins decrease; assistant token is added to player tableau; future production actions are enhanced via assistant assignment 
+* **Action → System Response**: Player chooses assistant → system verifies pre-requisites → coins are deducted → assistant is immediately assigned to a building → assistant becomes available for production after main worker finalises their own production → assistant stays on particular building unless moved by player by paying coins 
+* **Dependencies**: Requires sufficient coins and meeting assistant pre-requisites; interacts with building selection, resource accumulation, and production mechanics; influences planning for future rounds
+
+## 3.1.5 Goods production
+
+### M12. Successfully produce goods 
 
 | | |
 |---------------|-|
@@ -208,7 +222,7 @@ Actions invoked:
 * UpdateGoodsInventory
 * UpdateCoins
 
-### M12. Fail to produce goods
+### M13. Fail to produce goods
 
 | | |
 |---------------|-|
@@ -223,7 +237,7 @@ Actions invoked:
 
 Actions invoked:
 
-### M13. Produce goods with building production chain
+### M14. Produce goods with building production chain
 
 | | |
 |---------------|-|
@@ -241,7 +255,7 @@ Actions invoked:
 * UpdateGoodsInventory
 * UpdateCoins
 
-### M14. (OPT) If assistant has been hired, produce goods with assistant after main worker has finished
+### M15. (OPT) If assistant has been hired, produce goods with assistant after main worker has finished
 
 | | |
 |---------------|-|
@@ -260,7 +274,9 @@ Actions invoked:
 * UpdateGoodsInventory
 * UpdateCoins
 
-### M15. (OPT) Build building (if chosen previously to build one) by paying >= cost required. Forfeit card if choosing to not build/can't build
+## 3.1.5 Buildings construction
+
+### M16. (OPT) Build building (if chosen previously to build one) by paying >= cost required. Forfeit card if choosing to not build/can't build
 
 | | |
 |---------------|-|
@@ -277,7 +293,22 @@ Actions invoked:
 * AddBuilding(building)
 * PayCoins
 
-### M16. Finalise and end production
+### M17. Building a market office
+
+| | |
+|---------------|-|
+| **Mechanic**  | Building a Market Office either adds a resource for play in the player's market display, OR draws an extra card into player hand at the start of each round once active |
+| **Dynamic**   | Changes player resource access and card flow by either expanding available market options or increasing hand size, enabling more flexible strategic planning and long-term production development |
+| **Aesthetic** | Conveys a sense of economic expansion, reinforcing the feeling of building a stronger trading presence and gaining greater control over available opportunities |
+
+**Formal Analysis of Gameplay**
+* **Game State Change**: The player permanently adds a Market Office building to their board. Depending on the selected variant, the building either modifies the market display by adding a specific resource card or increases the player’s hand limit by +1 each round while active 
+* **Action → System Response**: When the player builds the Market Office, the system identifies resource costs, removes required resources, and places the building in the active building area. The game state is then updated so that either (1) an additional resource card is added to that player’s market options, or (2) the player’s hand limit is increased at the start of each round
+* **Dependencies**: Players must have sufficient resources to construct the building, action must occur during a valid build phase, building effect depends on selected Market Office variant, turn manager must apply passive effects at round start
+
+## 3.1.6 Round resolution
+
+### M18. Finalise and end production
 
 | | |
 |---------------|-|
@@ -295,7 +326,7 @@ Actions invoked:
 * UpdateBuildingSite
 * UpdateCoins
 
-### M17. Clear the market display
+### M19. Clear the market display
 
 | | |
 |---------------|-|
@@ -311,9 +342,9 @@ Actions invoked:
 Actions invoked:
 * ClearDisplay
 
-## 3.1.5 Game End
+## 3.1.7 Game End
 
-### M18. Final round signal
+### M20. Final round signal
 
 | | |
 |---------------|-|
@@ -330,7 +361,7 @@ Actions invoked:
 * CheckEight
 * FinalRoundSignal
 
-### M19. Produce with all production chains
+### M21. Produce with all production chains
 
 | | |
 |---------------|-|
@@ -349,7 +380,7 @@ Actions invoked:
 * UpdateGoodsInventory
 * UpdateCoins
 
-### M20. Tally VPs across all players and convert using remaining coins 
+### M22. Tally VPs across all players and convert using remaining coins 
 
 | | |
 |---------------|-|
@@ -367,7 +398,7 @@ Actions invoked:
 * ConvertCoinsToVP
 * UpdateTotalVP
 
-### M21. Winner selection
+### M23. Winner selection
 
 | | |
 |---------------|-|
@@ -382,34 +413,6 @@ Actions invoked:
 
 Actions invoked:
 * IdentifyWinner
-
-## 3.1.6 Other mechanics
-
-### M22. Hire an assistant 
-
-| | |
-|---------------|-|
-| **Mechanic**  | Allow a player to hire an assistant by paying the required coin cost; the assistant is placed on the player’s tableau and can be assigned to buildings in future rounds. An assistant can be hired if the player meets the pre-requisite conditions (e.g., owns specific buildings required to unlock that assistant) |
-| **Dynamic**   | Encourages long-term planning, players may adjust their choices in earlier phases to meet the conditions for hiring a desired assistant. This creates a series of interdependent decisions between building acquisition, resource management, and production strategy |
-| **Aesthetic** | Evokes anticipation and strategic foresight, as players plan several rounds ahead to unlock and hire a desired assistant. Provides a visible goal that informs their current and future actions, reinforcing decision-making awareness |
-
-**Formal Analysis of Gameplay**
-* **Game State Change**: Player coins decrease; assistant token is added to player tableau; future production actions are enhanced via assistant assignment 
-* **Action → System Response**: Player chooses assistant → system verifies pre-requisites → coins are deducted → assistant is immediately assigned to a building → assistant becomes available for production after main worker finalises their own production → assistant stays on particular building unless moved by player by paying coins 
-* **Dependencies**: Requires sufficient coins and meeting assistant pre-requisites; interacts with building selection, resource accumulation, and production mechanics; influences planning for future rounds
-
-### M23. Building a market office
-
-| | |
-|---------------|-|
-| **Mechanic**  | Building a Market Office either adds a resource for play in the player's market display, OR draws an extra card into player hand at the start of each round once active |
-| **Dynamic**   | Changes player resource access and card flow by either expanding available market options or increasing hand size, enabling more flexible strategic planning and long-term production development |
-| **Aesthetic** | Conveys a sense of economic expansion, reinforcing the feeling of building a stronger trading presence and gaining greater control over available opportunities |
-
-**Formal Analysis of Gameplay**
-* **Game State Change**: The player permanently adds a Market Office building to their board. Depending on the selected variant, the building either modifies the market display by adding a specific resource card or increases the player’s hand limit by +1 each round while active 
-* **Action → System Response**: When the player builds the Market Office, the system identifies resource costs, removes required resources, and places the building in the active building area. The game state is then updated so that either (1) an additional resource card is added to that player’s market options, or (2) the player’s hand limit is increased at the start of each round
-* **Dependencies**: Players must have sufficient resources to construct the building, action must occur during a valid build phase, building effect depends on selected Market Office variant, turn manager must apply passive effects at round start
 
 # 3.2 Gameplay systems 
 Gameplay systems describe the core mechanics that govern player decisions, resource management, and the progression of each round. These systems define how players interact with buildings, workers, and the market while balancing risk and reward. Together they create the strategic environment in which players must plan production, manage resources, and anticipate uncertainty.
