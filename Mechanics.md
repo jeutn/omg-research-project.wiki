@@ -313,7 +313,7 @@ Actions invoked:
 
 ## 3.1.5 Game End
 
-** M18. Final round signal **
+### M18. Final round signal
 
 | | |
 |---------------|-|
@@ -367,7 +367,7 @@ Actions invoked:
 * ConvertCoinsToVP
 * UpdateTotalVP
 
-### M21. Notify winner by choosing player with the highest amount of VPs
+### M21. Winner selection
 
 | | |
 |---------------|-|
@@ -412,33 +412,50 @@ Actions invoked:
 * **Dependencies**: Players must have sufficient resources to construct the building, action must occur during a valid build phase, building effect depends on selected Market Office variant, turn manager must apply passive effects at round start
 
 # 3.2 Gameplay systems 
+Gameplay systems describe the core mechanics that govern player decisions, resource management, and the progression of each round. These systems define how players interact with buildings, workers, and the market while balancing risk and reward. Together they create the strategic environment in which players must plan production, manage resources, and anticipate uncertainty.
 
 ## 3.2.1 Player Decisions
-1. Choosing a Worker Mode
-<br> Players decide between:
-- Efficient Worker (safer, more reliable production)
-- Sloppy Worker (riskier, but potentially more flexible)
 
-2. Selecting Buildings to Activate
-Players choose which building to run this round.
-This decision depends on:
-- Available resources
-- Market uncertainty
+Players must make several key decisions each round that influence their economic efficiency and long-term strategy. These decisions are often made with incomplete information, requiring players to balance risk, resource availability, and potential rewards.
 
-3. Build vs Hire Assistant
-Players must choose between:
-* Building a new building, allowing for expansion of production and goods OR
-* Hiring an assistant, which can help improve short-term output
+### 3.2.1.1. Choosing a Worker Mode
+Players decide between two worker modes before production begins:
+* Efficient Worker – Provides more reliable production with a lower chance of failure
+* Sloppy Worker – Introduces greater uncertainty but may allow for more flexible production outcomes
+
+This decision introduces a risk–reward trade-off, where players must evaluate whether they prefer predictable outcomes or potentially higher gains
+
+### 3.2.1.2. Selecting Buildings to Activate
+
+Players choose which building to activate during the production phase. Each building converts specific resources into goods with different coin values.
+
+<br/> This decision depends on:
+* Available resources in the player’s hand
+* Current market display
+* Anticipated future resource needs
+
+Selecting the correct building allows players to optimise production chains and maximise economic output.
+
+### 3.2.1.3. Build vs Hire Assistant
+Players must decide how to invest their resources during the planning phase:
+* Build a new building, expanding their long-term production capacity and unlocking new production options.
+* Hire an assistant, improving short-term production by supporting existing buildings.
+
+This creates a long-term vs short-term optimisation problem, where players must decide between expanding infrastructure or improving current efficiency.
 
 ## 3.2.3 Market Uncertainty
-A key part of gameplay is unpredictability.
-The market is revealed gradually and players must commit before full information is known
-
-This creates:
+A key element of gameplay is uncertainty in the market system. Market cards are revealed gradually, meaning players must commit to production decisions before all information becomes available. Because players cannot predict the full market outcome, they must make decisions based on partial information.
+<br/>
+This uncertainty creates:
 * Risk management decisions
-* Strategic guessing
+* Strategic anticipation
+8 Adaptation to changing resource availability
 
-## 3.2.4 Worker Mode Effect
+The market system therefore encourages players to evaluate probabilities rather than deterministic outcomes.
+
+## 3.2.4 Worker Mode Selection Effect
+
+Worker modes directly affect the reliability of production outcomes. The choice of worker mode introduces variability in production outcomes and encourages players to evaluate their tolerance for risk each round.
 
 | Mode | Effect |
 |------|--------|
@@ -446,27 +463,39 @@ This creates:
 | Sloppy Worker | Lower reliability (higher risk) |
 
 ## 3.2.5 Economy System
-Coins: Represent economic value
-Used for: Building costs, measuring production output
-- Each good produced has a corresponding monetary value (coins). When paying for buildings with a certain coins value, pay the corresponding amount with goods. 
+The economy system represents the conversion of resources into monetary value and ultimately victory points.
+<br>
+**Coins**: coins represent the economic value generated through production
+<br>
+Coins are used for:
+* Paying building costs
+* Hiring assistants
+* Measuring the value of produced goods
 
-Victory Point Conversion
-- 5 Coins = 1 Victory Point
-- Calculated at end of game
+Each produced good has a corresponding coin value. When paying for buildings or assistants, players must provide goods that match or exceed the required coin value.
+
+**Victory Points**: Victory points represent a player’s final economic success.
+
+Victory points are calculated at the end of the game. This conversion system ensures that efficient resource production and economic management directly translate into victory.
 
 ## 3.2.6 Randomness System
 
-Randomness is introduced from:
-- Card draws from deck
-Affects:
-- Resource availability
-- Market composition
+Randomness is introduced through the card draw system, which determines the order and composition of resources appearing in the market.
+<br>
+Random card draws affect:
+* Resource availability
+* Market composition
+* Production opportunities
+
+This randomness ensures that each game develops differently and prevents deterministic strategies.
 
 | Area | Visibility |
 |----|----|
 | Hand | Private |
 | Market Display | Public |
 | Deck | Hidden |
+
+These visibility levels create information asymmetry, where players must make decisions with limited knowledge of other players’ resources and future market outcomes.
 
 **template**
 | | |
