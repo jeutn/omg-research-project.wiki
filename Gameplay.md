@@ -30,11 +30,13 @@ Draw cards #1 (Market Display Opens - Sunrise) → Plan actions → Draw cards #
 ## Round Structure
 Each round consists of 4 phases executed in order.
 
-### Phase 1 — Preparation - Draw Phase #1 (Market Display opens - Sunrise)
+### Phase 1 — Preparation - Draw Phase #1
 Step 1: Set-up
 - Each player is dealt 2 cards from the deck into their hand
 <br>
-Step 2: Market Display opens (Sunrise)
+
+### Phase 2 — Planning Phase (Market Display opens - Sunrise)
+Step 1: Market Display opens (Sunrise)
 - Cards are drawn from the deck and placed onto the tableau
 - Stop when 2 Half Sun symbols are revealed
 
@@ -46,8 +48,7 @@ Cards drawn to player hands may be used as:
 - Resources
 - Economic resource
 
-### Phase 2 — Planning Phase
-Step 1: Player Decisions
+Step 2: Player Decisions
 
 Each player simultaneously performs:
 1. Select Worker Mode
