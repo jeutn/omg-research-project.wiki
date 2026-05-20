@@ -56,14 +56,14 @@ template
 | **Development Impact** | Player interfaces must be carefully constructed, turn transitions must hide private player information; strategic decisions must be made using only publicly visible information, requiring players to infer opponent intentions rather than directly observing their resources |
 | **Alternatives Considered** | |
 
-### A04. Player tab interaction system
+### A04. Player screen interaction system
 | | |
 |-|-|
 | **Context** | Players need access to private information while preventing other players from seeing it during pass-and-play |
-| **Decision** | Each player’s inventory and buildings are contained in a collapsible player tab at the bottom of the screen, the tab: The tab: expands when the active player swipes upward, collapses when the player ends their turn. The tab interface allows players to access their strategic resources while ensuring opponents cannot view them, maintaining hidden decision-making elements |
+| **Decision** | Separate screens for each player, permanent side panels - these options either interrupt gameplay flow or make hidden information harder to manage, especially due to the real estate of the screen |
 | **Rationale** | This provides a clear separation between private and shared game information while maintaining a compact interface within the pass-and-play |
-| **Development Impact** | Player UI must support expanding/collapsing tabs without interrupting gameplay. Turn transitions must hide private player information when control passes to the opponent  |
-| **Alternatives Considered** | Separate screens for each player, permanent side panels - these options either interrupt gameplay flow or make hidden information harder to manage, especially due to the real estate of the screen |
+| **Development Impact** | Need to program player 'zones' and ensure only necessary components are able to be manipulated within these zones |
+| **Alternatives Considered** | Each player’s inventory and buildings are contained in a collapsible player tab at the bottom of the screen, the tab: The tab: expands when the active player swipes upward, collapses when the player ends their turn. The tab interface allows players to access their strategic resources while ensuring opponents cannot view them, maintaining hidden decision-making elements - this is difficult to implement because it risks hiding other information |
 
 ### A05. Turn readiness / game flow clarity
  
