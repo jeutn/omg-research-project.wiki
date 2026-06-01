@@ -97,7 +97,7 @@ In the physical board game, the turn structure and 'active' player describes the
 | **Decision** | This hosting role will be automated in the digital implementation |
 | **Rationale** | Out of scope: the hosting mechanic does not significantly influence player strategy and mainly involves administrative actions, automating these tasks: reduces cognitive load on players, streamlines gameplay flow |
 | **Development Impact** | The system handles card draws and phase transitions automatically, players interact only with decision-relevant mechanics |
-| **Alternatives Considered** | Less automation |
+| **Alternatives Considered** | Allowing for an active player cue, although what happens when a player isn't as familiar with the game? |
 
 ## B: Game start
 
