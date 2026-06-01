@@ -211,8 +211,8 @@ The deck will be programmed to have a similar distribution of resource-type card
 | **Context** | The deck must be randomised at the start of the game and whenever the discard pile is reshuffled to ensure unpredictable card order |
 | **Decision** | The deck will be shuffled using the Fisher–Yates shuffle algorithm |
 | **Rationale** | Fisher–Yates produces a uniform random permutation and is computationally efficient, making it well suited for card shuffling in digital games |
-| **Development Impact** | Deck Manager must implement the shuffle algorithm during deck initialisation and when the discard pile is recycled into the deck |
-| **Alternatives Considered** | Using built-in list randomisation functions or simpler shuffle methods that may introduce bias in card order |
+| **Development Impact** | The system must implement a shuffling feature. Since this is computational, the player is unable to see the physical act of shuffling, unless aided by some animation or visual cue |
+| **Alternatives Considered** | Using built-in list randomisation functions or simpler shuffle methods that may introduce bias in card order to mimic human behaviour, these were not chosen for simplicity |
 
 ## E: Planning Actions, Hidden Information
 
