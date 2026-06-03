@@ -316,6 +316,9 @@ Goods production occurs side by side for each player. The system will announce h
 | **Development Impact** | The system must iterate through player states, evaluate production chains and store these results|
 | **Alternatives Considered** | Manual step-by-step player-driven production resolution |
 
+**Update** <br>
+During implementation, a full automated production execution actually meant that players had less engagement and interaction, which was not reminiscent of the original play. Partial automation was implemented instead. 
+
 ### G02. Production transparency 
 To improve clarity during automated calculations, the system visually displays resource flows during production. Animated sequences will show resources moving through the production process:
 resource → building → produced output
