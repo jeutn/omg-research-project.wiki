@@ -6,4 +6,4 @@
 [[Design Decisions Document]] <br>
 [[Temporal Structure Analysis]] <br>
 [[Information Analysis of Gameplay]] <br>
-[[Play Notes & Other Opinions]]
+[[Initial Playtesting Notes & Other Opinions]]
