@@ -152,6 +152,8 @@ Indicates which player to have the screen and swipe up on their tab to play with
 | **Development Impact** | The Turn Manager must update the banner when control passes between players and restrict input to the active player |
 | **Alternatives Considered** | Relying on implicit turn order or player memory without explicit indicators |
 
+**Update:** Scoped out
+
 ### C02. Phase indicator 
 Small banner will display the current game phase (out of: Game Start, Phase 1 - Preparation, Phase 2 - Planning, Phase 3 - Resource Finalisation, Phase 4 - Production Resolution,  Phase 5 - Clean-up, Final Round, Game End). This helps players understand which actions are currently available. 
 
@@ -173,6 +175,10 @@ Transitions will be handled by the game manager, once requirements from current 
 | **Rationale** | Automating transitions ensures the correct sequence of gameplay and prevents invalid actions |
 | **Development Impact** | Game Manager must track phase completion conditions and trigger transitions while enabling or disabling actions accordingly |
 | **Alternatives Considered** | Manual phase advancement controlled by players; allowing phases to be skipped |
+
+**Use case**
+<br>
+Given a new phase begins - When the phase is activated by the system - Then the interface updates to reflect the current phase - And only actions valid for that phase are enabled
 
 ## D: Deck & Cards Systems 
  
@@ -314,6 +320,7 @@ Goods production occurs side by side for each player. The system will announce h
 **Update** <br>
 During implementation, a full automated production execution actually meant that players had less engagement and interaction, which was not reminiscent of the original play. Partial automation was implemented instead. 
 <br> 
+**Use Cases** <br>
 Given the player is in the production phase after planning - When the player selects and commits resources to a production action - Then the system validates the selected resources against production requirements - And resolves the outcome based on resource availability <br>
 
 Given the selected resources are sufficient - When validation is complete - Then the system produces the corresponding goods and updates the player’s state
