@@ -313,6 +313,12 @@ Goods production occurs side by side for each player. The system will announce h
 
 **Update** <br>
 During implementation, a full automated production execution actually meant that players had less engagement and interaction, which was not reminiscent of the original play. Partial automation was implemented instead. 
+<br> 
+Given the player is in the production phase after planning - When the player selects and commits resources to a production action - Then the system validates the selected resources against production requirements - And resolves the outcome based on resource availability <br>
+
+Given the selected resources are sufficient - When validation is complete - Then the system produces the corresponding goods and updates the player’s state
+<br>
+Given the selected resources are insufficient - When validation is complete - Then production fails - And no goods are generated - And the player’s state remains unchanged aside from turn progression
 
 ### G02. Production transparency 
 To improve clarity during automated calculations, the system visually displays resource flows during production. Animated sequences will show resources moving through the production process:
