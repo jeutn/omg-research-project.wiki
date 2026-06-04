@@ -118,3 +118,17 @@ Victory Points are used to determine the overall winner. Players earn VPs by bui
 | Goods inventory | goods by type, quantity | 
 | Buildings site | set of active buildings available for production, visually in front of the player; min: 1 (Charburner), max: 8 | 
 | Economy | total coins owned, total Victory Points owned | 
+
+# 2.6 Deck Information
+
+| Starting Buildings | Workers                             |
+|--------------------|-------------------------------------|
+| Charburner (4)     | Main Worker (4) <br/> Assistant (8) |
+
+| Resource Based Buildings |                             |
+|--------------------------|-------------------------------------|
+| Wood (26)           | Tool Maker (4) <br/> Cooperage (4) <br/> Sawmill (5) <br/> Iron Smelter (6) <br/> Window Manufacture (3) <br/> Glassmaker (4) |
+| Grain (17)           | Mill (6) <br/> Bakery (5) <br/> Shoemaker (3) <br/> Food Factory (3) |
+| Clay (17)           | Cattle Ranch (6) <br/> Brick Manufacture (8) <br/> Tannery (3)|
+| Wool (17)           | Tailor's Shop (6) <br/> Weaving Mill (8) <br/> Butcher (3) |
+| Stone (17)           | Market Office (17) |
