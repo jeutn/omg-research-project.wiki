@@ -10,7 +10,7 @@ This wiki breaks down the game into components, mechanics, and system relationsh
 3. [[Mechanics]] for core systems
 4. [[Actions]] for a list of available game actions
 5. [[Game State Model]] for data modelling
-6. [[Design Decisions Document]]
+6. [[Design Decisions Document]] for a list of design choices made during implementation
 
 # Overview
 
