@@ -10,20 +10,9 @@ This section documents the major design decisions made when translating the boar
 |6.2.4 | Project focuses on strategy and decision-making visibility | Information system, UI design | 
 
 # 6.3 Pass-and-play model 
-With the constraint of no networking, the game will be implemented using a pass-and-play gameplay style, where play is done on one screen and shared between players. The challenge will come from making sure necessary information is hidden from other plays. The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players. The multiplayer gameplay will be handled using a tab system, where players can swipe up to view their gameplay, hiding it from the other player.
-
+With the constraint of no networking, the game will be implemented using a pass-and-play gameplay style, where play is done on one screen and shared between players. The challenge will come from making sure necessary information is hidden from other plays. The implementation separates shared game information (such as the market row and buildings) from private player information (such as hand cards). This distinction ensures that strategic planning is based on visible information only, while maintaining hidden decision-making elements between players. The multiplayer gameplay will need to be handled using a carefully designed interface.
 
 # 6.4 Design Decisions
-
-template
-| | |
-|-|-|
-| **Context** | |
-| **Decision** | |
-| **Rationale** | |
-| **Development Impact** | |
-| **Alternatives Considered** | |
-
 ## A: Set-up
 
 ### A01. Number of players
@@ -65,6 +54,9 @@ template
 | **Development Impact** | Need to program player 'zones' and ensure only necessary components are able to be manipulated within these zones |
 | **Alternatives Considered** | Each player’s inventory and buildings are contained in a collapsible player tab at the bottom of the screen, the tab: The tab: expands when the active player swipes upward, collapses when the player ends their turn. The tab interface allows players to access their strategic resources while ensuring opponents cannot view them, maintaining hidden decision-making elements - this is difficult to implement because it risks hiding other information |
 
+**Updated notes**
+The tab system was too complicated in the end to preserve the same hidden and shared information visibility, and an interface with separate information zones was implemented instead.
+
 ### A05. Turn readiness / game flow clarity
  
 | | |
@@ -74,7 +66,12 @@ template
 | **Rationale** | Explicit turn signalling prevents confusion and ensures that players only perform actions during their valid turn window |
 | **Development Impact** | Clear turn indicators must ensure players can focus on planning actions and evaluating available options rather than determining whose turn it is |
 | **Alternatives Considered** | Automatic turn transitions; visual indicators without Start/End controls i.e full automation |
-*will list once developed and programmed 
+
+Use cases" <br>
+
+Given the previous player's turn has ended, When the next player selects Start Turn, Then the interface displays the active player's information and available actions, And enables interaction with their game elements
+<br>
+Given the active player has finished their actions, When they select End Turn, Then the system records any required state changes, And disables further actions for that player, And transitions control to the next player
 
 
 ### A06. Rule enforcement
@@ -85,8 +82,6 @@ template
 | **Rationale** | Centralising rule enforcement ensures consistent gameplay and prevents invalid actions |
 | **Development Impact** | All player actions must be validated against the current game state and phase, UI feedback and visuals will inform players when actions are invalid; automated rule enforcement ensures players make decisions within valid strategic constraints, preventing accidental or invalid actions that could disrupt gameplay balance |
 | **Alternatives Considered** | |
-*will list once developed and programmed 
-
 
 ### A07. Active player omittance
 In the physical board game, the turn structure and 'active' player describes the player who will 'host' or narrate for that round. All other actions are performed simultaneously. This action his may be automated to reduce load on the player, as these activities are considered 'housekeeping'. This hosting has little impact on a player's decision-making or strategising during gameplay. Therefore, when digitising, this mechanic will be omitted.
@@ -106,12 +101,12 @@ In the physical board game, the turn structure and 'active' player describes the
 | | |
 |-|-|
 | **Context** | Players may want different game lengths depending on the session, in the physical game this is fixed, but a digital implementation can support flexible play durations |
-| **Decision** | The game begins with a themed start screen where players can select the total number of rounds using a slider between 4 and 10 rounds |
-| **Rationale** | A slider offers flexibility while remaining simple to implement within the UI system. Minimum of 4 rounds for substantial play experience, upper limit of 10 to ensure no infinite play (also 10 is at the cusp of 'too long' for a game - after initial user testing). Allowing players to adjust game length affects how long-term strategies are planned. Shorter games encourage faster economic development, while longer games allow more complex production chains and strategic investment |
+| **Decision** | The game begins with a themed start screen where players can select the total number of rounds using a slider between 4 and 12 rounds |
+| **Rationale** | A slider offers flexibility while remaining simple to implement within the UI system. Minimum of 4 rounds for substantial play experience, upper limit of 12 to ensure no infinite play (also 12 is at the cusp of 'too long' for a game - after initial user testing). Allowing players to adjust game length affects how long-term strategies are planned. Shorter games encourage faster economic development, while longer games allow more complex production chains and strategic investment |
 | **Development Impact** | Game state must store the selected round count and trigger the end-game condition when the limit is reached |
 | **Alternatives Considered** | Fixed round count matching the physical game; predefined short/medium/long presets rather than a slider |
 
-*explain why 4 and 10
+Use case: Given the player is shown a slider before game start, When the player selects a certain number, Then the game will load and play with that many number of rounds
 
 ### B02. Automated game initialisation
 
