@@ -217,7 +217,6 @@ At the start of preparation phase, each player automatically draws 2 cards from 
 
 **Update** Card drawing is an integral part of physical play. Some of this interactivity should be preserved. Therefore the design choice was updated to include 'Draw Card' buttons that players are able to click to draw cards. 
 
-<br>
 **Use case**
 <br> 
 When players click the 'Draw Card' button, a card is drawn onto the board. 
@@ -259,7 +258,6 @@ Worker assignment will be implemented through selecting a building card within t
 | **Development Impact** | The system must ensure only one building can hold the worker assignment at a time |
 | **Alternatives Considered** | |
 
-<br>
 **Use case**
 <br> 
 During a player's turn within the planning phase, players are able to select a building from their active building site for production. Player's also are able to select worker mode from a popup. These decisions are listed in the player building zone. 
@@ -275,7 +273,6 @@ Players may optionally queue a building for construction during this phase. This
 | **Development Impact** | Game Manager must store queued building states per player and enforce immutability once placed in the construction slot |
 | **Alternatives Considered** | |
 
-<br>
 **Use case**
 <br> 
 After players choose production building and worker type, players are also optionally given the choice to choose a building to build, by dragging and dropping the building into a pre-defined zone. 
@@ -292,7 +289,6 @@ Locking decisions at this stage ensures that no changes can be made once the nex
 | **Development Impact** | Game Manager must freeze player input states and persist all planning actions before transitioning phases |
 | **Alternatives Considered** | |
 
-<br>
 **Use case**
 <br> 
 Players are able to select a 'Finalise plan' button to lock in all decisions, moving onto the next player or phase when selected. 
@@ -312,7 +308,6 @@ The system will assign the half-sun symbol using a randomised algorithm during t
 | **Development Impact** | The draw system must evaluate each card and terminate generation when conditions are satisfied |
 | **Alternatives Considered** | Predefined fixed half-sun cards embedded in the deck |
 
-<br>
 **Use case**
 <br> 
 During the market phase, players are able to select 'Draw card' to begin the market display. The half-sun condition checks are handled by the system, and the 'Draw card' button disappears when this condition is met. 
@@ -328,7 +323,6 @@ Resource icons on the cards are displayed clearly to allow players to quickly ev
 | **Development Impact** | UI must render resource metadata consistently for all market cards during active phases |
 | **Alternatives Considered** | |
 
-<br>
 **Use case**
 <br> 
 If a player has an active market office card, when players are able to select resources for production, the cards have some visual element for explicit clarity on which cards are available for production. One idea includes having all cards with highlighted grey border, and a highlighted yellow when selected. 
@@ -342,7 +336,6 @@ If a player has an active market office card, when players are able to select re
 | **Development Impact** | The Market/Deck system must assign half-sun flags at runtime independent of card objects and track their occurrence count to determine when to terminate market generation. This introduces a separate state variable for market-ending conditions outside the deck structure. There must also be an empty property of cards that allow for suns to appear |
 | **Alternatives Considered** | Preserving the physical design by embedding half-sun markers into specific predefined cards; using fixed trigger cards instead of probabilistic assignment |
 
-<br> 
 **Update** This decision was reviewed upon further analysis of the cards. When looking at the distribution of half-suns, many were tied to specific buildings, and decoupling them from card identity would not preserve this feature of the game, even for randomness sake. The half-suns are dependent on the distribution of the cards, therefore the decision was revised to be fixed according to certain cards. 
 
 ## G: Production System
@@ -360,9 +353,9 @@ Goods production occurs side by side for each player. The system will announce h
 | **Development Impact** | The system must iterate through player states, evaluate production chains and store these results|
 | **Alternatives Considered** | Manual step-by-step player-driven production resolution |
 
-**Update** <br>
+**Update** 
+<br>
 During implementation, a full automated production execution actually meant that players had less engagement and interaction, which was not reminiscent of the original play. Partial automation was implemented instead. 
-<br> 
 
 **Use Cases** 
 <br>
@@ -381,8 +374,9 @@ These animations allow players to observe how resources are consumed and transfo
 | **Development Impact** | The UI must track and display intermediate production states during resolution |
 | **Alternatives Considered** | Silent computation with only final results shown |
 
-<br>
-**Update** Animations and visuals are a largely HCI and UX problem, which is not the focus of the study. Due to time constraints, this decision was scoped out. 
+**Update** 
+<br> 
+Animations and visuals are a largely HCI and UX problem, which is not the focus of the study. Due to time constraints, this decision was scoped out. 
 
 ### G08. Before-and-after resource comparison
 
@@ -398,7 +392,6 @@ This comparison highlights how resources were transformed during production and 
 | **Development Impact** | Resource state differences must be computed and stored for UI display after production |
 | **Alternatives Considered** | No explicit comparison, only final state shown |
 
-<br>
 **Use case**
 <br> 
 After player production has finalised, a banner with the inventory changes will appear.
@@ -424,7 +417,6 @@ The log allows players to review past actions and helps recover information that
 | **Development Impact** | The system must append structured event logs at each state change |
 | **Alternatives Considered** | No persistent history; relying on player memory |
 
-<br>
 **Use case**
 <br> 
 Players are able to access a shared history log of past actions that were undertaken by both players. Actions include: Player X chose Worker Type, Player X chose Production Building, Player X built Building, Player X produced Y goods, Player X triggered Production Chain, Player X passed turn 
@@ -448,7 +440,6 @@ By making the underlying production processes legible, players are better able t
 | **Development Impact** | The production pipeline must emit events consumable by UI, animation, and logging systems |
 | **Alternatives Considered** | |
 
-<br>
 **Use case**
 <br> 
 Players are able to easily trace previous actions, comprehend available actions and understand the process of production. 
@@ -465,7 +456,6 @@ Workers assigned during the planning phase are automatically removed from buildi
 | **Development Impact** | Game Manager must reset worker state flags during cleanup phase |
 | **Alternatives Considered** | Persistent worker assignments across rounds |
 
-<br>
 **Use case**
 <br> 
 After production, the worker and production building will reset for each player, the visual cue for this will disappear. 
@@ -498,7 +488,6 @@ A results screen will display: Player 1 – Total VP, Player 2 – Total VP. Thi
 | **Development Impact** | Scoring system must maintain hidden state variables and only expose results in final UI state |
 | **Alternatives Considered** | Continuous score tracking visible during gameplay |
 
-<br>
 **Use case**
 <br> 
 After the final round, players are able to see a panel detailing the VPs of each player, and the winner. 
@@ -520,7 +509,6 @@ Providing this overview allows players to reflect on their strategies and compar
 | **Development Impact** | Game Manager must aggregate scoring data from multiple systems including buildings, assistants, coin and VP totals |
 | **Alternatives Considered** | Manual scoring by players or partial scoring during gameplay, perhaps on a virtual notepad |
 
-<br>
 **Use case**
 <br> 
 Players are able to see a summary at the end of the game detailing certain stats, before ending the game and returning to the start screen. 
@@ -542,7 +530,6 @@ Restarting the game will trigger the full game initialisation process again, ens
 | **Development Impact** | Game Manager must reinitialise all gameplay systems before a new session begins |
 | **Alternatives Considered** | Partial reset of only player resources; returning to the start screen without reinitialisation |
 
-<br>
 **Use case**
 <br> 
 After the final round, and the winner is identified, players are offered a button to return to the start screen to play another game. 
