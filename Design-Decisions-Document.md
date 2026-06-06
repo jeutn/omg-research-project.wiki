@@ -35,7 +35,6 @@ With the constraint of no networking, the game will be implemented using a pass-
 | **Development Impact** | Turn management must control which UI elements are visible, private information must be temporarily hidden between turns |
 | **Alternatives Considered** | Online multiplayer using networking - these approaches require additional complexity such as state synchronisation and connection management |
 
-<br>
 **Use case**
 <br>  Players are able to take turns on a single screen to complete actions and progress in gameplay. Components of the game that are visible at all time should be the same digitally. 
 
