@@ -5,7 +5,7 @@ This section documents the major design decisions made when translating the boar
 | ID | Constraint/Assumption | Affected components |
 |----|-----------------------|---------------------|
 |6.2.1 | Implementation limited to the base game only | Gameplay systems, card database |
-|6.2.2 | Multiplayer implemented using pass-and-play rather than networking | Turn system, UI, player data |
+|6.2.2 | No networking, players co-located | Turn system, UI, player data |
 |6.2.3 | System developed in Unity using object-oriented components | Architecture design |
 |6.2.4 | Project focuses on strategy and decision-making visibility | Information system, UI design | 
 
