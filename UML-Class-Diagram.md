@@ -3,4 +3,8 @@ Phase 5 of the Research Through Design process described creating a UML class di
 
 Click to view (better quality): [UML Diagram](https://lucid.app/lucidchart/74618779-a32a-449f-8b84-a6048f722342/view)
 
-<style="height: auto; max-width: 100%; alt="UML Diagram" src="https://github.com/user-attachments/assets/bd3d5313-a09e-427b-905a-4604e73f6cd3" />
+<img
+  src="https://github.com/user-attachments/assets/bd3d5313-a09e-427b-905a-4604e73f6cd3"
+  alt="UML Diagram"
+  style="height: auto; max-width: 100%;"
+/>
