@@ -28,14 +28,14 @@ Draw cards #1 (Market Display Opens - Sunrise) → Plan actions → Draw cards #
 - Player is dealt 7 cards to be put on Charburner (represents goods)
 
 ## Round Structure
-Each round consists of 4 phases executed in order.
+Each round consists of phases executed in order.
 
-### Phase 1 — Preparation - Draw Phase #1
+### Phase 1 — Round Open - Preparation - Draw Phase #1
 Step 1: Set-up
 - Each player is dealt 2 cards from the deck into their hand
 <br>
 
-### Phase 2 — Planning Phase (Market Display opens - Sunrise)
+### Phase 2 — Market Open + Planning Phase
 Step 1: Market Display opens (Sunrise)
 - Cards are drawn from the deck and placed onto the tableau
 - Stop when 2 Half Sun symbols are revealed
@@ -64,14 +64,14 @@ Notes:
 - All decisions are locked in before Phase 3
 - No changes after this phase
 
-### Phase 3 — Resource Finalisation - Draw Cards #2 (Market Display Closes - Sunset)
+### Phase 3 — Market Close - Draw Cards #2 (Market Display Closes - Sunset)
 - Continue drawing cards onto the tableau
 - Stop when 2 additional Half Sun symbols appear
 
 Result:
 - All revealed cards form the Market Display, or inventory of available resources for players
 
-### Phase 4 — Resolution Phase / Production 
+### Phase 4 — Production 
 - This is where all game logic / player actions are executed
 
 **Resource Aggregation**
@@ -103,7 +103,7 @@ Add produced goods to:
 Condition: Player queued a building in Phase 2
 Effect: Pay Cost to Build (in Coins), move building to player’s Building Site (face up)
 
-### Clean-up
+### Round End - Clean-up
 After all production has concluded, clear the Market Display. The next round will then start.
 
 ## Game End
