@@ -1,5 +1,5 @@
 # Overview
-For a summary of the gameplay loop, see [[Gameplay]]. This page details the mechanics featured in the game which will be translated in a digital implementation. Each mechanic is described using Hunicke et. al. (2004)'s MDA framework, followed by a summary of the gameplay and dependencies using Lankoski & Bjork (2015)'s game research method in the formal analysis of gameplay. 
+For a summary of the gameplay loop, see [[Gameplay]]. This page details the mechanics featured in the game which will be translated in a digital implementation. Each mechanic is described using Hunicke et. al. (2004)'s MDA framework, followed by a summary of the gameplay and dependencies using Lankoski & Bjork (2015)'s game research method in the formal analysis of gameplay. Mechanics in this context will be defined as: “the various actions, behaviours, and control mechanisms afforded to the player within a game context”. 
 
 See [[Actions]] for a list of possible game actions.
 
