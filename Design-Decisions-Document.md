@@ -296,17 +296,14 @@ Players are able to select a 'Finalise plan' button to lock in all decisions, mo
 ## F: Market Mechanics
 
 ### F01. Market display completion
-This phase completes the market display by revealing additional cards from the shuffled deck. Cards are drawn sequentially into the market display until two additional half-sun icons appear. In the physical version of the game, these half-sun icons are printed on specific cards within the deck. However, in the digital implementation the half-sun icons will be generated randomly and independently from the card. 
-<br/> 
-The system will assign the half-sun symbol using a randomised algorithm during the draw process. Each card drawn from the deck is evaluated against a probability check that determines whether it contains a half-sun symbol. Once the system detects that two half-sun icons have appeared during this phase, the draw sequence stops. This approach simplifies deck construction while preserving the intended uncertainty of the sunrise–sunset mechanic. Players still cannot predict how many cards will appear in the market display, maintaining the strategic tension of the original game.
-
+This phase completes the market display by revealing additional cards from the shuffled deck. Cards are drawn sequentially into the market display until two additional half-sun icons appear.
 | | |
 |-|-|
 | **Context** | The market display is determined by card draws until a termination condition is met (two half-sun symbols) |
 | **Decision** | Market generation continues until two probabilistically assigned half-sun markers are triggered during card draws |
 | **Rationale** | This replicates the uncertainty of the physical system while simplifying deck design |
 | **Development Impact** | The draw system must evaluate each card and terminate generation when conditions are satisfied |
-| **Alternatives Considered** | Predefined fixed half-sun cards embedded in the deck |
+| **Alternatives Considered** |  |
 
 **Use case**
 <br> 
