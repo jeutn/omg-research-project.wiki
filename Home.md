@@ -11,6 +11,7 @@ This wiki breaks down the game into components, mechanics, and system relationsh
 4. [[Actions]] for a list of available game actions
 5. [[Game State Model]] for data modelling
 6. [[Design Decisions Document]] for a list of design choices made during implementation
+7. [[UMl Diagram]] for an overview of the class diagram 
 
 # Overview
 
