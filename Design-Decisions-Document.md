@@ -73,7 +73,6 @@ The tab system was too complicated in the end to preserve the same hidden and sh
 | **Development Impact** | Clear turn indicators must ensure players can focus on planning actions and evaluating available options rather than determining whose turn it is |
 | **Alternatives Considered** | Automatic turn transitions; visual indicators without Start/End controls i.e full automation |
 
-<br>
 **Use case**
 <br> 
 When it is a player's turn, a 'Start Turn' banner will show along with a continue button. Clicking this button reveals the player's respective zones. When a player's turn has ended, an 'End Turn' banner will show. The system should record any required state changes and disables further actions for that player. 
@@ -87,8 +86,8 @@ When it is a player's turn, a 'Start Turn' banner will show along with a continu
 | **Development Impact** | All player actions must be validated against the current game state and phase, UI feedback and visuals will inform players when actions are invalid; automated rule enforcement ensures players make decisions within valid strategic constraints, preventing accidental or invalid actions that could disrupt gameplay balance |
 | **Alternatives Considered** | |
 
+**Use case** 
 <br> 
-**Use case** <br> 
 When a player does an action that is not specified in the rule book, the system will disallow it. 
 
 ### A07. Active player omittance
@@ -114,7 +113,6 @@ In the physical board game, the turn structure and 'active' player describes the
 | **Development Impact** | Game state must store the selected round count and trigger the end-game condition when the limit is reached |
 | **Alternatives Considered** | Fixed round count matching the physical game; predefined short/medium/long presets rather than a slider |
 
-<br> 
 **Use case**
 <br> 
 Players are able to customise the number of rounds that are played with a slider that appears before game start. 
@@ -141,8 +139,8 @@ Players are able to customise the number of rounds that are played with a slider
 | **Development Impact** | Resource values must be stored in the player state model and synchronised with shared UI elements so both players can view them at all times |
 | **Alternatives Considered** | Keeping resources hidden within player tabs; displaying only partial information about opponent resources, as per the original game |
 
-<br>
-**Use case** <br> 
+**Use case**
+<br> 
 Players are able to see how the number of goods they have per building. This will be represented as text above each building. 
 
 
@@ -156,8 +154,8 @@ Players are able to see how the number of goods they have per building. This wil
 | **Development Impact** | The scoring system must maintain an internal tally of Victory Points without displaying them in the main interface until the end results screen |
 | **Alternatives Considered** | Displaying Victory Points throughout gameplay; displaying approximate score indicators |
 
-<br>
-**Use case** <br> 
+**Use case** 
+<br> 
 Players only see how many victory points they have at the end of the game. 
 
 ## C: Round start 
@@ -173,8 +171,8 @@ Indicates which player to have the screen and swipe up on their tab to play with
 | **Development Impact** | The Turn Manager must update the banner when control passes between players and restrict input to the active player |
 | **Alternatives Considered** | Relying on implicit turn order or player memory without explicit indicators |
 
+**Use case** 
 <br> 
-**Use case** <br> 
 Players are able to see a banner at the top of the screen detailing the current player. 
 
 ### C02. Phase indicator 
@@ -188,8 +186,8 @@ Small banner will display the current game phase (out of: Game Start, Phase 1 - 
 | **Development Impact** | Game Manager must update the phase indicator whenever the game state transitions between phases |
 | **Alternatives Considered** | No phase indicator; displaying phase information only in rule documentation, or letting players pace themselves |
 
+**Use case** 
 <br> 
-**Use case** <br> 
 Players are able to see a banner at the top of the screen detailing the current phase. 
 
 ### C03. Automatic phase transitions 
