@@ -1,5 +1,6 @@
 # Overview
 Phase 5 of the Research Through Design process described creating a UML class diagram to map dependencies and visualise the relationships between components and the player, including available functions/actions. The final diagram is shown below:
 
-[UML Diagram](https://lucid.app/lucidchart/74618779-a32a-449f-8b84-a6048f722342/view)
+Click to view (better quality): [UML Diagram](https://lucid.app/lucidchart/74618779-a32a-449f-8b84-a6048f722342/view)
 
+<img width="8854" height="4427" alt="UML Diagram" src="https://github.com/user-attachments/assets/bd3d5313-a09e-427b-905a-4604e73f6cd3" />
