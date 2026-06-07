@@ -451,7 +451,7 @@ Workers assigned during the planning phase are automatically removed from buildi
 | **Decision** | Workers are automatically removed at end-of-round state transition |
 | **Rationale** | This enforces the cyclical structure of gameplay |
 | **Development Impact** | Game Manager must reset worker state flags during cleanup phase |
-| **Alternatives Considered** | Persistent worker assignments across rounds |
+| **Alternatives Considered** | Automated/silent reset of round |
 
 **Use case**
 <br> 
