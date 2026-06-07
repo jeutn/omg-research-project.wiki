@@ -108,10 +108,10 @@ In the physical board game, the turn structure and 'active' player describes the
 | | |
 |-|-|
 | **Context** | Players may want different game lengths depending on the session, in the physical game this is fixed, but a digital implementation can support flexible play durations |
-| **Decision** | The game begins with a themed start screen where players can select the total number of rounds using a slider between 4 and 12 rounds |
-| **Rationale** | A slider offers flexibility while remaining simple to implement within the UI system. Minimum of 4 rounds for substantial play experience, upper limit of 12 to ensure no infinite play (also 12 is at the cusp of 'too long' for a game - after initial user testing). Allowing players to adjust game length affects how long-term strategies are planned. Shorter games encourage faster economic development, while longer games allow more complex production chains and strategic investment |
+| **Decision** | The game begins with a themed start screen where players can select the total number of rounds using a counter between 4 and 12 rounds |
+| **Rationale** | A counter offers flexibility while remaining simple to implement within the UI system. Minimum of 4 rounds for substantial play experience, upper limit of 12 to ensure no infinite play (also 12 is at the cusp of 'too long' for a game - after initial user testing). Allowing players to adjust game length affects how long-term strategies are planned. Shorter games encourage faster economic development, while longer games allow more complex production chains and strategic investment |
 | **Development Impact** | Game state must store the selected round count and trigger the end-game condition when the limit is reached |
-| **Alternatives Considered** | Fixed round count matching the physical game; predefined short/medium/long presets rather than a slider |
+| **Alternatives Considered** | Fixed round count matching the physical game; predefined short/medium/long presets rather than a counter |
 
 **Use case**
 <br> 
