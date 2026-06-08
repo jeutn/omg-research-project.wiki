@@ -468,7 +468,18 @@ Discarded cards are stored in a discard pile object managed by the Game Manager,
 | **Development Impact** | Deck Manager must monitor deck size and trigger reshuffle events |
 | **Alternatives Considered** | |
 
-**Update** Animations and visuals are a largely HCI and UX problem, which is not the focus of the study. Due to time constraints, this decision was scoped out. 
+**Update** Animations and visuals are a largely HCI and UX problem, which is not the focus of the study. Due to time constraints, this decision has not been implemented. 
+
+### H03. Round end panel
+At the end of a round, a panel will appear asking if players are ready for the next round. The panel will feature the round counter as well. 
+
+| | |
+|-|-|
+| **Context** | When a round ends, players move on to the next round |
+| **Decision** | A pop-up with buttons to either end game or continue to the next round|
+| **Rationale** | Signify a natural point of the game, allow players to finish game if they do not want to continue, allowing flexibility like the physical game |
+| **Development Impact** | Game must continue or winner will be revealed if players choose to finish game |
+| **Alternatives Considered** | Automatic transition to the next phase |
 
 ## I: Game end
 ### I01. Victory Point reveal
