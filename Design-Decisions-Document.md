@@ -250,6 +250,8 @@ The deck will be programmed to have a similar distribution of resource-type card
 | **Development Impact** | UI visuals or text indicators relating to the deck |
 | **Alternatives Considered** | No visuals |
 
+**Update** Not yet implemented, must weigh up the different representations as to which one will be most effective
+
 ## E: Planning Actions, Hidden Information
 
 ### E01. Building and worker mode selection
