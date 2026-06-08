@@ -241,6 +241,15 @@ The deck will be programmed to have a similar distribution of resource-type card
 | **Development Impact** | The system must implement a shuffling feature. Since this is computational, the player is unable to see the physical act of shuffling, unless aided by some animation or visual cue |
 | **Alternatives Considered** | Using built-in list randomisation functions or simpler shuffle methods that may introduce bias in card order to mimic human behaviour, these were not chosen for simplicity |
 
+### D04. Deck representations 
+| | |
+|-|-|
+| **Context** | The deck is implemented as code but has no visual representations unless specifically designed |
+| **Decision** | The deck and discard piles should include counters or indicators detailing #cards left or remaining, or probability cues etc |
+| **Rationale** | Players observing the deck changing in the physical game are able to reason from that about the current game state |
+| **Development Impact** | UI visuals or text indicators relating to the deck |
+| **Alternatives Considered** | No visuals |
+
 ## E: Planning Actions, Hidden Information
 
 ### E01. Building and worker mode selection
